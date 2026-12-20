@@ -108,7 +108,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex_ma
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/math/ComplexMatrix.kt</span></p>
 <p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
-<p>Изменяемая плотная матрица по строкам. Размеры неотрицательны, произведение должно помещаться в Int. Для сложения нужны одинаковые размеры, для умножения совпадающие внутренние размерности. </p><pre class="fragment">ComplexMatrix.identity(2)
+<p>Изменяемая плотная матрица по строкам. Размеры неотрицательны, произведение должно помещаться в Int. Для сложения нужны одинаковые размеры, для умножения совпадающие внутренние размерности.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_50_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ (AB)_{ij}=\sum_k A_{ik}B_{kj},\qquad (A^\dagger)_{ij}=\overline{A_{ji}},\qquad A\otimes B=(A_{ij}B)_{ij}. \&zwj;]" src="form_50.svg" width="447" height="36"/></picture>
+</p>
+<pre class="fragment">ComplexMatrix.identity(2)
 </pre><ul>
 <li><a class="el" href="#ComplexMatrix_ComplexMatrix_3" title="ComplexMatrix : 3">ComplexMatrix : 3</a></li>
 <li><a class="el" href="#ComplexMatrix_ComplexMatrix_constructor_4" title="ComplexMatrix.constructor : 4">ComplexMatrix.constructor : 4</a></li>

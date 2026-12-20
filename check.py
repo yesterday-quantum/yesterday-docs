@@ -7,7 +7,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
 
-from build import BUILD, DOC, inventory, scan, tests
+from build import BUILD, DOC, inventory, scan
+from reference import rows
 
 
 class Page(HTMLParser):
@@ -16,11 +17,16 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.blocks = []
+        self.formulas = []
         self.in_pre = False
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == "img" and attr.get("class", "").startswith("formula"):
+            self.formulas.append(attr["alt"])
+        if tag == "source" and "srcset" in attr:
+            self.links.append(attr["srcset"])
         self.ids.update(attr[k] for k in ("id", "name") if k in attr)
         for key in ("src", "href"):
             if key in attr:
@@ -59,23 +65,33 @@ def check_docs():
             assert f"../../{other}/html/{path.name}" in page.links, path
             peer = pages[(DOC / other / "html" / path.name).resolve()]
             assert peer.blocks == page.blocks, path
+            assert peer.formulas == page.formulas, path
     for lang in ("en", "ru"):
         root = (DOC / lang / "html").resolve()
         ids = set().union(*(page.ids for path, page in pages.items() if path.parent == root))
         expected = {key for entries in inventory.values() for key, *_ in entries}
         assert expected <= ids, expected - ids
-        for path in tests:
-            assert str(path) in (root / "development.html").read_text(), path
+        assert not (root / "development.html").exists()
+        gates = pages[root / "gates.html"]
+        for cls, cli, matrix, action in rows("gates"):
+            assert any(matrix in f and action in f for f in gates.formulas), cls
+        assert any("fun sampleBatch(" in block and "while (low < high)" in block
+                   for block in pages[root / "src_simulation_result.html"].blocks)
         for svg in root.glob("form_*.svg"):
-            assert ElementTree.parse(svg).find(".//{*}path") is not None, svg
-        assert len(list(root.glob("form_*.svg"))) >= 8
+            image = ElementTree.parse(svg)
+            assert image.find(".//{*}path") is not None and image.find(".//{*}use") is not None, svg
+        assert len(list(root.glob("form_*.svg"))) >= 2 * len(rows("gates"))
         pdf = DOC / lang / "yesterday.pdf"
         assert "(A4)" in output("pdfinfo", pdf)
         text = output("pdftotext", "-layout", pdf, "-")
-        for token in ("121/128", "q0:", "####", "SimulationResult", "0.707107",
+        for token in ("0.9453125", "q0:", "####", "SimulationResult", "0.707107",
+                      "fun sampleBatch(", "HadamardGate", "MultiControlledZGate",
                       "Быстрый старт" if lang == "ru" else "Quick start"):
             assert token in text, token
-        print(lang, len(expected), "declarations,", len(tests), "test files,", text.count("\f"), "pages")
+        for token in ("Материалы для разработчиков", "Developer materials", "while (low < high)"):
+            assert token not in text
+        assert any("q0:" in page and "####" in page for page in text.split("\f"))
+        print(lang, len(expected), "declarations,", len(gates.formulas), "gate page formulas,", text.count("\f"), "pages")
     return pages
 
 

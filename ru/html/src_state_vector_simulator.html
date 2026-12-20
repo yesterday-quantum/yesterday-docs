@@ -108,7 +108,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vect
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/simulator/StateVectorSimulator.kt</span></p>
 <p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
-<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском 1e-10 и передаёт владение результату. Допускает повторный запуск. </p><pre class="fragment">StateVectorSimulator().run(bell)
+<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском <picture><source srcset="form_53_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-10}$" src="form_53.svg" width="30" height="11"/></picture> и передаёт владение результату. Допускает повторный запуск.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_54_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert\psi_{\mathrm{out}}\rangle=U_m\cdots U_2U_1\lvert0\rangle^{\otimes n}. \&zwj;]" src="form_54.svg" width="187" height="20"/></picture>
+</p>
+<pre class="fragment">StateVectorSimulator().run(bell)
 </pre><ul>
 <li><a class="el" href="#StateVectorSimulator_StateVectorSimulator_26" title="StateVectorSimulator : 26">StateVectorSimulator : 26</a></li>
 <li><a class="el" href="#StateVectorSimulator_StateVectorSimulator_run_27" title="StateVectorSimulator.run : 27">StateVectorSimulator.run : 27</a></li>
@@ -116,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vect
 <h1 class="doxsection"><a class="anchor" id="StateVectorSimulator_StateVectorSimulator_26"></a>
 StateVectorSimulator : 26</h1>
 <p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
-<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском 1e-10 и передаёт владение результату. Допускает повторный запуск.</p>
+<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском <picture><source srcset="form_53_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-10}$" src="form_53.svg" width="30" height="11"/></picture> и передаёт владение результату. Допускает повторный запуск.</p>
 <pre class="fragment">class StateVectorSimulator
 </pre><h1 class="doxsection"><a class="anchor" id="StateVectorSimulator_StateVectorSimulator_run_27"></a>
 StateVectorSimulator.run : 27</h1>

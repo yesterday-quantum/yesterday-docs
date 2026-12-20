@@ -112,6 +112,10 @@ Edit and rerun</h1>
 <p>The two Double arrays need <picture><source srcset="form_0_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$16\cdot 2^n$" src="form_0.svg" width="34" height="9"/></picture> bytes: 512 MiB at 25 qubits, 16 GiB at 30. <span class="tt">StateVector.estimatedBytes(25)</span> returns 536870912. Allow additional heap for objects, copies, work buffers and output. Simulation requires 1–30 qubits for Int indices; the JVM can run out of memory much earlier.</p>
 <h1 class="doxsection"><a class="anchor" id="order"></a>
 Non-adjacent qubits</h1>
+<p>For selected qubits <picture><source srcset="form_1_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$Q=(q_0,\ldots,q_{m-1})$" src="form_1.svg" width="101" height="14"/></picture>, extract bit <picture><source srcset="form_2_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$b_q(j)$" src="form_2.svg" width="25" height="14"/></picture> of the register index j and sum over all compatible indices.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_3_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ r_Q(j)=\sum_{\ell=0}^{m-1}2^\ell b_{q_\ell}(j),\qquad P_Q(r)=\sum_{j:\,r_Q(j)=r}|\alpha_j|^2. \&zwj;]" src="form_3.svg" width="348" height="53"/></picture>
+</p>
 <p>Run <span class="tt">kotlin -classpath "$JAR" documentation/order.kts</span> with the JAR from <a class="el" href="start.html#kotlin" title="Kotlin API">Kotlin API</a>.</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
 import to.north.yesterday.circuit.extensions.*

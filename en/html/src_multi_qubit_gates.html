@@ -108,7 +108,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_multi_qubi
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/circuit/extensions/MultiQubitGates.kt</span></p>
 <p><span class="tt">to.north.yesterday.circuit.extensions</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p>Append a controlled operation with ordered operands. </p><pre class="fragment">Circuit(3).mcx(0, 1, 2)
+<p>Append a controlled operation with ordered operands.</p>
+<pre class="fragment">Circuit(3).mcx(0, 1, 2)
 </pre><ul>
 <li><a class="el" href="#MultiQubitGates_ccx_9" title="ccx : 9">ccx : 9</a></li>
 <li><a class="el" href="#MultiQubitGates_cswap_11" title="cswap : 11">cswap : 11</a></li>
@@ -120,34 +121,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_multi_qubi
 <h1 class="doxsection"><a class="anchor" id="MultiQubitGates_ccx_9"></a>
 ccx : 9</h1>
 <p><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">ccx(0, 1, 2)</span> · <span class="tt">ccx 0 1 2</span> · <span class="tt">110 &lt;-&gt; 111</span></p>
+<p><a class="el" href="gates.html#gate_ccx" title="ToffoliGate">Matrix and action</a></p>
 <pre class="fragment">fun Circuit.ccx(firstControl: Int, secondControl: Int, target: Int) =
 add(ToffoliGate, firstControl, secondControl, target)
 </pre><h1 class="doxsection"><a class="anchor" id="MultiQubitGates_cswap_11"></a>
 cswap : 11</h1>
 <p><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">cswap(0, 1, 2)</span> · <span class="tt">cswap 0 1 2</span> · <span class="tt">101 &lt;-&gt; 110</span></p>
+<p><a class="el" href="gates.html#gate_cswap" title="FredkinGate">Matrix and action</a></p>
 <pre class="fragment">fun Circuit.cswap(control: Int, first: Int, second: Int) = add(FredkinGate, control, first, second)
 </pre><h1 class="doxsection"><a class="anchor" id="MultiQubitGates_mcx_13"></a>
 mcx : 13</h1>
 <p><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcx(0, 1, 2)</span> · <span class="tt">mcx 0 1 2</span> · <span class="tt">11...10 &lt;-&gt; 11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcx" title="MultiControlledXGate">Matrix and action</a></p>
 <pre class="fragment">fun Circuit.mcx(vararg qubits: Int) = add(MultiControlledXGate(qubits.size), *qubits)
 </pre><h1 class="doxsection"><a class="anchor" id="MultiQubitGates_mcx_15"></a>
 mcx : 15</h1>
 <p><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcx(0, 1, 2)</span> · <span class="tt">mcx 0 1 2</span> · <span class="tt">11...10 &lt;-&gt; 11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcx" title="MultiControlledXGate">Matrix and action</a></p>
 <p><span class="tt">mcx(listOf(0, 1, 2))</span></p>
 <pre class="fragment">fun Circuit.mcx(qubits: List&lt;Int&gt;) = mcx(*qubits.toIntArray())
 </pre><h1 class="doxsection"><a class="anchor" id="MultiQubitGates_mcz_16"></a>
 mcz : 16</h1>
 <p><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcz(0, 1, 2)</span> · <span class="tt">mcz 0 1 2</span> · <span class="tt">11...11 -&gt; -11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcz" title="MultiControlledZGate">Matrix and action</a></p>
 <pre class="fragment">fun Circuit.mcz(vararg qubits: Int) = add(MultiControlledZGate(qubits.size), *qubits)
 </pre><h1 class="doxsection"><a class="anchor" id="MultiQubitGates_mcz_17"></a>
 mcz : 17</h1>
 <p><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcz(0, 1, 2)</span> · <span class="tt">mcz 0 1 2</span> · <span class="tt">11...11 -&gt; -11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcz" title="MultiControlledZGate">Matrix and action</a></p>
 <p><span class="tt">mcz(listOf(0, 1, 2))</span></p>
 <pre class="fragment">fun Circuit.mcz(qubits: List&lt;Int&gt;) = mcz(*qubits.toIntArray())
 </pre> </div></div><!-- contents -->

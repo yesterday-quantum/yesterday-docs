@@ -17,10 +17,5 @@ var index =
       [ "Дойч — Йожа", "theory.html#dj", null ],
       [ "Гровер", "theory.html#grover", null ],
       [ "Численная проверка", "theory.html#comparison", null ]
-    ] ],
-    [ "Материалы для разработчиков", "development.html", [
-      [ "src", "development.html#tests_src", null ],
-      [ "cli", "development.html#tests_cli", null ],
-      [ "research", "development.html#tests_research", null ]
     ] ]
 ];

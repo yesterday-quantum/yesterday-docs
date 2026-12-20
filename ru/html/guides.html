@@ -112,6 +112,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('guides.html','
 <p>Два массива Double занимают <picture><source srcset="form_0_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$16\cdot 2^n$" src="form_0.svg" width="34" height="9"/></picture> байт: 512 МиБ при 25 кубитах и 16 ГиБ при 30. <span class="tt">StateVector.estimatedBytes(25)</span> вернёт 536870912. Оставьте запас памяти для объектов, копий, буферов и вывода. Из-за индексов Int допустимо от 1 до 30 кубитов; память JVM может закончиться гораздо раньше.</p>
 <h1 class="doxsection"><a class="anchor" id="order"></a>
 Несоседние кубиты</h1>
+<p>Для выбора <picture><source srcset="form_1_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$Q=(q_0,\ldots,q_{m-1})$" src="form_1.svg" width="101" height="14"/></picture> извлеките бит <picture><source srcset="form_2_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$b_q(j)$" src="form_2.svg" width="25" height="14"/></picture> индекса регистра j и сложите вероятности всех совместимых индексов.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_3_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ r_Q(j)=\sum_{\ell=0}^{m-1}2^\ell b_{q_\ell}(j),\qquad P_Q(r)=\sum_{j:\,r_Q(j)=r}|\alpha_j|^2. \&zwj;]" src="form_3.svg" width="348" height="53"/></picture>
+</p>
 <p>Выполните <span class="tt">kotlin -classpath "$JAR" documentation/order.kts</span> с переменной JAR из раздела <a class="el" href="start.html#kotlin" title="Kotlin API">Kotlin API</a>.</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
 import to.north.yesterday.circuit.extensions.*

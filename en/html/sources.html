@@ -106,9 +106,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sources.html',
   <div class="headertitle"><div class="title">Kotlin source reference </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Each entry gives its line and Kotlin definition. Read <span class="tt">val</span> as read-only binding, <span class="tt">var</span> as mutable and <span class="tt">get()</span> as computed on access. A primary constructor follows the type name. Parameter defaults follow <span class="tt">=</span>. Examples using internal or private members apply in their declaring scope. <a class="el" href="development.html" title="Developer materials">Developer materials</a> covers build inputs and tests.</p>
+<div class="textblock"><p>The printed reference lists signatures and line numbers. Open the matching HTML entry for the implementation. Read <span class="tt">val</span> as read-only binding, <span class="tt">var</span> as mutable and <span class="tt">get()</span> as computed on access. A primary constructor follows the type name. Parameter defaults follow <span class="tt">=</span>. Examples using internal or private members apply in their declaring scope.</p>
 <p>Shared contracts: <span class="tt">require</span> throws IllegalArgumentException; <span class="tt">check</span>, <span class="tt">checkNotNull</span> and <span class="tt">error</span> throw IllegalStateException. List and array bounds raise IndexOutOfBoundsException. <span class="tt">multiplyExact</span> raises ArithmeticException on overflow. Unless indicated by writes or callbacks, queries preserve the receiver. All tolerances are finite, absolute and nonnegative.</p>
-<p>src**</p>
+<p><span class="tt">src/</span></p>
 <ul>
 <li><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a></li>
 <li><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a></li>
@@ -130,9 +130,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sources.html',
 <li><a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a></li>
 <li><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a></li>
 <li><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a></li>
-<li><p class="startli"><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a></p>
-<p class="startli">cli**</p>
-</li>
+<li><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a></li>
+</ul>
+<p><span class="tt">cli/</span></p>
+<ul>
 <li><a class="el" href="src_commands.html" title="Commands.kt">Commands.kt</a></li>
 <li><a class="el" href="src_console.html" title="Console.kt">Console.kt</a></li>
 <li><a class="el" href="src_gate_commands.html" title="GateCommands.kt">GateCommands.kt</a></li>

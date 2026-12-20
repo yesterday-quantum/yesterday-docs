@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('commands.html'
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Use spaces, no parentheses. <span class="tt">help</span>, <span class="tt">exit</span> and <span class="tt">circuit</span> work immediately. Editing, <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a>, <span class="tt">list</span>, <span class="tt">draw</span> and <span class="tt">run</span> require a circuit (Create a circuit first.). During confirmation answer yes or no. Edits are silent and invalidate the result. Queries require a successful run since the last edit (Run the current circuit first.).</p>
-<p>STATE is a decimal index in [0,2^n) or exactly n bits in quotes or prefixed by 0b. Q is a comma list of distinct indices, least significant first; omission selects all when optional. Typical errors: <span class="tt">Invalid basis index</span>, <span class="tt">Qubit indices must be distinct</span>, <span class="tt">Angle must be finite.</span>, <span class="tt">Specify a gate after INDEX.</span> For index bounds see <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a>. Invalid syntax prints picocli usage.</p>
+<p>STATE is a decimal index <picture><source srcset="form_44_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$0\le j&lt;2^n$" src="form_44.svg" width="59" height="11"/></picture> or exactly n bits in quotes or prefixed by 0b. Q is a comma list of distinct indices, least significant first; omission selects all when optional. Typical errors: <span class="tt">Invalid basis index</span>, <span class="tt">Qubit indices must be distinct</span>, <span class="tt">Angle must be finite.</span>, <span class="tt">Specify a gate after INDEX.</span> For index bounds see <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a>. Invalid syntax prints picocli usage.</p>
 <h1 class="doxsection"><a class="anchor" id="cmd_help"></a>
 help</h1>
 <p><span class="tt">help [COMMAND]</span> — Usage and options; unknown names fail.</p>
@@ -150,7 +150,7 @@ run</h1>
 <p><a class="el" href="src_commands.html#Commands_Commands_run_48" title="Commands.run : 48">Commands.run</a> · <a class="el" href="src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_run_27" title="StateVectorSimulator.run : 27">StateVectorSimulator.run</a></p>
 <h1 class="doxsection"><a class="anchor" id="cmd_show"></a>
 show</h1>
-<p><span class="tt">show [--precision D] [--non-zero]</span> — Amplitude and probability table. D defaults to 6; Decimals must be between 0 and 15. Filter hides P &lt;= 1e-12.</p>
+<p><span class="tt">show [--precision D] [--non-zero]</span> — Amplitude and probability table. D defaults to 6; Decimals must be between 0 and 15. The filter hides <picture><source srcset="form_45_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P\le10^{-12}$" src="form_45.svg" width="56" height="14"/></picture>.</p>
 <p><a class="el" href="src_commands.html#Commands_Commands_show_54" title="Commands.show : 54">Commands.show</a> · <a class="el" href="src_simulation_result_formatter.html#SimulationResultFormatter_SimulationResultFormatter_writeTo_16" title="SimulationResultFormatter.writeTo : 16">SimulationResultFormatter.writeTo</a></p>
 <h1 class="doxsection"><a class="anchor" id="cmd_amplitude"></a>
 amplitude</h1>

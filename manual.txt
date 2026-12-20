@@ -6,7 +6,6 @@ Build a circuit in Kotlin or in the terminal. Start with two qubits, then follow
 - @subpage guides
 - @subpage reference
 - @subpage theory
-- @subpage development
 
 @page start Quick start || @page start Быстрый старт
 
@@ -66,6 +65,10 @@ The two Double arrays need @f$16\cdot 2^n@f$ bytes: 512 MiB at 25 qubits, 16 GiB
 
 @section order Non-adjacent qubits || @section order Несоседние кубиты
 
+For selected qubits @f$Q=(q_0,\ldots,q_{m-1})@f$, extract bit @f$b_q(j)@f$ of the register index j and sum over all compatible indices. || Для выбора @f$Q=(q_0,\ldots,q_{m-1})@f$ извлеките бит @f$b_q(j)@f$ индекса регистра j и сложите вероятности всех совместимых индексов.
+
+@f[ r_Q(j)=\sum_{\ell=0}^{m-1}2^\ell b_{q_\ell}(j),\qquad P_Q(r)=\sum_{j:\,r_Q(j)=r}|\alpha_j|^2. @f]
+
 Run `kotlin -classpath "$JAR" documentation/order.kts` with the JAR from @ref kotlin. || Выполните `kotlin -classpath "$JAR" documentation/order.kts` с переменной JAR из раздела @ref kotlin.
 
 !include order.kts
@@ -111,15 +114,25 @@ Append `println(to.north.yesterday.qasm.OpenQasm3.export(bell))` to the Kotlin e
 
 @section bell_state Bell: why two outcomes? || @section bell_state Белл: почему два исхода?
 
+@f[ \lvert\psi\rangle=\sum_{j=0}^{2^n-1}\alpha_j\lvert j\rangle,\qquad \sum_j|\alpha_j|^2=1,\qquad j=\sum_{q=0}^{n-1}2^q b_q. @f]
+
 Run @ref start. A pure state stores one complex amplitude per basis index. For @f$a=x+iy@f$, @f$P=|a|^2=x^2+y^2@f$; the probabilities sum to one within rounding. H on q0 splits 00 into 00 and 01. CX flips q1 only in the second term. Both surviving amplitudes equal @f$1/\sqrt{2}@f$. Try `amplitude "11"` and `probability 3`: about 0.707107 with zero imaginary part, then 0.5. || Выполните @ref start. В чистом состоянии каждому базисному индексу отвечает комплексная амплитуда. Для @f$a=x+iy@f$ вероятность @f$P=|a|^2=x^2+y^2@f$; сумма вероятностей равна единице с точностью до округления. H на q0 превращает 00 в суперпозицию 00 и 01. CX меняет q1 только во втором слагаемом. Обе оставшиеся амплитуды равны @f$1/\sqrt{2}@f$. Команды `amplitude "11"` и `probability 3` дадут примерно 0,707107 с нулевой мнимой частью и 0,5.
 
 Exact probabilities come directly from the vector. Sampling draws repeatedly without changing it. In `val s = r.stateVector(); val b = s.measure(0)` the copy collapses: `s.measure(1)` now equals `b` with certainty. @ref srcStateVector zeros the other branch and divides survivors by the square root of the selected weight. `r` still gives 0.5 for each peak. || Точные вероятности вычисляются из вектора. Семплирование многократно выбирает исход, сохраняя вектор. В `val s = r.stateVector(); val b = s.measure(0)` копия коллапсирует: теперь `s.measure(1)` наверняка даст `b`. @ref srcStateVector обнуляет другую ветвь и делит оставшиеся амплитуды на корень из веса выбранной ветви. У `r` оба пика сохраняют вероятность 0,5.
+
+@f[ \lvert00\rangle \xrightarrow{H_0}\frac{\lvert00\rangle+\lvert01\rangle}{\sqrt2}\xrightarrow{CX_{0,1}}\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}. @f]
+
+For N independent draws, the frequency estimates the exact probability. Measurement instead projects the state onto the observed branch b of qubit q. For a branch of positive weight: || При N независимых повторах частота оценивает точную вероятность. Измерение проецирует состояние на наблюдаемую ветвь b кубита q. Для ветви с положительной вероятностью:
+
+@f[ \widehat P(j)=\frac{N_j}{N},\qquad \lvert\psi_b\rangle=\frac{\Pi_{q,b}\lvert\psi\rangle}{\sqrt{P_q(b)}},\qquad P_q(b)=\|\Pi_{q,b}\lvert\psi\rangle\|^2. @f]
 
 @section dj Deutsch–Jozsa || @section dj Дойч — Йожа
 
 Start with three inputs and one auxiliary qubit, all zero. A promised function is constant or balanced (one on half the inputs). Append this to the Kotlin quick start: || Возьмите три входных кубита и один вспомогательный, все нулевые. По условию функция постоянна или сбалансирована (единица на половине входов). Добавьте к примеру Kotlin:
 
 !include dj.inc
+
+@f[ U_f\lvert x,y\rangle=\lvert x,y\oplus f(x)\rangle,\qquad U_f\lvert x,-\rangle=(-1)^{f(x)}\lvert x,-\rangle. @f]
 
 X then H prepares the auxiliary in the minus state. The two CX gates compute @f$x_0\oplus x_2@f$ into it by XOR, so a flip multiplies the input term by minus one. Final Hadamards turn these signs into the mask `101` (index 5, probability near 1). Removing both CX gates gives a constant oracle and index 0. An offset flips the global sign only. The mask construction covers affine functions. || X и H готовят вспомогательный кубит в состоянии «минус». Два CX прибавляют к нему по модулю два @f$x_0\oplus x_2@f$, поэтому переворот меняет знак входного слагаемого. Последние H превращают знаки в маску `101` (индекс 5, вероятность близка к 1). Удаление обоих CX даёт постоянный оракул и индекс 0. Свободный член меняет только общий знак. Конструкция с маской охватывает аффинные функции.
 
@@ -136,7 +149,15 @@ For one target among eight, start in the uniform superposition. X on q1 maps tar
 
 !include grover.inc
 
-For @f$N=2^n@f$, let @f$\theta=\arcsin(1/\sqrt{N})@f$. After k iterations success is @f$\sin^2((2k+1)\theta)@f$. Round @f$\pi/(4\theta)-1/2@f$ to approach the first peak. Here k = 2 gives 121/128 = 0.9453125. A third iteration overshoots. Check the same probability in both runs: || При @f$N=2^n@f$ положим @f$\theta=\arcsin(1/\sqrt{N})@f$. После k итераций вероятность успеха равна @f$\sin^2((2k+1)\theta)@f$. Округлите @f$\pi/(4\theta)-1/2@f$ до ближайшего целого для первого пика. Здесь k = 2 даёт 121/128 = 0,9453125. Третья итерация проходит максимум. Проверьте вероятность обоими способами:
+For target t and uniform state s, the code applies the oracle and then the negative of the usual diffusion operator. This affects only the global phase. || Для цели t и равномерной суперпозиции s код применяет оракул, затем оператор диффузии с противоположным знаком. Меняется только общая фаза.
+
+@f[ O_t=I-2\lvert t\rangle\langle t\rvert,\qquad -D=I-2\lvert s\rangle\langle s\rvert,\qquad \lvert s\rangle=\frac{1}{\sqrt N}\sum_{j=0}^{N-1}\lvert j\rangle. @f]
+
+For one marked state, the success probability after k iterations reaches its first peak near the following rounded iteration count: || Для одного отмеченного состояния вероятность успеха после k итераций достигает первого максимума вблизи следующего округлённого числа итераций:
+
+@f[ N=2^n,\quad \theta=\arcsin\frac{1}{\sqrt N},\quad P_k=\sin^2((2k+1)\theta),\quad k_*=\operatorname{round}\left(\frac{\pi}{4\theta}-\frac12\right). @f]
+
+With three qubits, two iterations give @f$P_2=\frac{121}{128}@f$. A third iteration overshoots. Look for a probability close to `0.9453125` in both runs: || На трёх кубитах две итерации дают @f$P_2=\frac{121}{128}@f$. Третья итерация проходит максимум. В обоих примерах ожидайте вероятность, близкую к `0.9453125`:
 
 @verbatim
 kotlin -classpath "$JAR" examples/grover/grover.kts
@@ -145,16 +166,26 @@ kotlin -classpath "$JAR" examples/grover/grover.kts
 
 @section comparison Numerical checks || @section comparison Численная проверка
 
+For simulated amplitudes u and reference amplitudes v, compare probabilities directly. Minimize the vector error over the common phase of v. || Для амплитуд симулятора u и эталона v сравните вероятности напрямую. Ошибку вектора минимизируйте по общей фазе v.
+
+@f[ \Delta_P=\max_j\left|\,|u_j|^2-|v_j|^2\,\right|,\qquad \Delta_2=\min_{\phi\in\mathbb{R}}\|u-e^{i\phi}v\|_2. @f]
+
 Compare 16 circuits with each reference (48 pairs). Columns show the largest absolute probability error and L2 distance after aligning the global phase by the complex overlap. Relative phase errors survive alignment. || Сравните 16 цепей с каждым эталоном (48 пар). В столбцах приведены максимальная абсолютная ошибка вероятности и расстояние L2 после согласования общей фазы по комплексному скалярному произведению. Ошибки относительной фазы при этом сохраняются.
 
+@f[
+\begin{array}{lrr}
+ & \Delta_P & \Delta_2\\ \hline
+\text{PennyLane 0.45.1} & 2.220\cdot10^{-16} & 2.884\cdot10^{-16}\\
+\text{Qiskit 2.6.3} & 1.554\cdot10^{-15} & 1.088\cdot10^{-15}\\
+\text{Cirq 1.8.0} & 3.886\cdot10^{-15} & 3.091\cdot10^{-15}
+\end{array}
+@f]
+
 @verbatim
-PennyLane 0.45.1    2.220e-16    2.884e-16
-Qiskit    2.6.3     1.554e-15    1.088e-15
-Cirq      1.8.0     3.886e-15    3.091e-15
 ./mvnw -Dtest=ReferenceComparisonTest -Dy18.report=true test
 @endverbatim
 
-All pass (limits 1e-10 and 1e-9). These small pure-state cases test neither noise nor hardware. To refresh the fixtures with Python 3.13 in an isolated environment: || Все проверки проходят (пороги 1e-10 и 1e-9). Малые примеры чистых состояний не проверяют шум или оборудование. Для обновления эталонов с Python 3.13 в отдельном окружении:
+All pairs satisfy @f$\Delta_P\le10^{-10}@f$ and @f$\Delta_2\le10^{-9}@f$. These small pure-state cases test neither noise nor hardware. To refresh the fixtures with Python 3.13 in an isolated environment: || Для всех пар выполнены условия @f$\Delta_P\le10^{-10}@f$ и @f$\Delta_2\le10^{-9}@f$. Малые примеры чистых состояний не проверяют шум или оборудование. Для обновления эталонов с Python 3.13 в отдельном окружении:
 
 @verbatim
 python3.13 -m venv .venv
@@ -165,7 +196,7 @@ python research/qiskit_cases.py
 python research/cirq_cases.py
 @endverbatim
 
-https://docs.pennylane.ai/ | https://quantum.cloud.ibm.com/docs/ | https://quantumai.google/cirq
+<a href="https://docs.pennylane.ai/">PennyLane</a> · <a href="https://quantum.cloud.ibm.com/docs/">Qiskit</a> · <a href="https://quantumai.google/cirq">Cirq</a>
 
 @page reference Reference || @page reference Справочник
 

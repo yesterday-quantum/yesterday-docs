@@ -17,10 +17,5 @@ var index =
       [ "Deutsch–Jozsa", "theory.html#dj", null ],
       [ "Grover", "theory.html#grover", null ],
       [ "Numerical checks", "theory.html#comparison", null ]
-    ] ],
-    [ "Developer materials", "development.html", [
-      [ "src", "development.html#tests_src", null ],
-      [ "cli", "development.html#tests_cli", null ],
-      [ "research", "development.html#tests_research", null ]
     ] ]
 ];

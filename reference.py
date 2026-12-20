@@ -1,12 +1,22 @@
 from pathlib import Path
 from textwrap import dedent
 
+FORMULAS = {
+    "Complex": r"z=x+iy,\qquad \bar z=x-iy,\qquad |z|^2=z\bar z=x^2+y^2,\qquad z=re^{i\theta}.",
+    "ComplexVector": r"\langle u,v\rangle=\sum_j\bar u_jv_j,\qquad \|v\|_2=\sqrt{\langle v,v\rangle},\qquad \widehat v=\frac{v}{\|v\|_2}\quad(v\ne0).",
+    "ComplexMatrix": r"(AB)_{ij}=\sum_k A_{ik}B_{kj},\qquad (A^\dagger)_{ij}=\overline{A_{ji}},\qquad A\otimes B=(A_{ij}B)_{ij}.",
+    "MatrixGate": r"U\in\mathbb{C}^{2^k\times 2^k},\qquad U^\dagger U=I_{2^k},\qquad \alpha'_r=\sum_{j=0}^{2^k-1}U_{rj}\alpha_j.",
+    "StateVector": r"\dim\mathcal H=2^n,\qquad M(n)=2\cdot 8\cdot 2^n\ \mathrm{bytes},\qquad 1\le n\le30.",
+    "ProbabilityHistogram": r"h_j=\left\lfloor H\,P(j)+\frac12\right\rfloor,\qquad 0\le h_j\le H.",
+    "StateVectorSimulator": r"\lvert\psi_{\mathrm{out}}\rangle=U_m\cdots U_2U_1\lvert0\rangle^{\otimes n}.",
+}
+
 
 def rows(name):
     return [line.split("|") for line in Path(f"documentation/{name}.txt").read_text().splitlines()]
 
 
-def reference(lang, inventory, tests, code):
+def reference(lang, inventory, code):
     ru = lang == "ru"
     def tr(en, russian):
         return russian if ru else en
@@ -26,24 +36,30 @@ def reference(lang, inventory, tests, code):
     add(tr("@page gates Gate catalogue", "@page gates Каталог гейтов"))
     add(tr("Use each Kotlin example inside `Circuit(3) { ... }` or enter the CLI line after `circuit 3`. Each appends one operation silently. Indices are distinct and zero-based. Local matrix order runs from most to least significant operand. Controls precede the target and must all be 1. Swap exchanges the last two bits; cswap has one control. MCX and MCZ accept one or more operands; with just a target they reduce to X and Z.",
            "Каждый пример Kotlin помещайте в `Circuit(3) { ... }`, строку CLI вводите после `circuit 3`. Операция добавляется без вывода. Индексы различны и начинаются с нуля. В локальной матрице первый операнд старший. Управляющие кубиты идут перед целью и должны все равняться 1. Swap меняет местами два последних бита; у cswap один управляющий кубит. MCX и MCZ принимают от одного операнда и при одной цели сводятся к X и Z."))
-    add(tr("Angles a are finite Double radians, c = cos(a/2), s = sin(a/2). I2 denotes the identity. Exchanges leave all other amplitudes unchanged. See @ref srcGateCommands for parsing and @ref commands for errors.",
-           "Угол a — конечное число Double в радианах, c = cos(a/2), s = sin(a/2). I2 — единичная матрица. При обмене остальные амплитуды сохраняются. Разбор — @ref srcGateCommands, ошибки — @ref commands."))
+    add(tr(r"Use finite angles in radians. Kotlin takes the angle first, the CLI takes the target first. Below, @f$a,b,t\in\{0,1\}@f$ are bits, @f$I_d@f$ is the identity of order d and @f$\oplus@f$ denotes XOR.",
+           r"Задавайте конечные углы в радианах. В Kotlin первым идёт угол, в CLI — целевой кубит. Здесь @f$a,b,t\in\{0,1\}@f$ — биты, @f$I_d@f$ — единичная матрица порядка d, @f$\oplus@f$ — сложение по модулю два."))
+    add(r"@f[ c=\cos\frac{\theta}{2},\qquad s=\sin\frac{\theta}{2},\qquad x=(x_1,\ldots,x_k),\quad k\geq 0. @f]")
+    add(tr("For MCX and MCZ, x lists the k control bits. With no controls the empty product is one and the identity block is omitted. See @ref srcGateCommands and @ref commands.",
+           "В MCX и MCZ вектор x содержит k управляющих битов. Без управляющих битов пустое произведение равно единице, а единичный блок отсутствует. См. @ref srcGateCommands и @ref commands."))
     gates = {}
-    for cls, cli, rule in rows("gates"):
+    for cls, cli, matrix, action in rows("gates"):
         name, *args = cli.split()
         if name == "phase":
             name = "p"
         if "." in cli:
             args.reverse()
         call = f"{name}({', '.join(args)})"
-        gates[cls] = gates[name] = f"`{call}` · `{cli}` · `{rule}`"
-        add(f"@section gate_{name} {cls}\n\n{ref(name)} · {ref(cls)}\n\n{gates[name]}")
+        gates[cls] = gates[name] = f'@ref gate_{name} "{tr("Matrix and action", "Матрица и действие")}"'
+        add(f"@section gate_{name} {cls}")
+        add(rf"@f[ {matrix},\qquad {action}. @f]")
+        add(f"@b Kotlin: `{call}` &emsp; @b CLI: `{cli}`")
+        add(tr("Source: ", "Код: ") + ref(name) + " · " + ref(cls))
 
     add(tr("@page commands CLI commands", "@page commands Команды CLI"))
     add(tr("Use spaces, no parentheses. `help`, `exit` and `circuit` work immediately. Editing, @ref gates, `list`, `draw` and `run` require a circuit (Create a circuit first.). During confirmation answer yes or no. Edits are silent and invalidate the result. Queries require a successful run since the last edit (Run the current circuit first.).",
            "Используйте пробелы без скобок. Сразу доступны `help`, `exit` и `circuit`. Для правок, гейтов (@ref gates), `list`, `draw` и `run` нужна цепь (Create a circuit first.). При подтверждении ответьте yes или no. Правки без вывода сбрасывают результат. Запросы требуют успешного запуска после последней правки (Run the current circuit first.)."))
-    add(tr("STATE is a decimal index in [0,2^n) or exactly n bits in quotes or prefixed by 0b. Q is a comma list of distinct indices, least significant first; omission selects all when optional. Typical errors: `Invalid basis index`, `Qubit indices must be distinct`, `Angle must be finite.`, `Specify a gate after INDEX.` For index bounds see @ref edit. Invalid syntax prints picocli usage.",
-           "STATE — десятичный индекс от 0 до 2^n исключительно или ровно n бит в кавычках либо с префиксом 0b. Q — различные индексы через запятую от младшего к старшему; по умолчанию берутся все. Типичные ошибки: `Invalid basis index`, `Qubit indices must be distinct`, `Angle must be finite.`, `Specify a gate after INDEX.` Границы индексов — @ref edit. При ошибке синтаксиса picocli выводит подсказку."))
+    add(tr(r"STATE is a decimal index @f$0\le j<2^n@f$ or exactly n bits in quotes or prefixed by 0b. Q is a comma list of distinct indices, least significant first; omission selects all when optional. Typical errors: `Invalid basis index`, `Qubit indices must be distinct`, `Angle must be finite.`, `Specify a gate after INDEX.` For index bounds see @ref edit. Invalid syntax prints picocli usage.",
+           r"STATE — десятичный индекс @f$0\le j<2^n@f$ или ровно n бит в кавычках либо с префиксом 0b. Q — различные индексы через запятую от младшего к старшему; по умолчанию берутся все. Типичные ошибки: `Invalid basis index`, `Qubit indices must be distinct`, `Angle must be finite.`, `Specify a gate after INDEX.` Границы индексов — @ref edit. При ошибке синтаксиса picocli выводит подсказку."))
     commands = {}
     for usage, api, en, r in rows("commands"):
         cmd = usage.split()[0]
@@ -58,19 +74,22 @@ def reference(lang, inventory, tests, code):
         add(f"@section cmd_{cmd} {cmd}\n\n{commands[cmd]}\n\n" + " · ".join(links))
 
     add(tr("@page sources Kotlin source reference", "@page sources Справочник по исходному коду Kotlin"))
-    add(tr("Each entry gives its line and Kotlin definition. Read `val` as read-only binding, `var` as mutable and `get()` as computed on access. A primary constructor follows the type name. Parameter defaults follow `=`. Examples using internal or private members apply in their declaring scope. @ref development covers build inputs and tests.",
-           "Для каждого объявления даны номер строки и определение Kotlin. `val` запрещает переприсваивание, `var` допускает его, `get()` вычисляет значение при чтении. Первичный конструктор следует за именем типа. Значения по умолчанию стоят после `=`. Примеры для внутренних и приватных членов относятся к области их видимости. Сборка и тесты — @ref development."))
+    add(tr("The printed reference lists signatures and line numbers. Open the matching HTML entry for the implementation. Read `val` as read-only binding, `var` as mutable and `get()` as computed on access. A primary constructor follows the type name. Parameter defaults follow `=`. Examples using internal or private members apply in their declaring scope.",
+           "В печатном справочнике приведены сигнатуры и номера строк. Реализации доступны в соответствующем разделе HTML. `val` запрещает переприсваивание, `var` допускает его, `get()` вычисляет значение при чтении. Первичный конструктор следует за именем типа. Значения по умолчанию стоят после `=`. Примеры для внутренних и приватных членов относятся к области их видимости."))
     add(tr("Shared contracts: `require` throws IllegalArgumentException; `check`, `checkNotNull` and `error` throw IllegalStateException. List and array bounds raise IndexOutOfBoundsException. `multiplyExact` raises ArithmeticException on overflow. Unless indicated by writes or callbacks, queries preserve the receiver. All tolerances are finite, absolute and nonnegative.",
            "Общие условия: `require` вызывает IllegalArgumentException; `check`, `checkNotNull` и `error` — IllegalStateException. Выход за границы списка или массива вызывает IndexOutOfBoundsException. Переполнение `multiplyExact` вызывает ArithmeticException. Запросы сохраняют объект, кроме явных записей и вызовов переданных функций. Допуски конечны, абсолютны и неотрицательны."))
     for module in ("src", "cli"):
-        add("**" + module + "**\n")
+        add(f"`{module}/`")
         add("\n".join(f"- @subpage src{p.stem}" for p in inventory if p.parts[0] == module))
     from contracts import describe
     for path, entries in inventory.items():
         stem = path.stem
         info, example, guide = files[stem]
         add(f"@page src{stem} {stem}.kt\n\n`{path}`\n\n`{entries[0][1]}` · @ref sources · @ref {guide}")
-        add(info + code(example))
+        add(info)
+        if stem in FORMULAS:
+            add(rf"@f[ {FORMULAS[stem]} @f]")
+        add(code(example))
         add("\n".join(f'- @ref {key} "{name} : {line}"' for key, _, name, _, line, _ in entries))
         for key, _, name, kind, line, fragment in entries:
             add(f"@section {key} {name} : {line}")
@@ -94,25 +113,4 @@ def reference(lang, inventory, tests, code):
             if kind == "KtPrimaryConstructor":
                 body = name.split(".")[-2] + " " + body
             add(code(body))
-    add(development(tr, inventory, tests))
     return "\n\n".join(result) + "\n"
-
-
-def development(tr, inventory, tests):
-    text = [tr("@page development Developer materials", "@page development Материалы для разработчиков")]
-    text.append(tr("Build with @ref start. `./mvnw verify` runs the library suite including @ref comparison. Reinstall before testing the separate CLI. The dependency chain is CLI → circuit and simulator → gate and state → math. Circuit extensions create gates; QASM reads operations without running them. See @ref sources.",
-                   "Сборка — @ref start. `./mvnw verify` запускает тесты библиотеки, включая @ref comparison. Перед тестами отдельного CLI переустановите библиотеку. Цепочка зависимостей: CLI → circuit и simulator → gate и state → math. Расширения цепи создают гейты; QASM читает операции без запуска. См. @ref sources."))
-    for filename, en, ru in rows("build-inputs"):
-        text.append(f"`{filename}` — {tr(en, ru)}")
-    summaries = {name: (link, tr(en, ru)) for name, link, en, ru in rows("tests")}
-    assert set(summaries) == {p.stem for p in tests}
-    for module in ("src", "cli", "research"):
-        text.append(f"@section tests_{module} {module}")
-        for path in tests:
-            if path.parts[0] != module:
-                continue
-            target, summary = summaries[path.stem]
-            test = path.stem if path.stem.endswith("Test") else "ReferenceComparisonTest"
-            command = "./mvnw " + ("-f cli/pom.xml " if module == "cli" else "") + f"-Dtest={test} test"
-            text.append(f"`{path}`\n\n@ref {target} · {summary}\n\n`{command}`")
-    return "\n\n".join(text)

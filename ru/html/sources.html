@@ -106,9 +106,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sources.html',
   <div class="headertitle"><div class="title">Справочник по исходному коду Kotlin </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Для каждого объявления даны номер строки и определение Kotlin. <span class="tt">val</span> запрещает переприсваивание, <span class="tt">var</span> допускает его, <span class="tt">get()</span> вычисляет значение при чтении. Первичный конструктор следует за именем типа. Значения по умолчанию стоят после <span class="tt">=</span>. Примеры для внутренних и приватных членов относятся к области их видимости. Сборка и тесты — <a class="el" href="development.html" title="Материалы для разработчиков">Материалы для разработчиков</a>.</p>
+<div class="textblock"><p>В печатном справочнике приведены сигнатуры и номера строк. Реализации доступны в соответствующем разделе HTML. <span class="tt">val</span> запрещает переприсваивание, <span class="tt">var</span> допускает его, <span class="tt">get()</span> вычисляет значение при чтении. Первичный конструктор следует за именем типа. Значения по умолчанию стоят после <span class="tt">=</span>. Примеры для внутренних и приватных членов относятся к области их видимости.</p>
 <p>Общие условия: <span class="tt">require</span> вызывает IllegalArgumentException; <span class="tt">check</span>, <span class="tt">checkNotNull</span> и <span class="tt">error</span> — IllegalStateException. Выход за границы списка или массива вызывает IndexOutOfBoundsException. Переполнение <span class="tt">multiplyExact</span> вызывает ArithmeticException. Запросы сохраняют объект, кроме явных записей и вызовов переданных функций. Допуски конечны, абсолютны и неотрицательны.</p>
-<p>src**</p>
+<p><span class="tt">src/</span></p>
 <ul>
 <li><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a></li>
 <li><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a></li>
@@ -130,9 +130,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sources.html',
 <li><a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a></li>
 <li><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a></li>
 <li><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a></li>
-<li><p class="startli"><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a></p>
-<p class="startli">cli**</p>
-</li>
+<li><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a></li>
+</ul>
+<p><span class="tt">cli/</span></p>
+<ul>
 <li><a class="el" href="src_commands.html" title="Commands.kt">Commands.kt</a></li>
 <li><a class="el" href="src_console.html" title="Console.kt">Console.kt</a></li>
 <li><a class="el" href="src_gate_commands.html" title="GateCommands.kt">GateCommands.kt</a></li>

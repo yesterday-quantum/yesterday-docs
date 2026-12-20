@@ -32,8 +32,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "commands.html",
-"src_complex_vector.html#ComplexVector_ComplexVector_storage_9",
-"src_two_qubit_gates.html#TwoQubitGates_cx_10"
+"src_complex_vector.html#ComplexVector_ComplexVector_times_68",
+"start.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -108,7 +108,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_commands.h
 <div class="contents">
 <div class="textblock"><p><span class="tt">cli/src/main/kotlin/to/north/yesterday/cli/Commands.kt</span></p>
 <p><span class="tt">to.north.yesterday.cli</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
-<p>Один обработчик picocli на консоль. Пишет в PrintWriter, передаёт изменения Session и сообщает о выходе через finished. </p><pre class="fragment">Commands(Session(), out) { 80 }
+<p>Один обработчик picocli на консоль. Пишет в PrintWriter, передаёт изменения Session и сообщает о выходе через finished.</p>
+<pre class="fragment">Commands(Session(), out) { 80 }
 </pre><ul>
 <li><a class="el" href="#Commands_Commands_9" title="Commands : 9">Commands : 9</a></li>
 <li><a class="el" href="#Commands_Commands_constructor_10" title="Commands.constructor : 10">Commands.constructor : 10</a></li>
@@ -234,7 +235,7 @@ fun run() {
 </pre><h1 class="doxsection"><a class="anchor" id="Commands_Commands_show_54"></a>
 Commands.show : 54</h1>
 <p><a class="el" href="src_commands.html" title="Commands.kt">Commands.kt</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
-<p><span class="tt">show [--precision D] [--non-zero]</span> — Таблица амплитуд и вероятностей. D по умолчанию 6; Decimals must be between 0 and 15. Фильтр скрывает P &lt;= 1e-12.</p>
+<p><span class="tt">show [--precision D] [--non-zero]</span> — Таблица амплитуд и вероятностей. D по умолчанию 6; Decimals must be between 0 and 15. Фильтр скрывает <picture><source srcset="form_45_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P\le10^{-12}$" src="form_45.svg" width="56" height="14"/></picture>.</p>
 <pre class="fragment">@Command(description = ["Display the latest simulation."])
 fun show(
     @Option(names = ["--precision"], paramLabel = "DIGITS", defaultValue = "6", description = ["Decimal places (0 to 15)."]) precision: Int,

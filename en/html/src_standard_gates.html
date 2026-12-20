@@ -108,7 +108,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_standard_g
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/gate/StandardGates.kt</span></p>
 <p><span class="tt">to.north.yesterday.gate</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p>Fixed gates are singletons. Construct parameterized gates per angle or arity. X and multi-control kernels scan masks directly. </p><pre class="fragment">PhaseGate(0.5)
+<p>Fixed gates are singletons. Construct parameterized gates per angle or arity. X and multi-control kernels scan masks directly.</p>
+<pre class="fragment">PhaseGate(0.5)
 </pre><ul>
 <li><a class="el" href="#StandardGates_ControlledHGate_11" title="ControlledHGate : 11">ControlledHGate : 11</a></li>
 <li><a class="el" href="#StandardGates_ControlledXGate_25" title="ControlledXGate : 25">ControlledXGate : 25</a></li>
@@ -172,7 +173,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_standard_g
 <h1 class="doxsection"><a class="anchor" id="StandardGates_ControlledHGate_11"></a>
 ControlledHGate : 11</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">ch(0, 1)</span> · <span class="tt">ch 0 1</span> · <span class="tt">diag(I2,H)</span></p>
+<p><a class="el" href="gates.html#gate_ch" title="ControlledHGate">Matrix and action</a></p>
 <pre class="fragment">object ControlledHGate : MatrixGate(
     name = "Controlled H",
     symbol = "CH",
@@ -188,7 +189,7 @@ ControlledHGate : 11</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_ControlledXGate_25"></a>
 ControlledXGate : 25</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">cx(0, 1)</span> · <span class="tt">cx 0 1</span> · <span class="tt">diag(I2,X)</span></p>
+<p><a class="el" href="gates.html#gate_cx" title="ControlledXGate">Matrix and action</a></p>
 <pre class="fragment">object ControlledXGate : MatrixGate(
     name = "Controlled X",
     symbol = "CX",
@@ -203,7 +204,7 @@ ControlledXGate : 25</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_ControlledYGate_38"></a>
 ControlledYGate : 38</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">cy(0, 1)</span> · <span class="tt">cy 0 1</span> · <span class="tt">diag(I2,Y)</span></p>
+<p><a class="el" href="gates.html#gate_cy" title="ControlledYGate">Matrix and action</a></p>
 <pre class="fragment">object ControlledYGate : MatrixGate(
     name = "Controlled Y",
     symbol = "CY",
@@ -218,7 +219,7 @@ ControlledYGate : 38</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_ControlledZGate_51"></a>
 ControlledZGate : 51</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">cz(0, 1)</span> · <span class="tt">cz 0 1</span> · <span class="tt">diag(I2,Z)</span></p>
+<p><a class="el" href="gates.html#gate_cz" title="ControlledZGate">Matrix and action</a></p>
 <pre class="fragment">object ControlledZGate : MatrixGate(
     name = "Controlled Z",
     symbol = "CZ",
@@ -230,7 +231,7 @@ ControlledZGate : 51</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_FredkinGate_61"></a>
 FredkinGate : 61</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">cswap(0, 1, 2)</span> · <span class="tt">cswap 0 1 2</span> · <span class="tt">101 &lt;-&gt; 110</span></p>
+<p><a class="el" href="gates.html#gate_cswap" title="FredkinGate">Matrix and action</a></p>
 <pre class="fragment">object FredkinGate : MatrixGate(
     name = "Fredkin",
     symbol = "CSWAP",
@@ -245,7 +246,7 @@ FredkinGate : 61</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_HadamardGate_74"></a>
 HadamardGate : 74</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">h(0)</span> · <span class="tt">h 0</span> · <span class="tt">H = [[1,1],[1,-1]] / sqrt(2)</span></p>
+<p><a class="el" href="gates.html#gate_h" title="HadamardGate">Matrix and action</a></p>
 <pre class="fragment">object HadamardGate : MatrixGate(
     name = "Hadamard",
     symbol = "H",
@@ -258,12 +259,12 @@ HadamardGate : 74</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledXGate_84"></a>
 MultiControlledXGate : 84</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcx(0, 1, 2)</span> · <span class="tt">mcx 0 1 2</span> · <span class="tt">11...10 &lt;-&gt; 11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcx" title="MultiControlledXGate">Matrix and action</a></p>
 <pre class="fragment">class MultiControlledXGate(override val qubitCount: Int) : Gate
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledXGate_constructor_85"></a>
 MultiControlledXGate.constructor : 85</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcx(0, 1, 2)</span> · <span class="tt">mcx 0 1 2</span> · <span class="tt">11...10 &lt;-&gt; 11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcx" title="MultiControlledXGate">Matrix and action</a></p>
 <pre class="fragment">MultiControlledXGate (override val qubitCount: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledXGate_qubitCount_85"></a>
 MultiControlledXGate.qubitCount : 85</h1>
@@ -283,7 +284,7 @@ MultiControlledXGate.symbol : 87</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledXGate_init_89"></a>
 MultiControlledXGate.init : 89</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcx(0, 1, 2)</span> · <span class="tt">mcx 0 1 2</span> · <span class="tt">11...10 &lt;-&gt; 11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcx" title="MultiControlledXGate">Matrix and action</a></p>
 <pre class="fragment">init {
     require(qubitCount &gt; 0) { "$symbol requires at least one qubit" }
 }
@@ -316,12 +317,12 @@ MultiControlledXGate.toString : 111</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledZGate_114"></a>
 MultiControlledZGate : 114</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcz(0, 1, 2)</span> · <span class="tt">mcz 0 1 2</span> · <span class="tt">11...11 -&gt; -11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcz" title="MultiControlledZGate">Matrix and action</a></p>
 <pre class="fragment">class MultiControlledZGate(override val qubitCount: Int) : Gate
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledZGate_constructor_115"></a>
 MultiControlledZGate.constructor : 115</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcz(0, 1, 2)</span> · <span class="tt">mcz 0 1 2</span> · <span class="tt">11...11 -&gt; -11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcz" title="MultiControlledZGate">Matrix and action</a></p>
 <pre class="fragment">MultiControlledZGate (override val qubitCount: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledZGate_qubitCount_115"></a>
 MultiControlledZGate.qubitCount : 115</h1>
@@ -341,7 +342,7 @@ MultiControlledZGate.symbol : 117</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_MultiControlledZGate_init_119"></a>
 MultiControlledZGate.init : 119</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">mcz(0, 1, 2)</span> · <span class="tt">mcz 0 1 2</span> · <span class="tt">11...11 -&gt; -11...11</span></p>
+<p><a class="el" href="gates.html#gate_mcz" title="MultiControlledZGate">Matrix and action</a></p>
 <pre class="fragment">init {
     require(qubitCount &gt; 0) { "$symbol requires at least one qubit" }
 }
@@ -371,7 +372,7 @@ MultiControlledZGate.toString : 138</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PauliXGate_141"></a>
 PauliXGate : 141</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">x(0)</span> · <span class="tt">x 0</span> · <span class="tt">X = [[0,1],[1,0]]</span></p>
+<p><a class="el" href="gates.html#gate_x" title="PauliXGate">Matrix and action</a></p>
 <pre class="fragment">object PauliXGate : MatrixGate(
     name = "Pauli X",
     symbol = "X",
@@ -399,7 +400,7 @@ PauliXGate.apply : 150</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PauliYGate_163"></a>
 PauliYGate : 163</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">y(0)</span> · <span class="tt">y 0</span> · <span class="tt">Y = [[0,-i],[i,0]]</span></p>
+<p><a class="el" href="gates.html#gate_y" title="PauliYGate">Matrix and action</a></p>
 <pre class="fragment">object PauliYGate : MatrixGate(
     name = "Pauli Y",
     symbol = "Y",
@@ -412,7 +413,7 @@ PauliYGate : 163</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PauliZGate_173"></a>
 PauliZGate : 173</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">z(0)</span> · <span class="tt">z 0</span> · <span class="tt">Z = diag(1,-1)</span></p>
+<p><a class="el" href="gates.html#gate_z" title="PauliZGate">Matrix and action</a></p>
 <pre class="fragment">object PauliZGate : PhaseGate(PI, "Pauli Z", "Z")
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PauliZGate_toString_174"></a>
 PauliZGate.toString : 174</h1>
@@ -422,7 +423,7 @@ PauliZGate.toString : 174</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PhaseGate_177"></a>
 PhaseGate : 177</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">p(0.5, 0)</span> · <span class="tt">phase 0 0.5</span> · <span class="tt">P(a) = diag(1,exp(i*a))</span></p>
+<p><a class="el" href="gates.html#gate_p" title="PhaseGate">Matrix and action</a></p>
 <pre class="fragment">open class PhaseGate protected constructor(
     val angle: Double,
     name: String,
@@ -436,7 +437,7 @@ PhaseGate : 177</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PhaseGate_constructor_178"></a>
 PhaseGate.constructor : 178</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">p(0.5, 0)</span> · <span class="tt">phase 0 0.5</span> · <span class="tt">P(a) = diag(1,exp(i*a))</span></p>
+<p><a class="el" href="gates.html#gate_p" title="PhaseGate">Matrix and action</a></p>
 <pre class="fragment">PhaseGate protected constructor(
     val angle: Double,
     name: String,
@@ -450,7 +451,7 @@ PhaseGate.angle : 179</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PhaseGate_constructor_188"></a>
 PhaseGate.constructor : 188</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">p(0.5, 0)</span> · <span class="tt">phase 0 0.5</span> · <span class="tt">P(a) = diag(1,exp(i*a))</span></p>
+<p><a class="el" href="gates.html#gate_p" title="PhaseGate">Matrix and action</a></p>
 <pre class="fragment">constructor(angle: Double) : this(angle, "Phase", "P")
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_PhaseGate_toString_190"></a>
 PhaseGate.toString : 190</h1>
@@ -460,7 +461,7 @@ PhaseGate.toString : 190</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationXGate_193"></a>
 RotationXGate : 193</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">rx(0.5, 0)</span> · <span class="tt">rx 0 0.5</span> · <span class="tt">[[c,-i*s],[-i*s,c]]</span></p>
+<p><a class="el" href="gates.html#gate_rx" title="RotationXGate">Matrix and action</a></p>
 <pre class="fragment">class RotationXGate(val angle: Double) : MatrixGate(
     name = "Rotation X",
     symbol = "RX",
@@ -470,7 +471,7 @@ RotationXGate : 193</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationXGate_constructor_194"></a>
 RotationXGate.constructor : 194</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">rx(0.5, 0)</span> · <span class="tt">rx 0 0.5</span> · <span class="tt">[[c,-i*s],[-i*s,c]]</span></p>
+<p><a class="el" href="gates.html#gate_rx" title="RotationXGate">Matrix and action</a></p>
 <pre class="fragment">RotationXGate (val angle: Double)
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationXGate_angle_194"></a>
 RotationXGate.angle : 194</h1>
@@ -503,7 +504,7 @@ RotationXGate.Companion.rotationMatrix : 203</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationYGate_215"></a>
 RotationYGate : 215</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">ry(0.5, 0)</span> · <span class="tt">ry 0 0.5</span> · <span class="tt">[[c,-s],[s,c]]</span></p>
+<p><a class="el" href="gates.html#gate_ry" title="RotationYGate">Matrix and action</a></p>
 <pre class="fragment">class RotationYGate(val angle: Double) : MatrixGate(
     name = "Rotation Y",
     symbol = "RY",
@@ -513,7 +514,7 @@ RotationYGate : 215</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationYGate_constructor_216"></a>
 RotationYGate.constructor : 216</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">ry(0.5, 0)</span> · <span class="tt">ry 0 0.5</span> · <span class="tt">[[c,-s],[s,c]]</span></p>
+<p><a class="el" href="gates.html#gate_ry" title="RotationYGate">Matrix and action</a></p>
 <pre class="fragment">RotationYGate (val angle: Double)
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationYGate_angle_216"></a>
 RotationYGate.angle : 216</h1>
@@ -546,7 +547,7 @@ RotationYGate.Companion.rotationMatrix : 225</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationZGate_237"></a>
 RotationZGate : 237</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">rz(0.5, 0)</span> · <span class="tt">rz 0 0.5</span> · <span class="tt">diag(exp(-i*a/2),exp(i*a/2))</span></p>
+<p><a class="el" href="gates.html#gate_rz" title="RotationZGate">Matrix and action</a></p>
 <pre class="fragment">class RotationZGate(val angle: Double) : MatrixGate(
     name = "Rotation Z",
     symbol = "RZ",
@@ -559,7 +560,7 @@ RotationZGate : 237</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationZGate_constructor_238"></a>
 RotationZGate.constructor : 238</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">rz(0.5, 0)</span> · <span class="tt">rz 0 0.5</span> · <span class="tt">diag(exp(-i*a/2),exp(i*a/2))</span></p>
+<p><a class="el" href="gates.html#gate_rz" title="RotationZGate">Matrix and action</a></p>
 <pre class="fragment">RotationZGate (val angle: Double)
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_RotationZGate_angle_238"></a>
 RotationZGate.angle : 238</h1>
@@ -574,7 +575,7 @@ RotationZGate.toString : 247</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_SGate_250"></a>
 SGate : 250</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">s(0)</span> · <span class="tt">s 0</span> · <span class="tt">P(pi/2)</span></p>
+<p><a class="el" href="gates.html#gate_s" title="SGate">Matrix and action</a></p>
 <pre class="fragment">object SGate : PhaseGate(PI / 2, "S", "S")
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_SGate_toString_251"></a>
 SGate.toString : 251</h1>
@@ -584,7 +585,7 @@ SGate.toString : 251</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_SdgGate_254"></a>
 SdgGate : 254</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">sdg(0)</span> · <span class="tt">sdg 0</span> · <span class="tt">P(-pi/2)</span></p>
+<p><a class="el" href="gates.html#gate_sdg" title="SdgGate">Matrix and action</a></p>
 <pre class="fragment">object SdgGate : PhaseGate(-PI / 2, "S dagger", "S†")
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_SdgGate_toString_255"></a>
 SdgGate.toString : 255</h1>
@@ -594,7 +595,7 @@ SdgGate.toString : 255</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_SwapGate_258"></a>
 SwapGate : 258</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">swap(0, 1)</span> · <span class="tt">swap 0 1</span> · <span class="tt">01 &lt;-&gt; 10</span></p>
+<p><a class="el" href="gates.html#gate_swap" title="SwapGate">Matrix and action</a></p>
 <pre class="fragment">object SwapGate : MatrixGate(
     name = "Swap",
     symbol = "SWAP",
@@ -609,7 +610,7 @@ SwapGate : 258</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_TGate_271"></a>
 TGate : 271</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">t(0)</span> · <span class="tt">t 0</span> · <span class="tt">P(pi/4)</span></p>
+<p><a class="el" href="gates.html#gate_t" title="TGate">Matrix and action</a></p>
 <pre class="fragment">object TGate : PhaseGate(PI / 4, "T", "T")
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_TGate_toString_272"></a>
 TGate.toString : 272</h1>
@@ -619,7 +620,7 @@ TGate.toString : 272</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_TdgGate_275"></a>
 TdgGate : 275</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">tdg(0)</span> · <span class="tt">tdg 0</span> · <span class="tt">P(-pi/4)</span></p>
+<p><a class="el" href="gates.html#gate_tdg" title="TdgGate">Matrix and action</a></p>
 <pre class="fragment">object TdgGate : PhaseGate(-PI / 4, "T dagger", "T†")
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_TdgGate_toString_276"></a>
 TdgGate.toString : 276</h1>
@@ -629,7 +630,7 @@ TdgGate.toString : 276</h1>
 </pre><h1 class="doxsection"><a class="anchor" id="StandardGates_ToffoliGate_279"></a>
 ToffoliGate : 279</h1>
 <p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · <a class="el" href="gates.html" title="Gate catalogue">Gate catalogue</a></p>
-<p><span class="tt">ccx(0, 1, 2)</span> · <span class="tt">ccx 0 1 2</span> · <span class="tt">110 &lt;-&gt; 111</span></p>
+<p><a class="el" href="gates.html#gate_ccx" title="ToffoliGate">Matrix and action</a></p>
 <pre class="fragment">object ToffoliGate : MatrixGate(
     name = "Toffoli",
     symbol = "CCX",
