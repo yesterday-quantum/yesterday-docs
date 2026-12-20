@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: StateVectorSimulator.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_state_vector_simulator.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vector_simulator.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">StateVectorSimulator.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/simulator/StateVectorSimulator.kt</span></p>
+<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском 1e-10 и передаёт владение результату. Допускает повторный запуск. </p><pre class="fragment">StateVectorSimulator().run(bell)
+</pre><ul>
+<li><a class="el" href="#StateVectorSimulator_StateVectorSimulator_26" title="StateVectorSimulator : 26">StateVectorSimulator : 26</a></li>
+<li><a class="el" href="#StateVectorSimulator_StateVectorSimulator_run_27" title="StateVectorSimulator.run : 27">StateVectorSimulator.run : 27</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="StateVectorSimulator_StateVectorSimulator_26"></a>
+StateVectorSimulator : 26</h1>
+<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском 1e-10 и передаёт владение результату. Допускает повторный запуск.</p>
+<pre class="fragment">class StateVectorSimulator
+</pre><h1 class="doxsection"><a class="anchor" id="StateVectorSimulator_StateVectorSimulator_run_27"></a>
+StateVectorSimulator.run : 27</h1>
+<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Возвращает конечное чистое состояние в объекте результата. <span class="tt">run(bell)</span></p>
+<pre class="fragment">fun run(circuit: Circuit): SimulationResult {
+    val state = StateVector(circuit.qubitCount)
+    for (operation in circuit.operations) {
+        operation.gate.apply(state, operation.qubits)
+    }
+
+    check(state.isNormalized()) { "Invalid squared norm after simulation" }
+    return SimulationResult(state)
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

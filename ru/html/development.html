@@ -1,0 +1,252 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: Материалы для разработчиков</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/development.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('development.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Материалы для разработчиков </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Сборка — <a class="el" href="start.html" title="Быстрый старт">Быстрый старт</a>. <span class="tt">./mvnw verify</span> запускает тесты библиотеки, включая <a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a>. Перед тестами отдельного CLI переустановите библиотеку. Цепочка зависимостей: CLI → circuit и simulator → gate и state → math. Расширения цепи создают гейты; QASM читает операции без запуска. См. <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a>.</p>
+<p><span class="tt">pom.xml</span> — JAR библиотеки, компиляция Kotlin, JUnit и эталоны research. Запуск: ./mvnw verify; см. <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a>.</p>
+<p><span class="tt">mvnw</span> — Загрузка Maven в POSIX, чтение настроек обёртки и передача целей Maven.</p>
+<p><span class="tt">mvnw.cmd</span> — Вариант для Windows: mvnw.cmd install.</p>
+<p><span class="tt">.mvn/wrapper/maven-wrapper.properties</span> — Адрес дистрибутива Maven 3.9.9 для обоих скриптов.</p>
+<p><span class="tt">cli/pom.xml</span> — Компиляция с локальной библиотекой, JLine и picocli. Shade упаковывает приложение с точкой входа <a class="el" href="src_main.html" title="Main.kt">Main.kt</a>.</p>
+<p><span class="tt">cli/yesterday-cli</span> — Запускает соседний yesterday-cli.jar либо target/yesterday-cli.jar и передаёт аргументы в <a class="el" href="src_main.html" title="Main.kt">Main.kt</a>.</p>
+<p><span class="tt">src/main/kotlin/to/north/yesterday/.gitkeep</span> — Пустой файл для каталога исходников, при запуске не используется.</p>
+<p><span class="tt">src/main/resources/.gitkeep</span> — Пустой файл для каталога ресурсов без данных.</p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/.gitkeep</span> — Пустой файл для каталога тестов.</p>
+<p><span class="tt">src/test/resources/.gitkeep</span> — Пустой файл для каталога тестовых ресурсов.</p>
+<p><span class="tt">research/data/cirq.csv</span> — 148 базисных строк для <a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a> из research/cirq_cases.py.</p>
+<p><span class="tt">research/data/pennylane.csv</span> — 148 базисных строк для <a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a> из research/pennylane_cases.py.</p>
+<p><span class="tt">research/data/qiskit.csv</span> — 148 базисных строк для <a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a> из research/qiskit_cases.py.</p>
+<p><span class="tt">research/export_csv.py</span> — Общая запись CSV: case, index, bits, real, imaginary, probability. Вызывается всеми тремя генераторами.</p>
+<p><span class="tt">research/requirements.txt</span> — Версии пакетов генераторов эталонов; см. <a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="tests_src"></a>
+src</h1>
+<p><span class="tt">src/test/kotlin/GroverExampleTest.kt</span></p>
+<p><a class="el" href="theory.html#grover" title="Гровер">Гровер</a> · Аналитическая кривая успеха, неверные цели и рабочие биты поиска по чётности.</p>
+<p><span class="tt">./mvnw -Dtest=GroverExampleTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/BuildTest.kt</span></p>
+<p><a class="el" href="start.html" title="Быстрый старт">Быстрый старт</a> · Проверка запуска тестов Kotlin через JUnit.</p>
+<p><span class="tt">./mvnw -Dtest=BuildTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/circuit/CircuitDrawingTest.kt</span></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · Схема Белла, незатронутые линии и переносы в двух стилях.</p>
+<p><span class="tt">./mvnw -Dtest=CircuitDrawingTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/circuit/CircuitTest.kt</span></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · Порядок операций, правки, ограничения регистра и операндов.</p>
+<p><span class="tt">./mvnw -Dtest=CircuitTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/circuit/GateOperationTest.kt</span></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · Связывание операндов, их число и защитное копирование.</p>
+<p><span class="tt">./mvnw -Dtest=GateOperationTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/circuit/extensions/CircuitExtensionsTest.kt</span></p>
+<p><a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a> · Сокращения гейтов и порядок операндов в перегрузках.</p>
+<p><span class="tt">./mvnw -Dtest=CircuitExtensionsTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/HadamardGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_h" title="HadamardGate">HadamardGate</a> · Суперпозиция, относительная фаза и отмена вторым применением.</p>
+<p><span class="tt">./mvnw -Dtest=HadamardGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/MatrixGateTest.kt</span></p>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · Проверки метаданных, размерности и унитарности.</p>
+<p><span class="tt">./mvnw -Dtest=MatrixGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/MultiControlledGateTest.kt</span></p>
+<p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · Согласие с матричным расчётом и большие маски.</p>
+<p><span class="tt">./mvnw -Dtest=MultiControlledGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/PauliXGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_x" title="PauliXGate">PauliXGate</a> · Изоляция цели и сравнение обмена с матричным расчётом.</p>
+<p><span class="tt">./mvnw -Dtest=PauliXGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/PauliYGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_y" title="PauliYGate">PauliYGate</a> · Мнимые фазы и отмена вторым применением.</p>
+<p><span class="tt">./mvnw -Dtest=PauliYGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/PhaseGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_p" title="PhaseGate">PhaseGate</a> · Обозначения фиксированных фаз и общая фаза относительно RZ.</p>
+<p><span class="tt">./mvnw -Dtest=PhaseGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/RotationXGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_rx" title="RotationXGate">RotationXGate</a> · Конечность углов и мнимые амплитуды.</p>
+<p><span class="tt">./mvnw -Dtest=RotationXGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/RotationYGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_ry" title="RotationYGate">RotationYGate</a> · Четверть оборота, обратное вращение и знак полного оборота.</p>
+<p><span class="tt">./mvnw -Dtest=RotationYGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/RotationZGateTest.kt</span></p>
+<p><a class="el" href="gates.html#gate_rz" title="RotationZGate">RotationZGate</a> · Относительные фазы и обратные вращения.</p>
+<p><span class="tt">./mvnw -Dtest=RotationZGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/ThreeQubitGateTest.kt</span></p>
+<p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · Таблица истинности Тоффоли и несоседние операнды Фредкина.</p>
+<p><span class="tt">./mvnw -Dtest=ThreeQubitGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/gate/TwoQubitGateTest.kt</span></p>
+<p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · Управляемые гейты и порядок обмена.</p>
+<p><span class="tt">./mvnw -Dtest=TwoQubitGateTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/math/ComplexMatrixTest.kt</span></p>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · Форма, индексы, произведения и свойства матриц.</p>
+<p><span class="tt">./mvnw -Dtest=ComplexMatrixTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/math/ComplexTest.kt</span></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · Комплексная арифметика и проверка допусков.</p>
+<p><span class="tt">./mvnw -Dtest=ComplexTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/math/ComplexVectorTest.kt</span></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · Операции над векторами, нормы и независимость памяти.</p>
+<p><span class="tt">./mvnw -Dtest=ComplexVectorTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/qasm/OpenQasm3Test.kt</span></p>
+<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · Порядок инструкций, правки и отказ для пользовательских гейтов.</p>
+<p><span class="tt">./mvnw -Dtest=OpenQasm3Test test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/simulator/GatesTest.kt</span></p>
+<p><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a> · Изменения битов и условные изменения фазы для X и MCZ.</p>
+<p><span class="tt">./mvnw -Dtest=GatesTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/simulator/ProbabilityHistogramTest.kt</span></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · Высоты столбцов и сохранение порядка и шкалы при переносах.</p>
+<p><span class="tt">./mvnw -Dtest=ProbabilityHistogramTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/simulator/ProbabilityPrecisionTest.kt</span></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · Малые вклады в нормы, маргинальные вероятности и измерение.</p>
+<p><span class="tt">./mvnw -Dtest=ProbabilityPrecisionTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/simulator/SamplingTest.kt</span></p>
+<p><a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a> · Воспроизводимые счётчики, порядок выбора и неверное число повторов.</p>
+<p><span class="tt">./mvnw -Dtest=SamplingTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/simulator/SimulationResultTest.kt</span></p>
+<p><a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a> · Запросы по базису, маргинальные вероятности и изоляция возвращаемых данных.</p>
+<p><span class="tt">./mvnw -Dtest=SimulationResultTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/simulator/StateVectorSimulatorTest.kt</span></p>
+<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · Начальное нулевое состояние, младший бит и направление управления.</p>
+<p><span class="tt">./mvnw -Dtest=StateVectorSimulatorTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/state/MeasurementTest.kt</span></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · Повторяемость после коллапса и корреляции Белла.</p>
+<p><span class="tt">./mvnw -Dtest=MeasurementTest test</span></p>
+<p><span class="tt">src/test/kotlin/to/north/yesterday/state/StateVectorTest.kt</span></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · Границы регистра, индексы и операции с вектором.</p>
+<p><span class="tt">./mvnw -Dtest=StateVectorTest test</span></p>
+<h1 class="doxsection"><a class="anchor" id="tests_cli"></a>
+cli</h1>
+<p><span class="tt">cli/src/test/kotlin/to/north/yesterday/cli/ConsoleTest.kt</span></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · Переходы сеанса, настройки вывода и сброс результата.</p>
+<p><span class="tt">./mvnw -f cli/pom.xml -Dtest=ConsoleTest test</span></p>
+<p><span class="tt">cli/src/test/kotlin/to/north/yesterday/cli/ScriptProcessTest.kt</span></p>
+<p><a class="el" href="src_main.html" title="Main.kt">Main.kt</a> · Расширение скрипта, отсутствие файлов и ошибки процесса.</p>
+<p><span class="tt">./mvnw -f cli/pom.xml -Dtest=ScriptProcessTest test</span></p>
+<h1 class="doxsection"><a class="anchor" id="tests_research"></a>
+research</h1>
+<p><span class="tt">research/src/test/kotlin/to/north/yesterday/reference/ReferenceCircuits.kt</span></p>
+<p><a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a> · Построение 16 цепей Kotlin по сценариям CSV.</p>
+<p><span class="tt">./mvnw -Dtest=ReferenceComparisonTest test</span></p>
+<p><span class="tt">research/src/test/kotlin/to/north/yesterday/reference/ReferenceComparisonTest.kt</span></p>
+<p><a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a> · Сравнения после согласования фазы и намеренные искажения эталонов.</p>
+<p><span class="tt">./mvnw -Dtest=ReferenceComparisonTest test</span></p>
+<p><span class="tt">research/src/test/kotlin/to/north/yesterday/reference/ReferenceCsv.kt</span></p>
+<p><a class="el" href="theory.html#comparison" title="Численная проверка">Численная проверка</a> · Чтение строк, проверка чисел и порядка битов.</p>
+<p><span class="tt">./mvnw -Dtest=ReferenceComparisonTest test</span> </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

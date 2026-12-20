@@ -1,0 +1,414 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: StateVector.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_state_vector.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vector.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">StateVector.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/state/StateVector.kt</span></p>
+<p><span class="tt">to.north.yesterday.state</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Изменяемый чистый регистр из 1–30 кубитов. Конструкторы и фабрики изолируют память. В строке ровно один двоичный знак на кубит. </p><pre class="fragment">StateVector(2)
+</pre><ul>
+<li><a class="el" href="#StateVector_StateVector_10" title="StateVector : 10">StateVector : 10</a></li>
+<li><a class="el" href="#StateVector_StateVector_constructor_11" title="StateVector.constructor : 11">StateVector.constructor : 11</a></li>
+<li><a class="el" href="#StateVector_StateVector_qubitCount_12" title="StateVector.qubitCount : 12">StateVector.qubitCount : 12</a></li>
+<li><a class="el" href="#StateVector_StateVector_amplitudes_13" title="StateVector.amplitudes : 13">StateVector.amplitudes : 13</a></li>
+<li><a class="el" href="#StateVector_StateVector_constructor_15" title="StateVector.constructor : 15">StateVector.constructor : 15</a></li>
+<li><a class="el" href="#StateVector_StateVector_size_18" title="StateVector.size : 18">StateVector.size : 18</a></li>
+<li><a class="el" href="#StateVector_StateVector_size_get_19" title="StateVector.size.get : 19">StateVector.size.get : 19</a></li>
+<li><a class="el" href="#StateVector_StateVector_get_21" title="StateVector.get : 21">StateVector.get : 21</a></li>
+<li><a class="el" href="#StateVector_StateVector_get_26" title="StateVector.get : 26">StateVector.get : 26</a></li>
+<li><a class="el" href="#StateVector_StateVector_probability_33" title="StateVector.probability : 33">StateVector.probability : 33</a></li>
+<li><a class="el" href="#StateVector_StateVector_probability_35" title="StateVector.probability : 35">StateVector.probability : 35</a></li>
+<li><a class="el" href="#StateVector_StateVector_probabilities_37" title="StateVector.probabilities : 37">StateVector.probabilities : 37</a></li>
+<li><a class="el" href="#StateVector_StateVector_measure_39" title="StateVector.measure : 39">StateVector.measure : 39</a></li>
+<li><a class="el" href="#StateVector_StateVector_isNormalized_77" title="StateVector.isNormalized : 77">StateVector.isNormalized : 77</a></li>
+<li><a class="el" href="#StateVector_StateVector_copy_80" title="StateVector.copy : 80">StateVector.copy : 80</a></li>
+<li><a class="el" href="#StateVector_StateVector_toVector_82" title="StateVector.toVector : 82">StateVector.toVector : 82</a></li>
+<li><a class="el" href="#StateVector_StateVector_approximatelyEquals_84" title="StateVector.approximatelyEquals : 84">StateVector.approximatelyEquals : 84</a></li>
+<li><a class="el" href="#StateVector_StateVector_swap_88" title="StateVector.swap : 88">StateVector.swap : 88</a></li>
+<li><a class="el" href="#StateVector_StateVector_negateAmplitude_98" title="StateVector.negateAmplitude : 98">StateVector.negateAmplitude : 98</a></li>
+<li><a class="el" href="#StateVector_StateVector_applyMatrix_110" title="StateVector.applyMatrix : 110">StateVector.applyMatrix : 110</a></li>
+<li><a class="el" href="#StateVector_StateVector_Companion_163" title="StateVector.Companion : 163">StateVector.Companion : 163</a></li>
+<li><a class="el" href="#StateVector_StateVector_Companion_MAX_INDEXED_QUBITS_164" title="StateVector.Companion.MAX_INDEXED_QUBITS : 164">StateVector.Companion.MAX_INDEXED_QUBITS : 164</a></li>
+<li><a class="el" href="#StateVector_StateVector_Companion_BYTES_PER_AMPLITUDE_166" title="StateVector.Companion.BYTES_PER_AMPLITUDE : 166">StateVector.Companion.BYTES_PER_AMPLITUDE : 166</a></li>
+<li><a class="el" href="#StateVector_StateVector_Companion_estimatedBytes_172" title="StateVector.Companion.estimatedBytes : 172">StateVector.Companion.estimatedBytes : 172</a></li>
+<li><a class="el" href="#StateVector_StateVector_Companion_zeroState_187" title="StateVector.Companion.zeroState : 187">StateVector.Companion.zeroState : 187</a></li>
+<li><a class="el" href="#StateVector_StateVector_Companion_fromVector_194" title="StateVector.Companion.fromVector : 194">StateVector.Companion.fromVector : 194</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_10"></a>
+StateVector : 10</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Изменяемый чистый регистр из 1–30 кубитов. Конструкторы и фабрики изолируют память. В строке ровно один двоичный знак на кубит.</p>
+<pre class="fragment">class StateVector private constructor(
+    val qubitCount: Int,
+    private val amplitudes: ComplexVector
+)
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_constructor_11"></a>
+StateVector.constructor : 11</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><span class="tt">StateVector(2)</span></p>
+<pre class="fragment">StateVector private constructor(
+    val qubitCount: Int,
+    private val amplitudes: ComplexVector
+)
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_qubitCount_12"></a>
+StateVector.qubitCount : 12</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Положительная ширина в кубитах, для гейтов число операндов вместе с управляющими.</p>
+<pre class="fragment">val qubitCount: Int
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_amplitudes_13"></a>
+StateVector.amplitudes : 13</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Собственные нормированные комплексные коэффициенты по порядку индексов.</p>
+<pre class="fragment">private val amplitudes: ComplexVector
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_constructor_15"></a>
+StateVector.constructor : 15</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><span class="tt">StateVector(2)</span></p>
+<pre class="fragment">constructor(qubitCount: Int) : this(qubitCount, zeroState(qubitCount))
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_size_18"></a>
+StateVector.size : 18</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Количество элементов с индексацией от нуля.</p>
+<pre class="fragment">val size: Int
+get() = amplitudes.size
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_size_get_19"></a>
+StateVector.size.get : 19</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Количество элементов с индексацией от нуля.</p>
+<pre class="fragment">get() = amplitudes.size
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_get_21"></a>
+StateVector.get : 21</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Читает элемент по индексу без удаления. <span class="tt">get(0)</span></p>
+<pre class="fragment">operator fun get(index: Int): Complex {
+    require(index in 0 until size) { "Invalid basis index: $index" }
+    return amplitudes[index]
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_get_26"></a>
+StateVector.get : 26</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Читает элемент по индексу без удаления. <span class="tt">get("00")</span></p>
+<pre class="fragment">operator fun get(bits: String): Complex {
+    require(bits.length == qubitCount &amp;&amp; bits.all { it == '0' || it == '1' }) {
+        "Expected a binary string of length $qubitCount"
+    }
+    return this[bits.toInt(2)]
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_probability_33"></a>
+StateVector.probability : 33</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Квадрат модуля по допустимому индексу или битовой строке. <span class="tt">probability(0)</span></p>
+<pre class="fragment">fun probability(index: Int): Double = this[index].normSquared()
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_probability_35"></a>
+StateVector.probability : 35</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Квадрат модуля по допустимому индексу или битовой строке. <span class="tt">probability("00")</span></p>
+<pre class="fragment">fun probability(bits: String): Double = this[bits].normSquared()
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_probabilities_37"></a>
+StateVector.probabilities : 37</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Создаёт массив вероятностей по возрастанию индекса. <span class="tt">probabilities()</span></p>
+<pre class="fragment">fun probabilities(): DoubleArray = DoubleArray(size) { probability(it) }
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_measure_39"></a>
+StateVector.measure : 39</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Выбирает 0 или 1, выполняет коллапс на месте и нормировку. См. <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a>. <span class="tt">measure(0)</span></p>
+<pre class="fragment">fun measure(qubit: Int, random: Random = Random.Default): Int {
+    require(qubit in 0 until qubitCount) { "Invalid qubit: $qubit" }
+    val mask = 1 shl qubit
+    val data = amplitudes.storage
+
+
+    val zeroSum = ProbabilitySum()
+    val oneSum = ProbabilitySum()
+    for (i in 0 until size) {
+        val re = data.realAt(i)
+        val im = data.imaginaryAt(i)
+        val weight = re * re + im * im
+        if ((i and mask) == 0) zeroSum.add(weight) else oneSum.add(weight)
+    }
+
+    val zero = zeroSum.value
+    val one = oneSum.value
+    val total = zero + one
+    check(total.isFinite() &amp;&amp; total &gt; 0.0) { "Invalid state norm" }
+    val outcome = if (random.nextDouble(total) &lt; zero) 0 else 1
+    val selected = if (outcome == 0) 0 else mask
+    val length = sqrt(if (outcome == 0) zero else one)
+
+    for (i in 0 until size) {
+        if ((i and mask) == selected) {
+            data.set(i, data.realAt(i) / length, data.imaginaryAt(i) / length)
+        } else {
+            data.set(i, 0.0, 0.0)
+        }
+    }
+    return outcome
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_isNormalized_77"></a>
+StateVector.isNormalized : 77</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Проверяет абсолютное отклонение квадрата нормы от единицы. <span class="tt">isNormalized()</span></p>
+<pre class="fragment">fun isNormalized(tolerance: Double = 1e-10): Boolean =
+amplitudes.isNormalized(tolerance)
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_copy_80"></a>
+StateVector.copy : 80</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Выделяет отдельную изменяемую память. <span class="tt">copy()</span></p>
+<pre class="fragment">fun copy(): StateVector = StateVector(qubitCount, amplitudes.copy())
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_toVector_82"></a>
+StateVector.toVector : 82</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Копирует амплитуды в независимый вектор. <span class="tt">toVector()</span></p>
+<pre class="fragment">fun toVector(): ComplexVector = amplitudes.copy()
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_approximatelyEquals_84"></a>
+StateVector.approximatelyEquals : 84</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Сравнивает евклидово расстояние с допуском с учётом фазы. Разные размеры дают false. <span class="tt">approximatelyEquals(other, 1e-10)</span></p>
+<pre class="fragment">fun approximatelyEquals(other: StateVector, tolerance: Double = 1e-12): Boolean =
+amplitudes.approximatelyEquals(other.amplitudes, tolerance)
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_swap_88"></a>
+StateVector.swap : 88</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Обменивает две амплитуды после проверки индексов. <span class="tt">swap(0, 1)</span></p>
+<pre class="fragment">internal fun swap(first: Int, second: Int) {
+    require(first in 0 until size &amp;&amp; second in 0 until size) { "Invalid basis index" }
+    val data = amplitudes.storage
+    val re = data.realAt(first)
+    val im = data.imaginaryAt(first)
+    data.set(first, data.realAt(second), data.imaginaryAt(second))
+    data.set(second, re, im)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_negateAmplitude_98"></a>
+StateVector.negateAmplitude : 98</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Меняет оба знака по проверенному индексу. <span class="tt">negateAmplitude(1)</span></p>
+<pre class="fragment">internal fun negateAmplitude(index: Int) {
+    require(index in 0 until size) { "Invalid basis index: $index" }
+    val data = amplitudes.storage
+    data.set(index, -data.realAt(index), -data.imaginaryAt(index))
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_applyMatrix_110"></a>
+StateVector.applyMatrix : 110</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Собирает локальный блок, умножает на унитарную матрицу и записывает обратно. Первый операнд — старший локальный бит. <span class="tt">applyMatrix(HadamardGate.matrix(), listOf(0))</span></p>
+<pre class="fragment">internal fun applyMatrix(matrix: ComplexMatrix, qubits: List&lt;Int&gt;) {
+    require(qubits.size in 1..qubitCount) { "Invalid number of target qubits" }
+    val dimension = 1 shl qubits.size
+    require(matrix.rows == dimension &amp;&amp; matrix.columns == dimension) {
+        "Expected a ${dimension}x$dimension gate matrix"
+    }
+
+    var mask = 0
+    val offsets = IntArray(dimension)
+    for ((position, qubit) in qubits.withIndex()) {
+        require(qubit in 0 until qubitCount) { "Invalid qubit: $qubit" }
+        val bit = 1 shl qubit
+        require((mask and bit) == 0) { "Duplicate qubit: $qubit" }
+        mask = mask or bit
+        val localBit = 1 shl (qubits.lastIndex - position)
+        for (i in offsets.indices) {
+            if ((i and localBit) != 0) offsets[i] = offsets[i] or bit
+        }
+    }
+
+    val data = amplitudes.storage
+    val gate = matrix.storage
+    val re = DoubleArray(dimension)
+    val im = DoubleArray(dimension)
+
+
+    for (base in 0 until size) {
+        if ((base and mask) != 0) continue
+        for (i in offsets.indices) {
+            val index = base or offsets[i]
+            re[i] = data.realAt(index)
+            im[i] = data.imaginaryAt(index)
+        }
+        for (row in offsets.indices) {
+            var sumRe = 0.0
+            var sumIm = 0.0
+            val start = row * dimension
+            for (col in offsets.indices) {
+                val ar = gate.realAt(start + col)
+                val ai = gate.imaginaryAt(start + col)
+                sumRe += ar * re[col] - ai * im[col]
+                sumIm += ar * im[col] + ai * re[col]
+            }
+            data.set(base or offsets[row], sumRe, sumIm)
+        }
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_163"></a>
+StateVector.Companion : 163</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Единственный объект для фабрик, констант или вспомогательных функций создания.</p>
+<pre class="fragment">companion object
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_MAX_INDEXED_QUBITS_164"></a>
+StateVector.Companion.MAX_INDEXED_QUBITS : 164</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Предел индексации Int: 30 кубитов.</p>
+<pre class="fragment">private const val MAX_INDEXED_QUBITS = Int.SIZE_BITS - 2
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_BYTES_PER_AMPLITUDE_166"></a>
+StateVector.Companion.BYTES_PER_AMPLITUDE : 166</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Оценка типа Int: 16 байт на пару Double.</p>
+<pre class="fragment">private const val BYTES_PER_AMPLITUDE = 2 * Double.SIZE_BYTES
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_estimatedBytes_172"></a>
+StateVector.Companion.estimatedBytes : 172</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Принимает 1..62; начиная с 59 переполнение Long вызывает ArithmeticException. <span class="tt">estimatedBytes(25)</span></p>
+<pre class="fragment">fun estimatedBytes(qubitCount: Int): Long {
+    require(qubitCount in 1 until (Long.SIZE_BITS - 1)) {
+        "Invalid qubit count: $qubitCount"
+    }
+    return Math.multiplyExact(
+        1L shl qubitCount,
+        BYTES_PER_AMPLITUDE.toLong()
+    )
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_zeroState_187"></a>
+StateVector.Companion.zeroState : 187</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Устанавливает единицу только по индексу ноль. <span class="tt">zeroState(2)</span></p>
+<pre class="fragment">private fun zeroState(count: Int): ComplexVector {
+    require(count in 1..MAX_INDEXED_QUBITS) {
+        "Expected between 1 and $MAX_INDEXED_QUBITS qubits"
+    }
+    return ComplexVector(1 shl count).apply { this[0] = Complex.ONE }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_fromVector_194"></a>
+StateVector.Companion.fromVector : 194</h1>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p>Копирует нормированный вектор длины от двух, равной степени двойки. <span class="tt">fromVector(v)</span></p>
+<pre class="fragment">fun fromVector(vector: ComplexVector): StateVector {
+    val size = vector.size
+    require(size &gt;= 2 &amp;&amp; (size and (size - 1)) == 0) {
+        "Vector size must be a power of two and at least 2"
+    }
+    require(vector.isNormalized(1e-10)) { "State vector must be normalized" }
+    return StateVector(size.countTrailingZeroBits(), vector.copy())
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

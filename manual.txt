@@ -1,0 +1,174 @@
+@mainpage yesterday: pure-state simulation || @mainpage yesterday: моделирование чистых состояний
+
+Build a circuit in Kotlin or in the terminal. Start with two qubits, then follow the same state from its complex amplitudes to a histogram and a reproducible sample. || Соберите цепь в Kotlin или в терминале. Начните с двух кубитов, посмотрите на комплексные амплитуды, постройте гистограмму и получите воспроизводимую выборку.
+
+- @subpage start
+- @subpage guides
+- @subpage reference
+- @subpage theory
+- @subpage development
+
+@page start Quick start || @page start Быстрый старт
+
+Use JDK 21 or later. Run these shell commands from the repository root. The wrapper downloads Maven and dependencies on first use. The snapshot is installed in your local Maven repository. || Нужен JDK 21 или новее. Выполняйте команды оболочки из корня репозитория. При первом запуске обёртка загружает Maven и зависимости. Сборка устанавливает текущую версию в локальный репозиторий Maven.
+
+@verbatim
+./mvnw clean install
+@endverbatim
+
+@section kotlin Kotlin API
+
+For a Kotlin/JVM project targeting Java 21, add this dependency under `dependencies` in its POM. The library uses Kotlin 2.1.21. || В проекте Kotlin/JVM с целевой версией Java 21 добавьте зависимость в раздел `dependencies` файла POM. Библиотека использует Kotlin 2.1.21.
+
+@verbatim
+<dependency>
+  <groupId>to.north</groupId>
+  <artifactId>yesterday</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+</dependency>
+@endverbatim
+
+To try the API directly, install the Kotlin command-line tools. Run the supplied `documentation/bell.kts`: || Чтобы сразу попробовать API, установите консольные инструменты Kotlin. Запустите готовый скрипт `documentation/bell.kts`:
+
+!include bell.kts
+@verbatim
+JAR=target/yesterday-0.1.0-SNAPSHOT.jar
+kotlin -classpath "$JAR" documentation/bell.kts
+@endverbatim
+
+@section terminal CLI
+
+Build the separate CLI after installing the library. Launch the prompt and enter one line at a time, or pass the same lines as a file: || Установив библиотеку, соберите отдельный модуль CLI. Запустите консоль и вводите команды по одной или передайте те же строки файлом:
+
+@verbatim
+./mvnw -f cli/pom.xml clean verify
+./cli/yesterday-cli documentation/bell.yq
+./cli/yesterday-cli
+@endverbatim
+
+!include bell.yq
+
+On Windows use `mvnw.cmd` and `java -jar cli/target/yesterday-cli.jar`. Type `exit` to leave. Both routes print the same diagram, table and chart: || В Windows используйте `mvnw.cmd` и `java -jar cli/target/yesterday-cli.jar`. Для выхода введите `exit`. В обоих вариантах получатся одинаковые схема, таблица и график:
+
+!include output.txt
+
+With seed 42 the 1024 draws give `00` 521 times and `11` 503 times. Kotlin prints `{00=521, 11=503}`; the CLI prints one row per outcome. || При seed 42 среди 1024 исходов `00` встречается 521 раз, `11` — 503 раза. Kotlin печатает `{00=521, 11=503}`, консоль выводит каждый исход на отдельной строке.
+
+Read @ref bell_state for the two peaks and @ref commands for the session rules. || Происхождение двух пиков разобрано в разделе @ref bell_state, правила сеанса — в разделе @ref commands.
+
+@page guides Practical guides || @page guides Практические руководства
+
+@section edit Edit and rerun || @section edit Редактирование и повторный запуск
+
+@ref srcCircuit accepts any positive width and initially stores only operations. Gate extensions append via `add`. `operations` is a live read-only view. `copy()` shares operations but owns a separate list. Insert at 0 through size; read, replace or remove at 0 through size minus one. `clear()` keeps the width. Each @ref srcStateVectorSimulator run starts in the all-zero state. || @ref srcCircuit принимает любую положительную ширину и сначала хранит только операции. Расширения добавляют гейты через `add`. Список `operations` доступен только для чтения и отражает изменения. У `copy()` свой список с теми же операциями. Вставка допускает позиции от 0 до размера включительно, чтение, замена и удаление — до размера минус один. `clear()` сохраняет ширину. Каждый запуск @ref srcStateVectorSimulator начинает с нулевого состояния.
+
+The two Double arrays need @f$16\cdot 2^n@f$ bytes: 512 MiB at 25 qubits, 16 GiB at 30. `StateVector.estimatedBytes(25)` returns 536870912. Allow additional heap for objects, copies, work buffers and output. Simulation requires 1–30 qubits for Int indices; the JVM can run out of memory much earlier. || Два массива Double занимают @f$16\cdot 2^n@f$ байт: 512 МиБ при 25 кубитах и 16 ГиБ при 30. `StateVector.estimatedBytes(25)` вернёт 536870912. Оставьте запас памяти для объектов, копий, буферов и вывода. Из-за индексов Int допустимо от 1 до 30 кубитов; память JVM может закончиться гораздо раньше.
+
+@section order Non-adjacent qubits || @section order Несоседние кубиты
+
+Run `kotlin -classpath "$JAR" documentation/order.kts` with the JAR from @ref kotlin. || Выполните `kotlin -classpath "$JAR" documentation/order.kts` с переменной JAR из раздела @ref kotlin.
+
+!include order.kts
+
+@verbatim
+[0.0, 1.0, 0.0, 0.0]
+{01=8}
+[0.0, 0.0, 1.0, 0.0]
+{10=8}
+1
+1.0
+@endverbatim
+
+X sets q0, so `001` has index 1. @ref srcSimulationResult sums probabilities over q1. The first selected qubit goes on the right: selecting 0,2 gives q2 q0, selecting 2,0 gives q0 q2. Supply distinct, valid indices and at least one qubit. With the same seed, distribution and runtime, repeated batches agree. || X устанавливает q0, поэтому `001` имеет индекс 1. @ref srcSimulationResult суммирует вероятности по q1. Первый выбранный кубит стоит справа: выбор 0,2 даёт q2 q0, а 2,0 — q0 q2. Укажите хотя бы один допустимый индекс без повторов. При одинаковых seed, распределении и среде выполнения серии совпадают.
+
+@section axes Reading the plots || @section axes Как читать графики
+
+@ref srcCircuitDrawing draws time left to right with q0 on top. C/T mark controls/targets, A/B mark swap endpoints. A gap leaves that wire untouched. `bell.draw(CircuitDrawingStyle.UNICODE)` uses box characters after importing the enum from `to.north.yesterday.circuit`. || @ref srcCircuitDrawing показывает ход вычисления слева направо, q0 сверху. C/T обозначают управляющий и целевой кубиты, A/B — концы обмена. Разрыв оставляет линию нетронутой. Для псевдографики импортируйте `CircuitDrawingStyle` из `to.north.yesterday.circuit` и вызовите `bell.draw(CircuitDrawingStyle.UNICODE)`.
+
+@ref srcProbabilityHistogram labels the horizontal axis in bit order. The vertical scale always spans 0–100 percent. Bars round probability times height to the nearest row. At height 2 each row means 50 percentage points. Read the percentage below short bars. Pass `maxWidth = 80` to `draw` or `histogram` to wrap between gates or outcomes. Leave room for one complete item. || @ref srcProbabilityHistogram подписывает горизонтальную ось в порядке битов. Вертикальная шкала всегда от 0 до 100 процентов. Высота столбца — округлённое произведение вероятности на число строк. При высоте 2 строка соответствует 50 процентным пунктам. Для низких столбцов смотрите процент под подписью. Параметр `maxWidth = 80` у `draw` и `histogram` включает перенос между гейтами или исходами. Оставьте место хотя бы для одного целого элемента.
+
+@section scripts Scripts and errors || @section scripts Скрипты и ошибки
+
+Pass one UTF-8 `.yq` path. Blank lines and full lines starting with `#` are ignored. A second `circuit` fails. The first failure stops the script with a file, line and nonzero status. Redirected stdin uses interactive rules. In a terminal, Tab completes commands and arrows recall session history. || Передайте путь к одному файлу `.yq` в UTF-8. Пустые строки и строки с `#` в начале пропускаются. Повторный `circuit` запрещён. При первой ошибке скрипт останавливается, сообщает файл и строку и возвращает ненулевой код. Перенаправленный ввод использует интерактивные правила. В терминале Tab дополняет команды, стрелки вызывают историю сеанса.
+
+In a fresh console try these lines. The first query needs `run`; index 2 is outside a two-qubit circuit. Angles must be finite radians. For a half turn use `rx 0 3.141592653589793` (Kotlin: `rx(Math.PI, 0)`). The final probability is 1.0: unquoted `01` would be decimal, so always quote bit strings. || В новой консоли попробуйте следующие строки. Для первого запроса нужен `run`; индекс 2 выходит за границы двух кубитов. Угол задают конечным числом в радианах. Для поворота на пол-оборота используйте `rx 0 3.141592653589793` (Kotlin: `rx(Math.PI, 0)`). В конце получится 1.0. Без кавычек `01` читается как десятичный индекс, поэтому заключайте битовые строки в кавычки.
+
+@verbatim
+circuit 2
+show
+x 2
+rx 0 NaN
+rx 0 3.141592653589793
+run
+probability "01"
+@endverbatim
+
+@section export OpenQASM 3
+
+Append `println(to.north.yesterday.qasm.OpenQasm3.export(bell))` to the Kotlin example. After the header and `stdgates.inc`, expect `qubit[2] q;`, `h q[0];` and `cx q[0], q[1];`. @ref srcOpenQasm3 exports built-in operations in order, without measurements or samples. Consumers must support `ctrl` for multiple controls. || Добавьте `println(to.north.yesterday.qasm.OpenQasm3.export(bell))` к примеру Kotlin. После заголовка и `stdgates.inc` появятся `qubit[2] q;`, `h q[0];` и `cx q[0], q[1];`. @ref srcOpenQasm3 экспортирует встроенные операции по порядку без измерений и выборок. Для нескольких управляющих кубитов нужна поддержка `ctrl` у получателя.
+
+@page theory Explanations and examples || @page theory Объяснения и примеры
+
+@section bell_state Bell: why two outcomes? || @section bell_state Белл: почему два исхода?
+
+Run @ref start. A pure state stores one complex amplitude per basis index. For @f$a=x+iy@f$, @f$P=|a|^2=x^2+y^2@f$; the probabilities sum to one within rounding. H on q0 splits 00 into 00 and 01. CX flips q1 only in the second term. Both surviving amplitudes equal @f$1/\sqrt{2}@f$. Try `amplitude "11"` and `probability 3`: about 0.707107 with zero imaginary part, then 0.5. || Выполните @ref start. В чистом состоянии каждому базисному индексу отвечает комплексная амплитуда. Для @f$a=x+iy@f$ вероятность @f$P=|a|^2=x^2+y^2@f$; сумма вероятностей равна единице с точностью до округления. H на q0 превращает 00 в суперпозицию 00 и 01. CX меняет q1 только во втором слагаемом. Обе оставшиеся амплитуды равны @f$1/\sqrt{2}@f$. Команды `amplitude "11"` и `probability 3` дадут примерно 0,707107 с нулевой мнимой частью и 0,5.
+
+Exact probabilities come directly from the vector. Sampling draws repeatedly without changing it. In `val s = r.stateVector(); val b = s.measure(0)` the copy collapses: `s.measure(1)` now equals `b` with certainty. @ref srcStateVector zeros the other branch and divides survivors by the square root of the selected weight. `r` still gives 0.5 for each peak. || Точные вероятности вычисляются из вектора. Семплирование многократно выбирает исход, сохраняя вектор. В `val s = r.stateVector(); val b = s.measure(0)` копия коллапсирует: теперь `s.measure(1)` наверняка даст `b`. @ref srcStateVector обнуляет другую ветвь и делит оставшиеся амплитуды на корень из веса выбранной ветви. У `r` оба пика сохраняют вероятность 0,5.
+
+@section dj Deutsch–Jozsa || @section dj Дойч — Йожа
+
+Start with three inputs and one auxiliary qubit, all zero. A promised function is constant or balanced (one on half the inputs). Append this to the Kotlin quick start: || Возьмите три входных кубита и один вспомогательный, все нулевые. По условию функция постоянна или сбалансирована (единица на половине входов). Добавьте к примеру Kotlin:
+
+!include dj.inc
+
+X then H prepares the auxiliary in the minus state. The two CX gates compute @f$x_0\oplus x_2@f$ into it by XOR, so a flip multiplies the input term by minus one. Final Hadamards turn these signs into the mask `101` (index 5, probability near 1). Removing both CX gates gives a constant oracle and index 0. An offset flips the global sign only. The mask construction covers affine functions. || X и H готовят вспомогательный кубит в состоянии «минус». Два CX прибавляют к нему по модулю два @f$x_0\oplus x_2@f$, поэтому переворот меняет знак входного слагаемого. Последние H превращают знаки в маску `101` (индекс 5, вероятность близка к 1). Удаление обоих CX даёт постоянный оракул и индекс 0. Свободный член меняет только общий знак. Конструкция с маской охватывает аффинные функции.
+
+@verbatim
+kotlin -classpath "$JAR" examples/dy/deutsch-jozsa.kts
+./cli/yesterday-cli examples/dy/deutsch-jozsa.yq
+@endverbatim
+
+Expect `balanced` in the Kotlin classification and `0101`, `1101` at 0.5 each in the CLI. Ignore the leftmost auxiliary bit to recover `101`. || Ожидается классификация `balanced` в Kotlin и состояния `0101`, `1101` с вероятностью 0,5 каждое в CLI. Отбросив вспомогательный бит слева, получаем `101`.
+
+@section grover Grover || @section grover Гровер
+
+For one target among eight, start in the uniform superposition. X on q1 maps target `101` to `111` for the MCZ sign flip; undo X. The second reflection amplifies the marked term, up to a global sign. Append to @ref kotlin: || Для одной цели из восьми подготовьте равномерную суперпозицию. X на q1 переводит цель `101` в `111` для смены знака через MCZ; затем отмените X. Второе отражение усиливает отмеченное слагаемое с точностью до общего знака. Добавьте к примеру из раздела @ref kotlin:
+
+!include grover.inc
+
+For @f$N=2^n@f$, let @f$\theta=\arcsin(1/\sqrt{N})@f$. After k iterations success is @f$\sin^2((2k+1)\theta)@f$. Round @f$\pi/(4\theta)-1/2@f$ to approach the first peak. Here k = 2 gives 121/128 = 0.9453125. A third iteration overshoots. Check the same probability in both runs: || При @f$N=2^n@f$ положим @f$\theta=\arcsin(1/\sqrt{N})@f$. После k итераций вероятность успеха равна @f$\sin^2((2k+1)\theta)@f$. Округлите @f$\pi/(4\theta)-1/2@f$ до ближайшего целого для первого пика. Здесь k = 2 даёт 121/128 = 0,9453125. Третья итерация проходит максимум. Проверьте вероятность обоими способами:
+
+@verbatim
+kotlin -classpath "$JAR" examples/grover/grover.kts
+./cli/yesterday-cli examples/grover/grover.yq
+@endverbatim
+
+@section comparison Numerical checks || @section comparison Численная проверка
+
+Compare 16 circuits with each reference (48 pairs). Columns show the largest absolute probability error and L2 distance after aligning the global phase by the complex overlap. Relative phase errors survive alignment. || Сравните 16 цепей с каждым эталоном (48 пар). В столбцах приведены максимальная абсолютная ошибка вероятности и расстояние L2 после согласования общей фазы по комплексному скалярному произведению. Ошибки относительной фазы при этом сохраняются.
+
+@verbatim
+PennyLane 0.45.1    2.220e-16    2.884e-16
+Qiskit    2.6.3     1.554e-15    1.088e-15
+Cirq      1.8.0     3.886e-15    3.091e-15
+./mvnw -Dtest=ReferenceComparisonTest -Dy18.report=true test
+@endverbatim
+
+All pass (limits 1e-10 and 1e-9). These small pure-state cases test neither noise nor hardware. To refresh the fixtures with Python 3.13 in an isolated environment: || Все проверки проходят (пороги 1e-10 и 1e-9). Малые примеры чистых состояний не проверяют шум или оборудование. Для обновления эталонов с Python 3.13 в отдельном окружении:
+
+@verbatim
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r research/requirements.txt
+python research/pennylane_cases.py
+python research/qiskit_cases.py
+python research/cirq_cases.py
+@endverbatim
+
+https://docs.pennylane.ai/ | https://quantum.cloud.ibm.com/docs/ | https://quantumai.google/cirq
+
+@page reference Reference || @page reference Справочник
+
+- @subpage gates
+- @subpage commands
+- @subpage sources

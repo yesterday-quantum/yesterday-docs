@@ -1,0 +1,17 @@
+help [COMMAND]|Console.root|Usage and options; unknown names fail.|Синтаксис и параметры; неизвестное имя вызывает ошибку.
+exit / q / quit|Commands.exit|Stop the loop. Interactive output: Goodbye.|Завершает цикл. В консоли: Goodbye.
+circuit N|Session.create|N > 0. Circuit ready. Replacement prompts yes/y or no/n; declining keeps the result.|N > 0. Ответ: Circuit ready. Замена требует yes/y или no/n; отказ сохраняет результат.
+list|Circuit.operations|Width, size and numbered operations.|Ширина, размер и пронумерованные операции.
+draw|Circuit.draw|ASCII at terminal width; a narrow terminal can fail with Drawing width is too small.|ASCII по ширине терминала; при нехватке места Drawing width is too small.
+insert INDEX GATE ARGS|Circuit.insert|Insert before INDEX, including size for append. Example: insert 1 z 0.|Вставка перед INDEX, включая размер для добавления в конец. Пример: insert 1 z 0.
+replace INDEX GATE ARGS|Circuit.replace|Overwrite an existing operation. Example: replace 0 h 1.|Заменяет существующую операцию. Пример: replace 0 h 1.
+remove INDEX|Circuit.removeAt|Delete an existing operation; later indices decrease by one.|Удаляет существующую операцию; последующие индексы уменьшаются на один.
+clear|Circuit.clear|Remove every operation.|Удаляет все операции.
+run|StateVectorSimulator.run|Simulation completed. Enter show to view results. Requires 1–30 qubits.|Simulation completed. Enter show to view results. Нужно от 1 до 30 кубитов.
+show [--precision D] [--non-zero]|SimulationResultFormatter.writeTo|Amplitude and probability table. D defaults to 6; Decimals must be between 0 and 15. Filter hides P <= 1e-12.|Таблица амплитуд и вероятностей. D по умолчанию 6; Decimals must be between 0 and 15. Фильтр скрывает P <= 1e-12.
+amplitude STATE|SimulationResult.amplitude|Complex amplitude at the selected index.|Комплексная амплитуда по индексу.
+probability STATE|SimulationResult.probability|Squared magnitude at the selected index.|Квадрат модуля по индексу.
+probabilities|SimulationResult.probabilities|Array in ascending basis order.|Массив в порядке возрастания индекса.
+marginal Q|SimulationResult.marginalProbabilities|Selection and exact distribution. Example: marginal 2,0.|Выбор и точное распределение. Пример: marginal 2,0.
+histogram [--height H] [--qubits Q] [--non-zero] [--max-width W]|SimulationResult.histogram|Vertical chart. H defaults to 10, W to terminal width or unlimited. Filter hides exact zeros. Histogram height must be positive.|Вертикальный график. H по умолчанию 10, W — ширина терминала или без ограничения. Фильтр скрывает точные нули. Histogram height must be positive.
+sample [--shots S] [--seed L] [--qubits Q]|SimulationResult.sample|Observed counts only. S defaults to 1; L is a signed Long. Number of shots must be positive. Selected-qubit sampling requires `--seed`.|Счётчики встреченных исходов. S по умолчанию 1; L — знаковый Long. Number of shots must be positive. Selected-qubit sampling requires `--seed`.

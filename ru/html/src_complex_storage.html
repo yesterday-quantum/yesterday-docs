@@ -1,0 +1,308 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: ComplexStorage.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_complex_storage.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex_storage.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">ComplexStorage.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/math/ComplexStorage.kt</span></p>
+<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Два внутренних изменяемых массива одного неотрицательного размера с нулевыми значениями. Форму задаёт владелец. </p><pre class="fragment">ComplexStorage(4)
+</pre><ul>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_5" title="ComplexStorage : 5">ComplexStorage : 5</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_constructor_6" title="ComplexStorage.constructor : 6">ComplexStorage.constructor : 6</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_size_6" title="ComplexStorage.size : 6">ComplexStorage.size : 6</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_real_7" title="ComplexStorage.real : 7">ComplexStorage.real : 7</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_imaginary_8" title="ComplexStorage.imaginary : 8">ComplexStorage.imaginary : 8</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_init_10" title="ComplexStorage.init : 10">ComplexStorage.init : 10</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_get_16" title="ComplexStorage.get : 16">ComplexStorage.get : 16</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_set_19" title="ComplexStorage.set : 19">ComplexStorage.set : 19</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_realAt_23" title="ComplexStorage.realAt : 23">ComplexStorage.realAt : 23</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_imaginaryAt_25" title="ComplexStorage.imaginaryAt : 25">ComplexStorage.imaginaryAt : 25</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_set_27" title="ComplexStorage.set : 27">ComplexStorage.set : 27</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_copy_32" title="ComplexStorage.copy : 32">ComplexStorage.copy : 32</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_addInPlace_39" title="ComplexStorage.addInPlace : 39">ComplexStorage.addInPlace : 39</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_subtractInPlace_47" title="ComplexStorage.subtractInPlace : 47">ComplexStorage.subtractInPlace : 47</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_multiplyInPlace_55" title="ComplexStorage.multiplyInPlace : 55">ComplexStorage.multiplyInPlace : 55</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_multiplyInPlace_62" title="ComplexStorage.multiplyInPlace : 62">ComplexStorage.multiplyInPlace : 62</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_divideInPlace_71" title="ComplexStorage.divideInPlace : 71">ComplexStorage.divideInPlace : 71</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_approximatelyEquals_79" title="ComplexStorage.approximatelyEquals : 79">ComplexStorage.approximatelyEquals : 79</a></li>
+<li><a class="el" href="#ComplexStorage_ComplexStorage_requireSameSize_94" title="ComplexStorage.requireSameSize : 94">ComplexStorage.requireSameSize : 94</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_5"></a>
+ComplexStorage : 5</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Два внутренних изменяемых массива одного неотрицательного размера с нулевыми значениями. Форму задаёт владелец.</p>
+<pre class="fragment">internal class ComplexStorage(val size: Int)
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_constructor_6"></a>
+ComplexStorage.constructor : 6</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><span class="tt">ComplexStorage(4)</span></p>
+<pre class="fragment">ComplexStorage (val size: Int)
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_size_6"></a>
+ComplexStorage.size : 6</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Количество элементов с индексацией от нуля.</p>
+<pre class="fragment">val size: Int
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_real_7"></a>
+ComplexStorage.real : 7</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Декартова компонента или изначально нулевой массив компонент в хранилище.</p>
+<pre class="fragment">private val real: DoubleArray
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_imaginary_8"></a>
+ComplexStorage.imaginary : 8</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Декартова компонента или изначально нулевой массив компонент в хранилище.</p>
+<pre class="fragment">private val imaginary: DoubleArray
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_init_10"></a>
+ComplexStorage.init : 10</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><span class="tt">ComplexStorage(4)</span></p>
+<pre class="fragment">init {
+    require(size &gt;= 0) { "Storage size must be non-negative" }
+    real = DoubleArray(size)
+    imaginary = DoubleArray(size)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_get_16"></a>
+ComplexStorage.get : 16</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Читает элемент по индексу без удаления. <span class="tt">get(0)</span></p>
+<pre class="fragment">operator fun get(index: Int): Complex =
+Complex(real[index], imaginary[index])
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_set_19"></a>
+ComplexStorage.set : 19</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Меняет обе части по существующему индексу. <span class="tt">set(0, Complex.I)</span></p>
+<pre class="fragment">operator fun set(index: Int, value: Complex) {
+    set(index, value.real, value.imaginary)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_realAt_23"></a>
+ComplexStorage.realAt : 23</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Читает действительную часть. <span class="tt">realAt(0)</span></p>
+<pre class="fragment">fun realAt(index: Int): Double = real[index]
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_imaginaryAt_25"></a>
+ComplexStorage.imaginaryAt : 25</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Читает мнимую часть. <span class="tt">imaginaryAt(0)</span></p>
+<pre class="fragment">fun imaginaryAt(index: Int): Double = imaginary[index]
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_set_27"></a>
+ComplexStorage.set : 27</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Меняет обе части по существующему индексу. <span class="tt">set(0, 1.0, 0.0)</span></p>
+<pre class="fragment">fun set(index: Int, re: Double, im: Double) {
+    real[index] = re
+    imaginary[index] = im
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_copy_32"></a>
+ComplexStorage.copy : 32</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Выделяет отдельную изменяемую память. <span class="tt">copy()</span></p>
+<pre class="fragment">fun copy(): ComplexStorage {
+    val result = ComplexStorage(size)
+    real.copyInto(result.real)
+    imaginary.copyInto(result.imaginary)
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_addInPlace_39"></a>
+ComplexStorage.addInPlace : 39</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Прибавляет соответствующие элементы к текущему объекту. <span class="tt">addInPlace(other)</span></p>
+<pre class="fragment">fun addInPlace(other: ComplexStorage) {
+    requireSameSize(other)
+    for (i in real.indices) {
+        real[i] += other.real[i]
+        imaginary[i] += other.imaginary[i]
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_subtractInPlace_47"></a>
+ComplexStorage.subtractInPlace : 47</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Вычитает соответствующие элементы из текущего объекта. <span class="tt">subtractInPlace(other)</span></p>
+<pre class="fragment">fun subtractInPlace(other: ComplexStorage) {
+    requireSameSize(other)
+    for (i in real.indices) {
+        real[i] -= other.real[i]
+        imaginary[i] -= other.imaginary[i]
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_multiplyInPlace_55"></a>
+ComplexStorage.multiplyInPlace : 55</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Умножает каждый элемент на месте. <span class="tt">multiplyInPlace(2.0)</span></p>
+<pre class="fragment">fun multiplyInPlace(scalar: Double) {
+    for (i in real.indices) {
+        real[i] *= scalar
+        imaginary[i] *= scalar
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_multiplyInPlace_62"></a>
+ComplexStorage.multiplyInPlace : 62</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Умножает каждый элемент на месте. <span class="tt">multiplyInPlace(Complex.ONE)</span></p>
+<pre class="fragment">fun multiplyInPlace(scalar: Complex) {
+    for (i in real.indices) {
+        val re = real[i]
+        val im = imaginary[i]
+        real[i] = re * scalar.real - im * scalar.imaginary
+        imaginary[i] = re * scalar.imaginary + im * scalar.real
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_divideInPlace_71"></a>
+ComplexStorage.divideInPlace : 71</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Делит каждый элемент; ноль вызывает ArithmeticException. <span class="tt">divideInPlace(2.0)</span></p>
+<pre class="fragment">fun divideInPlace(scalar: Double) {
+    if (scalar == 0.0) throw ArithmeticException("Division by zero")
+    for (i in real.indices) {
+        real[i] /= scalar
+        imaginary[i] /= scalar
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_approximatelyEquals_79"></a>
+ComplexStorage.approximatelyEquals : 79</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Сравнивает евклидово расстояние с допуском с учётом фазы. Разные размеры дают false. <span class="tt">approximatelyEquals(other, 1e-10)</span></p>
+<pre class="fragment">fun approximatelyEquals(other: ComplexStorage, tolerance: Double): Boolean {
+    require(tolerance.isFinite() &amp;&amp; tolerance &gt;= 0.0) { "Invalid tolerance" }
+    if (size != other.size) return false
+
+    var distance = 0.0
+    for (i in real.indices) {
+        val re = real[i] - other.real[i]
+        val im = imaginary[i] - other.imaginary[i]
+        distance = hypot(distance, hypot(re, im))
+        if (distance &gt; tolerance) return false
+    }
+    return distance &lt;= tolerance
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexStorage_ComplexStorage_requireSameSize_94"></a>
+ComplexStorage.requireSameSize : 94</h1>
+<p><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p>Отклоняет несовпадающие размеры. <span class="tt">requireSameSize(other)</span></p>
+<pre class="fragment">private fun requireSameSize(other: ComplexStorage) {
+    require(size == other.size) {
+        "Storage sizes must match: $size and ${other.size}"
+    }
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

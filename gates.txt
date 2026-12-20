@@ -1,0 +1,21 @@
+HadamardGate|h 0|H = [[1,1],[1,-1]] / sqrt(2)
+PauliXGate|x 0|X = [[0,1],[1,0]]
+PauliYGate|y 0|Y = [[0,-i],[i,0]]
+PauliZGate|z 0|Z = diag(1,-1)
+SGate|s 0|P(pi/2)
+SdgGate|sdg 0|P(-pi/2)
+TGate|t 0|P(pi/4)
+TdgGate|tdg 0|P(-pi/4)
+PhaseGate|phase 0 0.5|P(a) = diag(1,exp(i*a))
+RotationXGate|rx 0 0.5|[[c,-i*s],[-i*s,c]]
+RotationYGate|ry 0 0.5|[[c,-s],[s,c]]
+RotationZGate|rz 0 0.5|diag(exp(-i*a/2),exp(i*a/2))
+ControlledXGate|cx 0 1|diag(I2,X)
+ControlledYGate|cy 0 1|diag(I2,Y)
+ControlledZGate|cz 0 1|diag(I2,Z)
+ControlledHGate|ch 0 1|diag(I2,H)
+SwapGate|swap 0 1|01 <-> 10
+ToffoliGate|ccx 0 1 2|110 <-> 111
+FredkinGate|cswap 0 1 2|101 <-> 110
+MultiControlledXGate|mcx 0 1 2|11...10 <-> 11...11
+MultiControlledZGate|mcz 0 1 2|11...11 -> -11...11

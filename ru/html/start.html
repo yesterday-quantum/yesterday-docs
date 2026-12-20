@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: Быстрый старт</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/start.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('start.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Быстрый старт </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Нужен JDK 21 или новее. Выполняйте команды оболочки из корня репозитория. При первом запуске обёртка загружает Maven и зависимости. Сборка устанавливает текущую версию в локальный репозиторий Maven.</p>
+<pre class="fragment">./mvnw clean install
+</pre><h1 class="doxsection"><a class="anchor" id="kotlin"></a>
+Kotlin API</h1>
+<p>В проекте Kotlin/JVM с целевой версией Java 21 добавьте зависимость в раздел <span class="tt">dependencies</span> файла POM. Библиотека использует Kotlin 2.1.21.</p>
+<pre class="fragment">&lt;dependency&gt;
+  &lt;groupId&gt;to.north&lt;/groupId&gt;
+  &lt;artifactId&gt;yesterday&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;
+</pre><p>Чтобы сразу попробовать API, установите консольные инструменты Kotlin. Запустите готовый скрипт <span class="tt">documentation/bell.kts</span>:</p>
+<pre class="fragment">import to.north.yesterday.circuit.Circuit
+import to.north.yesterday.circuit.extensions.*
+import to.north.yesterday.simulator.StateVectorSimulator
+
+val bell = Circuit(2) { h(0); cx(0, 1) }
+val r = StateVectorSimulator().run(bell)
+println(bell.draw())
+println(r.format(6, false))
+println(r.histogram(height = 2))
+println(r.sample(1024, 42L).toSortedMap())
+</pre><pre class="fragment">JAR=target/yesterday-0.1.0-SNAPSHOT.jar
+kotlin -classpath "$JAR" documentation/bell.kts
+</pre><h1 class="doxsection"><a class="anchor" id="terminal"></a>
+CLI</h1>
+<p>Установив библиотеку, соберите отдельный модуль CLI. Запустите консоль и вводите команды по одной или передайте те же строки файлом:</p>
+<pre class="fragment">./mvnw -f cli/pom.xml clean verify
+./cli/yesterday-cli documentation/bell.yq
+./cli/yesterday-cli
+</pre><pre class="fragment">circuit 2
+h 0
+cx 0 1
+draw
+run
+show --non-zero
+histogram --height 2
+sample --shots 1024 --seed 42
+</pre><p>В Windows используйте <span class="tt">mvnw.cmd</span> и <span class="tt">java -jar cli/target/yesterday-cli.jar</span>. Для выхода введите <span class="tt">exit</span>. В обоих вариантах получатся одинаковые схема, таблица и график:</p>
+<pre class="fragment">      +---+  +--------+
+q0: --| H |--| C   CX |--
+      +---+  |        |
+             |        |
+             |        |
+q1: ---------| T      |--
+             +--------+
+State  Amplitude  Probability
+|00&gt;  +0.707107 +0.000000i  0.500000
+|11&gt;  +0.707107 +0.000000i  0.500000
+Probability (%)
+    ^
+100 |
+ 50 |  ####              ####
+  0 +---+-----+-----+-----+----&gt; State (q1 q0)
+       00    01    10    11
+      50%    0%    0%   50%
+</pre><p>При seed 42 среди 1024 исходов <span class="tt">00</span> встречается 521 раз, <span class="tt">11</span> — 503 раза. Kotlin печатает <span class="tt">{00=521, 11=503}</span>, консоль выводит каждый исход на отдельной строке.</p>
+<p>Происхождение двух пиков разобрано в разделе <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a>, правила сеанса — в разделе <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a>. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

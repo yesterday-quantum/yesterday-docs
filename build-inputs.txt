@@ -1,0 +1,15 @@
+pom.xml|Library JAR, Kotlin compilation, JUnit and research fixtures. Entry: ./mvnw verify; see @ref sources.|JAR библиотеки, компиляция Kotlin, JUnit и эталоны research. Запуск: ./mvnw verify; см. @ref sources.
+mvnw|POSIX Maven bootstrap; reads wrapper settings and forwards goals to Maven.|Загрузка Maven в POSIX, чтение настроек обёртки и передача целей Maven.
+mvnw.cmd|Windows equivalent: mvnw.cmd install.|Вариант для Windows: mvnw.cmd install.
+.mvn/wrapper/maven-wrapper.properties|Distribution URL for Maven 3.9.9, used by both launchers.|Адрес дистрибутива Maven 3.9.9 для обоих скриптов.
+cli/pom.xml|Compiles against the local snapshot, JLine and picocli. Shade packages @ref srcMain as the executable entry.|Компиляция с локальной библиотекой, JLine и picocli. Shade упаковывает приложение с точкой входа @ref srcMain.
+cli/yesterday-cli|Executes the adjacent yesterday-cli.jar or target/yesterday-cli.jar, forwarding arguments to @ref srcMain.|Запускает соседний yesterday-cli.jar либо target/yesterday-cli.jar и передаёт аргументы в @ref srcMain.
+src/main/kotlin/to/north/yesterday/.gitkeep|Empty source placeholder; no runtime role.|Пустой файл для каталога исходников, при запуске не используется.
+src/main/resources/.gitkeep|Empty resource placeholder; no runtime data.|Пустой файл для каталога ресурсов без данных.
+src/test/kotlin/to/north/yesterday/.gitkeep|Empty test source placeholder.|Пустой файл для каталога тестов.
+src/test/resources/.gitkeep|Empty test resource placeholder.|Пустой файл для каталога тестовых ресурсов.
+research/data/cirq.csv|148 basis rows for @ref comparison from research/cirq_cases.py.|148 базисных строк для @ref comparison из research/cirq_cases.py.
+research/data/pennylane.csv|148 basis rows for @ref comparison from research/pennylane_cases.py.|148 базисных строк для @ref comparison из research/pennylane_cases.py.
+research/data/qiskit.csv|148 basis rows for @ref comparison from research/qiskit_cases.py.|148 базисных строк для @ref comparison из research/qiskit_cases.py.
+research/export_csv.py|Shared CSV writer: case, index, bits, real, imaginary, probability. Called by all three generators.|Общая запись CSV: case, index, bits, real, imaginary, probability. Вызывается всеми тремя генераторами.
+research/requirements.txt|Pinned packages for fixture generation; see @ref comparison.|Версии пакетов генераторов эталонов; см. @ref comparison.

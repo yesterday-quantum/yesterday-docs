@@ -1,0 +1,40 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage[margin=20mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,fvextra,enumitem,needspace}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.87]
+\usepackage{xcolor}
+\definecolor{nav}{HTML}{155A75}
+\usepackage[unicode,colorlinks,linkcolor=nav,urlcolor=nav,bookmarksdepth=3]{hyperref}
+\newcommand{\doxylink}[2]{\hyperlink{#1}{#2}}
+\newcommand{\doxysectlink}[3]{\hyperlink{#1}{#2}}
+\def\+{\allowbreak}
+\newcommand{\doxysection}[1]{\clearpage\section{#1}}
+\newcommand{\doxysubsection}[1]{\Needspace{7\baselineskip}\subsection{#1}}
+\newcommand{\doxysubsubsection}[1]{\Needspace{7\baselineskip}\subsubsection{#1}}
+\newcommand{\doxysubsubsubsection}[1]{\Needspace{7\baselineskip}\subsubsection*{#1}}
+\newenvironment{DoxyItemize}{\begin{itemize}[nosep]}{\end{itemize}}
+\DefineVerbatimEnvironment{DoxyVerb}{Verbatim}{fontsize=\small,breaklines,breakanywhere}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{3}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.5em}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\contentsname}{CONTENTS}
+\raggedright
+\raggedbottom
+\begin{document}
+\begin{titlepage}
+\vspace*{60mm}
+{\sffamily\color{nav}\Huge\bfseries yesterday\par}
+\bigskip
+{\sffamily\LARGE SUBTITLE\par}
+\rule{\linewidth}{0.5pt}
+0.1.0-SNAPSHOT
+\end{titlepage}
+\tableofcontents
+\input{index}
+\end{document}

@@ -1,0 +1,169 @@
+draw|draw()|Render a circuit as text; positive width must fit labels and a gate.|Возвращает текст схемы; ширины должно хватать на подписи и гейт.
+CircuitDrawing.draw|draw(bell, asciiStyle, 80)|Group complete columns into blocks.|Разбивает целые столбцы на блоки.
+get|get(0)|Read one indexed element without removing it.|Читает элемент по индексу без удаления.
+Circuit.add|add(PauliXGate, 0)|Append a validated operation.|Добавляет проверенную операцию в конец.
+insert|insert(0, PauliXGate, 0)|Shift the suffix right and insert.|Сдвигает хвост вправо и вставляет операцию.
+replace|replace(0, PauliXGate, 0)|Overwrite one valid slot.|Перезаписывает существующую позицию.
+removeAt|removeAt(0)|Remove and return the operation.|Удаляет и возвращает операцию.
+clear|clear()|Empty the list in place.|Очищает список на месте.
+copy|copy()|Allocate independent mutable storage.|Выделяет отдельную изменяемую память.
+operation|operation(PauliXGate, intArrayOf(0))|Check arity, distinctness and range before returning a binding.|Проверяет число, уникальность и диапазон индексов перед связыванием.
+drawBlock|drawBlock(2, 3, 6, emptyList(), ascii)|Allocate a character grid and join trimmed rows.|Строит сетку символов и объединяет строки без конечных пробелов.
+drawColumn|drawColumn(rows, 6, col, ascii)|Write one gate into preallocated rows at a character offset.|Записывает гейт в подготовленные строки со смещением в символах.
+columnFor|columnFor(bell[0])|Compute printable label and contact roles by operand position.|Определяет подпись и роли контактов по позициям операндов.
+wireRow|wireRow(1)|Convert a qubit to its grid row.|Переводит номер кубита в строку сетки.
+write|row.write(0, "q0:")|Overwrite a contiguous character span.|Заменяет непрерывный фрагмент строки.
+frame|row.frame(1, 3, '+', '+')|Set both edges in the destination row.|Ставит обе границы в строке.
+toString|toString()|Return a display label or diagnostic representation.|Возвращает подпись или диагностическое представление.
+apply applyMatrix|apply(state, listOf(0))|Update amplitudes in place with distinct in-range operands of matching arity.|Меняет амплитуды на месте для различных допустимых операндов нужного количества.
+MatrixGate.applyMatrix|applyMatrix(state, listOf(0))|Validate and delegate the stored matrix to the state.|Проверяет индексы и передаёт матрицу состоянию.
+StateVector.applyMatrix|applyMatrix(HadamardGate.matrix(), listOf(0))|Gather each local block, multiply by the unitary matrix, scatter back. First operand is the local high bit.|Собирает локальный блок, умножает на унитарную матрицу и записывает обратно. Первый операнд — старший локальный бит.
+matrix|matrix()|Return a defensive copy of the transformation.|Возвращает защитную копию преобразования.
+validateQubits|validateQubits(state, listOf(0))|Reject arity, range or uniqueness violations.|Отклоняет неверное число операндов, выход за границы и повторы.
+rotationMatrix|rotationMatrix(0.5)|Build the two-dimensional rotation for finite radians.|Строит двумерную матрицу вращения для конечного угла в радианах.
+plus|plus(operand)|Return a fresh sum, elementwise for arrays.|Возвращает новую сумму, для массивов поэлементно.
+minus|minus(operand)|Return a fresh difference, elementwise for arrays.|Возвращает новую разность, для массивов поэлементно.
+unaryMinus|unaryMinus()|Negate both components.|Меняет знак обеих частей.
+times|times(operand)|Return a fresh product. Matrix products sum row-by-column products; scalar factors scale each entry.|Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент.
+div|div(operand)|Divide by a nonzero value; complex division scales by the largest divisor component. Zero raises ArithmeticException.|Делит на ненулевое значение; комплексное деление масштабируется по наибольшему модулю компоненты делителя. Ноль вызывает ArithmeticException.
+conjugate|conjugate()|Return a copy with negated imaginary parts.|Возвращает копию с противоположными мнимыми частями.
+normSquared|normSquared()|Sum squares of real and imaginary components.|Суммирует квадраты действительных и мнимых частей.
+norm|norm()|Euclidean length using hypot.|Евклидова длина через hypot.
+abs|abs()|Magnitude via hypot.|Модуль через hypot.
+arg|arg()|Principal phase in radians via atan2.|Главный аргумент в радианах через atan2.
+approximatelyEquals|approximatelyEquals(other, 1e-10)|Compare Euclidean distance to tolerance, including phase; different shapes fail.|Сравнивает евклидово расстояние с допуском с учётом фазы. Разные размеры дают false.
+fromPolar|Complex.fromPolar(1.0, 0.5)|Finite radius >= 0 and finite radians give radius times cosine and sine.|Конечный радиус от нуля умножается на косинус и синус конечного угла в радианах.
+ComplexMatrix.get|get(0, 1)|Read at zero-based row and column.|Читает элемент по строке и столбцу от нуля.
+ComplexMatrix.set|set(0, 1, Complex.I)|Overwrite one cell.|Перезаписывает ячейку.
+set|set(0, Complex.I)|Overwrite both components at an existing index.|Меняет обе части по существующему индексу.
+addInPlace|addInPlace(other)|Add matching entries into the receiver.|Прибавляет соответствующие элементы к текущему объекту.
+subtractInPlace|subtractInPlace(other)|Subtract matching entries from the receiver.|Вычитает соответствующие элементы из текущего объекта.
+multiplyInPlace|multiplyInPlace(operand)|Scale every entry in place.|Умножает каждый элемент на месте.
+requireSameSize|requireSameSize(other)|Reject unequal dimensions.|Отклоняет несовпадающие размеры.
+requireSameShape|requireSameShape(other)|Reject differing row or column counts.|Проверяет совпадение числа строк и столбцов.
+ComplexMatrix.index|index(0, 1)|Check both bounds and compute row-major offset.|Проверяет обе границы и вычисляет смещение по строкам.
+transpose|transpose()|New matrix with row and column exchanged.|Новая матрица с перестановкой строк и столбцов.
+adjoint|adjoint()|Return conjugate transpose.|Возвращает сопряжённую транспонированную матрицу.
+tensorProduct|tensorProduct(other)|Kronecker product; right operand varies fastest. Dimension overflow raises ArithmeticException.|Произведение Кронекера; быстрее меняется правый индекс. Переполнение размеров вызывает ArithmeticException.
+isZero|isZero()|Test all entries against zero.|Проверяет близость всех элементов к нулю.
+isIdentity|isIdentity()|Check square shape and Kronecker delta entries.|Проверяет квадратную форму и элементы по дельте Кронекера.
+isDiagonal|isDiagonal()|Check square shape and zero off-diagonal entries.|Проверяет квадратную форму и нули вне диагонали.
+isHermitian|isHermitian()|Check conjugate symmetry including the diagonal.|Проверяет сопряжённую симметрию, включая диагональ.
+isUnitary|isUnitary()|Test whether the adjoint times the square matrix is identity.|Проверяет равенство произведения сопряжённо-транспонированной и исходной квадратных матриц единичной.
+requireValidTolerance|requireValidTolerance(1e-9)|Reject negative or non-finite thresholds.|Отклоняет отрицательные и неконечные допуски.
+identity|identity(2)|Allocate a square identity of nonnegative order.|Строит единичную матрицу неотрицательного порядка.
+diagonal|diagonal(Complex.I)|Populate the main diagonal, leaving zeros elsewhere.|Заполняет главную диагональ, остальные элементы нулевые.
+fromRows|fromRows(arrayOf(Complex.ONE))|Copy equal-length rows; no rows gives 0 by 0.|Копирует строки равной длины, без строк размер 0 на 0.
+fromRealRows|fromRealRows(doubleArrayOf(1.0))|Copy equal-length real rows, imaginary parts zero.|Копирует действительные строки равной длины с нулевыми мнимыми частями.
+createStorage|createStorage(2, 3)|Check dimensions and allocate the product length.|Проверяет размеры и выделяет память на их произведение.
+realAt|realAt(0)|Read the real component.|Читает действительную часть.
+imaginaryAt|imaginaryAt(0)|Read the imaginary component.|Читает мнимую часть.
+divideInPlace|divideInPlace(2.0)|Divide every entry; zero raises ArithmeticException.|Делит каждый элемент; ноль вызывает ArithmeticException.
+innerProduct|innerProduct(other)|Sum products conjugating the receiver.|Суммирует произведения с сопряжением текущего вектора.
+normalized|normalized()|Normalize an independent copy; requires positive finite length.|Нормирует отдельную копию; длина положительна и конечна.
+normalizeInPlace|normalizeInPlace()|Divide by length in place; zero or non-finite length raises IllegalStateException.|Делит на длину на месте; нулевая или неконечная длина вызывает IllegalStateException.
+isNormalized|isNormalized()|Check absolute deviation of squared norm from one.|Проверяет абсолютное отклонение квадрата нормы от единицы.
+ProbabilitySum.add|add(0.25)|Accumulate one weight and its rounding correction.|Добавляет вес с поправкой округления.
+export|export(bell)|Return a complete OpenQASM 3 string.|Возвращает полный текст OpenQASM 3.
+statement|statement(bell[0], 0)|Format one instruction with ordered register references.|Формирует инструкцию с упорядоченными ссылками на регистр.
+controlled|controlled("x", 3)|Prefix a gate with the number of controls when positive.|Добавляет число управляющих кубитов, если оно положительно.
+OpenQasm3.angle|angle(0.5, 0)|Check finite radians and return decimal text.|Проверяет конечный угол в радианах и возвращает десятичную запись.
+ProbabilityHistogram.format|format(p, listOf(0), 10, true, 80)|Compute labels, row counts and block capacity for an ordered distribution.|Вычисляет подписи, высоты и вместимость блока для распределения.
+formatBlock|formatBlock(cols, 4, labels, 3)|Join one chart from top tick to percentages.|Собирает график от верхней отметки до процентов.
+wrapWords|wrapWords("State (q0)", 8)|Wrap on spaces at a character limit.|Переносит по пробелам с ограничением в символах.
+center|center("00", 4)|Pad text on both sides to the supplied width.|Дополняет текст пробелами с двух сторон до нужной ширины.
+percentage|percentage(0.5)|Multiply by 100, round half up to six places; preserve tiny positive values in scientific notation.|Умножает на 100, округляет до шести знаков с половиной вверх; малые положительные значения сохраняет в научной записи.
+amplitude|amplitude(0)|Read a complex coefficient by valid basis index or binary string.|Читает комплексный коэффициент по допустимому индексу или двоичной строке.
+probability|probability(0)|Squared magnitude at a valid basis index or bit string.|Квадрат модуля по допустимому индексу или битовой строке.
+probabilities|probabilities()|Allocate one probability per ascending basis index.|Создаёт массив вероятностей по возрастанию индекса.
+marginalProbabilities|marginalProbabilities(listOf(0))|Pack selected bits low first and accumulate weights by resulting index.|Упаковывает биты начиная с младшего и суммирует веса по полученному индексу.
+histogram|histogram()|Return a chart of exact weights; positive height, optional exact-zero filtering. See @ref axes.|Возвращает график точных весов; высота положительна, точные нули можно скрыть. См. @ref axes.
+stateVector|stateVector()|Return an independently measurable copy.|Возвращает независимую копию для измерения.
+sample|sample()|One draw returns bits. Positive shot counts return observed frequencies as integer counts. No collapse.|Один выбор возвращает биты. Для положительного числа повторений возвращает целые счётчики исходов. Коллапса нет.
+sampleBatch|sampleBatch(8, Random(42), probabilities(), qubitCount, true)|Overwrite weights with cumulative sums and binary-search each draw.|Заменяет веса накопленными суммами и выполняет двоичный поиск для каждого выбора.
+drawThreshold|drawThreshold(1.0, Random.Default)|Draw uniformly from zero up to a positive finite total, excluding the upper bound.|Равномерный выбор от нуля до положительной конечной суммы без верхней границы.
+bits|bits(1)|Pad the binary index on the left to the requested bit width.|Дополняет двоичный индекс слева до нужной длины.
+states|states()|Return a lazy indexed list of basis rows.|Возвращает список базисных строк с вычислением при чтении.
+format|format(6, false)|Return the amplitude table as a string.|Возвращает таблицу амплитуд строкой.
+SimulationResultFormatter.format|format(r, 6, false)|Collect formatted rows into a string.|Собирает форматированные строки в текст.
+writeTo|writeTo(r, out)|Append rows without closing or flushing the destination.|Дописывает строки без закрытия и принудительной отправки потока.
+StateVectorSimulator.run|run(bell)|Return the final pure state in a result object.|Возвращает конечное чистое состояние в объекте результата.
+measure|measure(0)|Draw 0 or 1, collapse in place and renormalize. See @ref bell_state.|Выбирает 0 или 1, выполняет коллапс на месте и нормировку. См. @ref bell_state.
+toVector|toVector()|Copy the amplitudes to an independent vector.|Копирует амплитуды в независимый вектор.
+swap|swap(0, 1)|Exchange two checked basis amplitudes.|Обменивает две амплитуды после проверки индексов.
+negateAmplitude|negateAmplitude(1)|Change both signs at a checked index.|Меняет оба знака по проверенному индексу.
+estimatedBytes|estimatedBytes(25)|Accept 1..62; 59 and above overflow Long and raise ArithmeticException.|Принимает 1..62; начиная с 59 переполнение Long вызывает ArithmeticException.
+zeroState|zeroState(2)|Set only amplitude zero to one.|Устанавливает единицу только по индексу ноль.
+fromVector|fromVector(v)|Copy a normalized power-of-two vector of length at least two.|Копирует нормированный вектор длины от двух, равной степени двойки.
+completer|completer()|Filter JLine suggestions using session state.|Фильтрует подсказки JLine по состоянию сеанса.
+Console.run|run { null }|Read until exit or EOF, print prompts and responses.|Читает до выхода или конца ввода, печатает сообщения и ответы.
+runScript|runScript("a.yq") { null }|Return zero at completion or stop at the first failure with nonzero status.|Возвращает ноль при успехе или ненулевой код при первой ошибке.
+parse|parse("show")|Preserve quoted bit strings; otherwise split with JLine.|Сохраняет битовые строки в кавычках, иначе разбирает через JLine.
+register|register(root)|Install append, insert and replace subcommands on the parser.|Регистрирует добавление, вставку и замену в парсере.
+indexed|indexed(root, "insert", "Insert", callback)|Require an operation index before dispatching a gate.|Требует индекс операции перед вызовом гейта.
+gates|gates(root, callback)|Attach all gate parsers to the parent command.|Подключает все обработчики гейтов к родительской команде.
+GateCommands.gates.register|register("x", "X", 1) { _, _ -> PauliXGate }|Bind one gate factory to operands and optional finite radians.|Связывает фабрику гейта с операндами и необязательным конечным углом в радианах.
+main|main(emptyArray())|Start the console; script or usage failure exits the process with nonzero status.|Запускает консоль; ошибка скрипта или вызова завершает процесс с ненулевым кодом.
+scriptOutputWidth|scriptOutputWidth()|Probe terminal columns, returning zero when unavailable.|Запрашивает ширину терминала, при недоступности возвращает ноль.
+create|create(2)|Activate the first circuit or stage a replacement.|Активирует первую цепь или готовит замену.
+confirm|confirm(false)|Resolve the pending replacement and clear the pending slot.|Обрабатывает подтверждение и очищает ожидающую замену.
+edit|edit { clear() }|Apply a change, then forget the previous result.|Применяет правку и сбрасывает предыдущий результат.
+Session.run|run()|Replace cached output with a fresh simulation.|Обновляет сохранённый результат новым запуском.
+session||Session shared by the command handlers of this console.|Общий сеанс обработчиков этой консоли.
+out output||PrintWriter for regular responses.|PrintWriter для обычных ответов.
+errors||Diagnostic stream; defaults to the output writer.|Поток диагностики, по умолчанию совпадает с выводом.
+outputWidth||Read available columns on demand. Nonpositive values select unlimited width in Console.|Текущая ширина в символах. Неположительное значение в Console снимает ограничение.
+finished||Boolean stop flag set by exit; initially false.|Флаг Boolean для остановки через exit; изначально false.
+commands||Commands instance using the live width supplier.|Экземпляр Commands с функцией запроса ширины.
+parser||JLine DefaultParser for unquoted input.|DefaultParser из JLine для ввода без кавычек.
+scriptLocation||Nullable file and line prefix updated for each script command.|Необязательный префикс файла и строки, обновляется для каждой команды скрипта.
+root||CommandLine registry with help, gates and exception routing.|Реестр CommandLine со справкой, гейтами и обработкой исключений.
+current||Active circuit or null before creation.|Текущая цепь или null до создания.
+pending||Proposed circuit held until confirmation.|Предлагаемая цепь до подтверждения.
+result||Last successful simulation or null after an edit.|Последняя успешная симуляция или null после изменения.
+Session.circuit||Current Circuit; IllegalStateException if missing.|Текущая Circuit; при отсутствии IllegalStateException.
+simulation||Cached SimulationResult; IllegalStateException if missing.|Сохранённый SimulationResult; при отсутствии IllegalStateException.
+hasCircuit hasResult confirming||Computed Boolean presence flag, initially false.|Вычисляемый признак наличия типа Boolean, изначально false.
+qubitCount||Positive width in qubits, or operand count including controls for gates.|Положительная ширина в кубитах, для гейтов число операндов вместе с управляющими.
+entries||Initially empty MutableList of GateOperation in execution order.|Изначально пустой MutableList операций GateOperation в порядке исполнения.
+operations||Unmodifiable live list in execution order.|Список в порядке исполнения, отражающий изменения и защищённый от записи.
+Circuit.size||Current number of operations.|Текущее число операций.
+isEmpty||True for a circuit with no operations.|Истина при отсутствии операций.
+CircuitDrawingStyle ASCII UNICODE|CircuitDrawingStyle.ASCII|Choose plain or box-drawing characters for one diagram.|Выбор обычных символов или псевдографики для одной схемы.
+WIRE_PITCH||Int distance between wire rows.|Расстояние между строками линий типа Int.
+ascii unicode||Shared Glyphs palette for this style.|Общая палитра Glyphs этого стиля.
+CircuitDrawing.Column|columnFor(bell[0])|Immutable single-gate layout for one rendering.|Неизменяемая разметка одного гейта на время построения.
+label||Printable gate caption.|Печатная подпись гейта.
+contacts||Operand index to optional role character.|Индекс операнда и необязательная буква роли.
+innerWidth width||Character count inside the frame or including borders and spacing.|Число символов внутри рамки либо с границами и отступом.
+Glyphs wire vertical topLeft topRight bottomLeft bottomRight leftContact rightContact gap|ascii|One character per wire, frame edge, contact or gap in a fixed palette.|По одному символу для линии, части рамки, контакта или разрыва в палитре.
+gate||Gate reference shared when copying the circuit.|Ссылка на гейт, общая при копировании цепи.
+GateOperation.qubits||Ordered immutable operands, controls first.|Упорядоченные неизменяемые операнды, сначала управляющие.
+name symbol||String used as descriptive name or compact operation label.|Строка с полным именем или коротким обозначением операции.
+transformation||Private copy of the validated unitary matrix.|Закрытая копия проверенной унитарной матрицы.
+angle||Finite angle in radians.|Конечный угол в радианах.
+Companion||Singleton namespace for factories, constants or construction helpers.|Единственный объект для фабрик, констант или вспомогательных функций создания.
+real imaginary||Cartesian component, or an initially zero array of components in storage.|Декартова компонента или изначально нулевой массив компонент в хранилище.
+ZERO ONE I||Shared immutable Complex constant.|Общая неизменяемая константа Complex.
+rows columns||Nonnegative dimension, fixed at construction.|Неотрицательный размер, заданный при создании.
+storage||Mutable backing arrays owned by the enclosing container.|Изменяемые массивы данных во владении контейнера.
+size||Number of indexed entries, starting at index zero.|Количество элементов с индексацией от нуля.
+isSquare||True for equal row and column counts.|Истина при равном числе строк и столбцов.
+sum correction||Double running sum or low-order compensation, initially zero.|Текущая сумма или поправка младших разрядов типа Double, изначально ноль.
+value||Corrected total weight.|Суммарный вес с поправкой.
+BasisState.index||Zero-based basis position.|Номер базисного состояния от нуля.
+BasisState.bits||Full-width binary label, q0 on the right.|Двоичная подпись полной ширины, q0 справа.
+BasisState.amplitude||Complex coefficient for this row.|Комплексный коэффициент строки.
+BasisState.probability||Squared magnitude, nominally in [0,1].|Квадрат модуля, номинально от 0 до 1.
+TITLE||String labeling the vertical scale.|Строковая подпись вертикальной шкалы.
+ProbabilityHistogram.Column|Column("0", "50%", 5)|Immutable display values for a single outcome.|Неизменяемые данные вывода для одного исхода.
+ProbabilityHistogram.Column.state||Selected bits in display order.|Выбранные биты в порядке отображения.
+ProbabilityHistogram.Column.percentage||Formatted percentage including its unit.|Форматированное значение со знаком процента.
+ProbabilityHistogram.Column.rows||Filled rows from zero to chart height.|Заполненные строки от нуля до высоты графика.
+SimulationResult.state||Owned final state, exposed only by copy.|Конечное состояние, наружу выдаётся только копия.
+SimulationResult.qubits||Compatibility alias for qubitCount.|Псевдоним qubitCount для совместимости.
+anonymous|r.states()[0]|Read-only list view retaining its parent result.|Представление списка только для чтения со ссылкой на результат.
+DISPLAY_THRESHOLD||Inclusive Double cutoff for filtered tabular output.|Включительный порог Double для фильтрации таблицы.
+amplitudes||Owned normalized complex coefficients in index order.|Собственные нормированные комплексные коэффициенты по порядку индексов.
+MAX_INDEXED_QUBITS||Int indexing limit: 30 qubits.|Предел индексации Int: 30 кубитов.
+BYTES_PER_AMPLITUDE||Int storage estimate: 16 bytes per pair of doubles.|Оценка типа Int: 16 байт на пару Double.
