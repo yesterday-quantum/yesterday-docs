@@ -107,10 +107,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vect
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/state/StateVector.kt</span></p>
-<p><span class="tt">to.north.yesterday.state</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><span class="tt">to.north.yesterday.state</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Mutable pure register of 1–30 qubits. Constructors and factories isolate storage. Bit strings use exactly one binary digit per qubit.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_55_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \dim\mathcal H=2^n,\qquad M(n)=2\cdot 8\cdot 2^n\ \mathrm{bytes},\qquad 1\le n\le30. \&zwj;]" src="form_55.svg" width="403" height="18"/></picture>
+<picture><source srcset="form_46_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \dim\mathcal H=2^n,\qquad M(n)=2\cdot 8\cdot 2^n\ \mathrm{bytes},\qquad 1\le n\le30. \&zwj;]" src="form_46.svg" width="403" height="18"/></picture>
 </p>
 <pre class="fragment">StateVector(2)
 </pre><ul>
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vect
 </ul>
 <h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_10"></a>
 StateVector : 10</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Mutable pure register of 1–30 qubits. Constructors and factories isolate storage. Bit strings use exactly one binary digit per qubit.</p>
 <pre class="fragment">class StateVector private constructor(
     val qubitCount: Int,
@@ -151,7 +151,7 @@ StateVector : 10</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_constructor_11"></a>
 StateVector.constructor : 11</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p><span class="tt">StateVector(2)</span></p>
 <pre class="fragment">StateVector private constructor(
     val qubitCount: Int,
@@ -159,33 +159,33 @@ StateVector.constructor : 11</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_qubitCount_12"></a>
 StateVector.qubitCount : 12</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Positive width in qubits, or operand count including controls for gates.</p>
 <pre class="fragment">val qubitCount: Int
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_amplitudes_13"></a>
 StateVector.amplitudes : 13</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Owned normalized complex coefficients in index order.</p>
 <pre class="fragment">private val amplitudes: ComplexVector
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_constructor_15"></a>
 StateVector.constructor : 15</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p><span class="tt">StateVector(2)</span></p>
 <pre class="fragment">constructor(qubitCount: Int) : this(qubitCount, zeroState(qubitCount))
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_size_18"></a>
 StateVector.size : 18</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Number of indexed entries, starting at index zero.</p>
 <pre class="fragment">val size: Int
 get() = amplitudes.size
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_size_get_19"></a>
 StateVector.size.get : 19</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Number of indexed entries, starting at index zero.</p>
 <pre class="fragment">get() = amplitudes.size
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_get_21"></a>
 StateVector.get : 21</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Read one indexed element without removing it. <span class="tt">get(0)</span></p>
 <pre class="fragment">operator fun get(index: Int): Complex {
     require(index in 0 until size) { "Invalid basis index: $index" }
@@ -193,7 +193,7 @@ StateVector.get : 21</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_get_26"></a>
 StateVector.get : 26</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Read one indexed element without removing it. <span class="tt">get("00")</span></p>
 <pre class="fragment">operator fun get(bits: String): Complex {
     require(bits.length == qubitCount &amp;&amp; bits.all { it == '0' || it == '1' }) {
@@ -203,23 +203,23 @@ StateVector.get : 26</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_probability_33"></a>
 StateVector.probability : 33</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Squared magnitude at a valid basis index or bit string. <span class="tt">probability(0)</span></p>
 <pre class="fragment">fun probability(index: Int): Double = this[index].normSquared()
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_probability_35"></a>
 StateVector.probability : 35</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Squared magnitude at a valid basis index or bit string. <span class="tt">probability("00")</span></p>
 <pre class="fragment">fun probability(bits: String): Double = this[bits].normSquared()
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_probabilities_37"></a>
 StateVector.probabilities : 37</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Allocate one probability per ascending basis index. <span class="tt">probabilities()</span></p>
 <pre class="fragment">fun probabilities(): DoubleArray = DoubleArray(size) { probability(it) }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_measure_39"></a>
 StateVector.measure : 39</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
-<p>Draw 0 or 1, collapse in place and renormalize. See <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a>. <span class="tt">measure(0)</span></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
+<p>Draw 0 or 1, collapse in place and renormalize. See <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a>. <span class="tt">measure(0)</span></p>
 <pre class="fragment">fun measure(qubit: Int, random: Random = Random.Default): Int {
     require(qubit in 0 until qubitCount) { "Invalid qubit: $qubit" }
     val mask = 1 shl qubit
@@ -254,29 +254,29 @@ StateVector.measure : 39</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_isNormalized_77"></a>
 StateVector.isNormalized : 77</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Check absolute deviation of squared norm from one. <span class="tt">isNormalized()</span></p>
 <pre class="fragment">fun isNormalized(tolerance: Double = 1e-10): Boolean =
 amplitudes.isNormalized(tolerance)
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_copy_80"></a>
 StateVector.copy : 80</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Allocate independent mutable storage. <span class="tt">copy()</span></p>
 <pre class="fragment">fun copy(): StateVector = StateVector(qubitCount, amplitudes.copy())
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_toVector_82"></a>
 StateVector.toVector : 82</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Copy the amplitudes to an independent vector. <span class="tt">toVector()</span></p>
 <pre class="fragment">fun toVector(): ComplexVector = amplitudes.copy()
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_approximatelyEquals_84"></a>
 StateVector.approximatelyEquals : 84</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Compare Euclidean distance to tolerance, including phase; different shapes fail. <span class="tt">approximatelyEquals(other, 1e-10)</span></p>
 <pre class="fragment">fun approximatelyEquals(other: StateVector, tolerance: Double = 1e-12): Boolean =
 amplitudes.approximatelyEquals(other.amplitudes, tolerance)
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_swap_88"></a>
 StateVector.swap : 88</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Exchange two checked basis amplitudes. <span class="tt">swap(0, 1)</span></p>
 <pre class="fragment">internal fun swap(first: Int, second: Int) {
     require(first in 0 until size &amp;&amp; second in 0 until size) { "Invalid basis index" }
@@ -288,7 +288,7 @@ StateVector.swap : 88</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_negateAmplitude_98"></a>
 StateVector.negateAmplitude : 98</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Change both signs at a checked index. <span class="tt">negateAmplitude(1)</span></p>
 <pre class="fragment">internal fun negateAmplitude(index: Int) {
     require(index in 0 until size) { "Invalid basis index: $index" }
@@ -297,7 +297,7 @@ StateVector.negateAmplitude : 98</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_applyMatrix_110"></a>
 StateVector.applyMatrix : 110</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Gather each local block, multiply by the unitary matrix, scatter back. First operand is the local high bit. <span class="tt">applyMatrix(HadamardGate.matrix(), listOf(0))</span></p>
 <pre class="fragment">internal fun applyMatrix(matrix: ComplexMatrix, qubits: List&lt;Int&gt;) {
     require(qubits.size in 1..qubitCount) { "Invalid number of target qubits" }
@@ -348,22 +348,22 @@ StateVector.applyMatrix : 110</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_163"></a>
 StateVector.Companion : 163</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Singleton namespace for factories, constants or construction helpers.</p>
 <pre class="fragment">companion object
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_MAX_INDEXED_QUBITS_164"></a>
 StateVector.Companion.MAX_INDEXED_QUBITS : 164</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Int indexing limit: 30 qubits.</p>
 <pre class="fragment">private const val MAX_INDEXED_QUBITS = Int.SIZE_BITS - 2
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_BYTES_PER_AMPLITUDE_166"></a>
 StateVector.Companion.BYTES_PER_AMPLITUDE : 166</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Int storage estimate: 16 bytes per pair of doubles.</p>
 <pre class="fragment">private const val BYTES_PER_AMPLITUDE = 2 * Double.SIZE_BYTES
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_estimatedBytes_172"></a>
 StateVector.Companion.estimatedBytes : 172</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Accept 1..62; 59 and above overflow Long and raise ArithmeticException. <span class="tt">estimatedBytes(25)</span></p>
 <pre class="fragment">fun estimatedBytes(qubitCount: Int): Long {
     require(qubitCount in 1 until (Long.SIZE_BITS - 1)) {
@@ -376,7 +376,7 @@ StateVector.Companion.estimatedBytes : 172</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_zeroState_187"></a>
 StateVector.Companion.zeroState : 187</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Set only amplitude zero to one. <span class="tt">zeroState(2)</span></p>
 <pre class="fragment">private fun zeroState(count: Int): ComplexVector {
     require(count in 1..MAX_INDEXED_QUBITS) {
@@ -386,7 +386,7 @@ StateVector.Companion.zeroState : 187</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="StateVector_StateVector_Companion_fromVector_194"></a>
 StateVector.Companion.fromVector : 194</h1>
-<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a> · <a class="el" href="guides.html#sampling" title="Sample and measure">Sample and measure</a></p>
 <p>Copy a normalized power-of-two vector of length at least two. <span class="tt">fromVector(v)</span></p>
 <pre class="fragment">fun fromVector(vector: ComplexVector): StateVector {
     val size = vector.size

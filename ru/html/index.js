@@ -5,17 +5,18 @@ var index =
       [ "CLI", "start.html#terminal", null ]
     ] ],
     [ "Практические руководства", "guides.html", [
-      [ "Редактирование и повторный запуск", "guides.html#edit", null ],
-      [ "Несоседние кубиты", "guides.html#order", null ],
-      [ "Как читать графики", "guides.html#axes", null ],
-      [ "Скрипты и ошибки", "guides.html#scripts", null ],
-      [ "OpenQASM 3", "guides.html#export", null ]
+      [ "Создание квантовой цепи", "guides.html#create", null ],
+      [ "Добавление гейтов и настройка углов", "guides.html#apply_gates", null ],
+      [ "Редактирование и копирование цепи", "guides.html#edit", null ],
+      [ "Визуализация цепи", "guides.html#drawing", null ],
+      [ "Запуск симуляции", "guides.html#simulate", null ],
+      [ "Получение амплитуд и вероятностей", "guides.html#amplitudes", null ],
+      [ "Маргинальные вероятности и порядок кубитов", "guides.html#order", null ],
+      [ "Семплирование и измерение", "guides.html#sampling", null ],
+      [ "Визуализация результатов", "guides.html#axes", null ],
+      [ "Работа в интерактивной консоли", "guides.html#interactive", null ],
+      [ "Написание и запуск скриптов .yq", "guides.html#scripts", null ],
+      [ "Экспорт цепи в OpenQASM", "guides.html#export", null ]
     ] ],
-    [ "Справочник", "reference.html", "reference" ],
-    [ "Объяснения и примеры", "theory.html", [
-      [ "Белл: почему два исхода?", "theory.html#bell_state", null ],
-      [ "Дойч — Йожа", "theory.html#dj", null ],
-      [ "Гровер", "theory.html#grover", null ],
-      [ "Численная проверка", "theory.html#comparison", null ]
-    ] ]
+    [ "Справочник", "reference.html", "reference" ]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['3_0',['3',['../src_complex_matrix.html#ComplexMatrix_ComplexMatrix_3',1,'ComplexMatrix : 3'],['../guides.html#export',1,'OpenQASM 3'],['../src_probability_sum.html#ProbabilitySum_ProbabilitySum_3',1,'ProbabilitySum : 3']]],
+  ['3_0',['3',['../src_complex_matrix.html#ComplexMatrix_ComplexMatrix_3',1,'ComplexMatrix : 3'],['../src_probability_sum.html#ProbabilitySum_ProbabilitySum_3',1,'ProbabilitySum : 3']]],
   ['30_1',['GateCommands.gates : 30',['../src_gate_commands.html#GateCommands_GateCommands_gates_30',1,'']]],
   ['307_2',['ComplexMatrix.isDiagonal : 307',['../src_complex_matrix.html#ComplexMatrix_ComplexMatrix_isDiagonal_307',1,'']]],
   ['31_3',['31',['../src_console.html#Console_Console_completer_31',1,'Console.completer : 31'],['../src_gate.html#Gate_Gate_apply_31',1,'Gate.apply : 31'],['../src_gate_commands.html#GateCommands_GateCommands_gates_register_31',1,'GateCommands.gates.register : 31'],['../src_session.html#Session_Session_edit_31',1,'Session.edit : 31']]],

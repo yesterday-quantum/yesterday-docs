@@ -88,7 +88,7 @@ format|format(6, false)|Return the amplitude table as a string.|Возвраща
 SimulationResultFormatter.format|format(r, 6, false)|Collect formatted rows into a string.|Собирает форматированные строки в текст.
 writeTo|writeTo(r, out)|Append rows without closing or flushing the destination.|Дописывает строки без закрытия и принудительной отправки потока.
 StateVectorSimulator.run|run(bell)|Return the final pure state in a result object.|Возвращает конечное чистое состояние в объекте результата.
-measure|measure(0)|Draw 0 or 1, collapse in place and renormalize. See @ref bell_state.|Выбирает 0 или 1, выполняет коллапс на месте и нормировку. См. @ref bell_state.
+measure|measure(0)|Draw 0 or 1, collapse in place and renormalize. See @ref sampling.|Выбирает 0 или 1, выполняет коллапс на месте и нормировку. См. @ref sampling.
 toVector|toVector()|Copy the amplitudes to an independent vector.|Копирует амплитуды в независимый вектор.
 swap|swap(0, 1)|Exchange two checked basis amplitudes.|Обменивает две амплитуды после проверки индексов.
 negateAmplitude|negateAmplitude(1)|Change both signs at a checked index.|Меняет оба знака по проверенному индексу.

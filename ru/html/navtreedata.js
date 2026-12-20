@@ -32,8 +32,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "commands.html",
-"src_complex_vector.html#ComplexVector_ComplexVector_times_68",
-"start.html"
+"src_complex_vector.html#ComplexVector_ComplexVector_set_18",
+"src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_run_27"
 ];
 
 const SYNCONMSG = 'нажмите на выключить для синхронизации панелей';

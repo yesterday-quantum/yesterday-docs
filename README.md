@@ -36,6 +36,8 @@ Set `MAVEN_REPO_LOCAL` if Maven uses a local repository outside `~/.m2/repositor
   synthetic JVM methods are added.
 * `manual.txt` uses one shared line or an English and Russian pair separated
   by ` || `. `!include` embeds a runnable sample or expected output.
+  Each `!step` takes the next blank-line-separated block from `pair.kts`.
+  The resulting tutorial runs as one script, including the export step.
   `reference.py` combines the inventory with `files.txt`, `contracts.txt`,
   `commands.txt` and `gates.txt`. Each gate has two LaTeX fields for its
   matrix and basis action. Use `\lvert` in place of a literal field separator.
@@ -54,5 +56,7 @@ Set `MAVEN_REPO_LOCAL` if Maven uses a local repository outside `~/.m2/repositor
   generated paths. `documentation/build/` is ignored.
 * `check.py` checks local links and anchors, language peers, shared code
   blocks, Kotlin coverage, SVG paths and A4 PDF text. `--examples` also
-  executes the Kotlin and CLI examples extracted from both HTML versions.
+  assembles and executes the Kotlin and CLI examples extracted from both
+  HTML versions, checks the printed results and exercises two script errors.
+  Test exports go into `build/{en,ru}/target/`.
   Inspect the Bell plots, formula pages and language links after layout changes.

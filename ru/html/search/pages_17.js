@@ -1,7 +1,7 @@
 var searchData=
 [
   ['one_20_3a_2095_0',['Complex.Companion.ONE : 95',['../src_complex.html#Complex_Complex_Companion_ONE_95',1,'']]],
-  ['openqasm_203_1',['OpenQASM 3',['../guides.html#export',1,'']]],
+  ['openqasm_1',['Экспорт цепи в OpenQASM',['../guides.html#export',1,'']]],
   ['openqasm3_20_3a_207_2',['OpenQasm3 : 7',['../src_open_qasm3.html#OpenQasm3_OpenQasm3_7',1,'']]],
   ['openqasm3_20angle_20_3a_2055_3',['OpenQasm3.angle : 55',['../src_open_qasm3.html#OpenQasm3_OpenQasm3_angle_55',1,'']]],
   ['openqasm3_20controlled_20_3a_2052_4',['OpenQasm3.controlled : 52',['../src_open_qasm3.html#OpenQasm3_OpenQasm3_controlled_52',1,'']]],

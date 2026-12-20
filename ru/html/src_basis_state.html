@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_basis_stat
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/simulator/BasisState.kt</span></p>
-<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Неизменяемая строка по запросу: индекс, биты с ведущими нулями, амплитуда и квадрат модуля.</p>
 <pre class="fragment">r.states()[0]
 </pre><ul>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_basis_stat
 </ul>
 <h1 class="doxsection"><a class="anchor" id="BasisState_BasisState_5"></a>
 BasisState : 5</h1>
-<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Неизменяемая строка по запросу: индекс, биты с ведущими нулями, амплитуда и квадрат модуля.</p>
 <pre class="fragment">data class BasisState(
     val index: Int,
@@ -130,7 +130,7 @@ BasisState : 5</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="BasisState_BasisState_constructor_5"></a>
 BasisState.constructor : 5</h1>
-<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p><span class="tt">r.states()[0]</span></p>
 <pre class="fragment">BasisState (
     val index: Int,
@@ -140,22 +140,22 @@ BasisState.constructor : 5</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="BasisState_BasisState_index_6"></a>
 BasisState.index : 6</h1>
-<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Номер базисного состояния от нуля.</p>
 <pre class="fragment">val index: Int
 </pre><h1 class="doxsection"><a class="anchor" id="BasisState_BasisState_bits_7"></a>
 BasisState.bits : 7</h1>
-<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Двоичная подпись полной ширины, q0 справа.</p>
 <pre class="fragment">val bits: String
 </pre><h1 class="doxsection"><a class="anchor" id="BasisState_BasisState_amplitude_8"></a>
 BasisState.amplitude : 8</h1>
-<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Комплексный коэффициент строки.</p>
 <pre class="fragment">val amplitude: Complex
 </pre><h1 class="doxsection"><a class="anchor" id="BasisState_BasisState_probability_9"></a>
 BasisState.probability : 9</h1>
-<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Квадрат модуля, номинально от 0 до 1.</p>
 <pre class="fragment">val probability: Double
 </pre> </div></div><!-- contents -->

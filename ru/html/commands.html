@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('commands.html'
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Используйте пробелы без скобок. Сразу доступны <span class="tt">help</span>, <span class="tt">exit</span> и <span class="tt">circuit</span>. Для правок, гейтов (<a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a>), <span class="tt">list</span>, <span class="tt">draw</span> и <span class="tt">run</span> нужна цепь (Create a circuit first.). При подтверждении ответьте yes или no. Правки без вывода сбрасывают результат. Запросы требуют успешного запуска после последней правки (Run the current circuit first.).</p>
-<p>STATE — десятичный индекс <picture><source srcset="form_44_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$0\le j&lt;2^n$" src="form_44.svg" width="59" height="11"/></picture> или ровно n бит в кавычках либо с префиксом 0b. Q — различные индексы через запятую от младшего к старшему; по умолчанию берутся все. Типичные ошибки: <span class="tt">Invalid basis index</span>, <span class="tt">Qubit indices must be distinct</span>, <span class="tt">Angle must be finite.</span>, <span class="tt">Specify a gate after INDEX.</span> Границы индексов — <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a>. При ошибке синтаксиса picocli выводит подсказку.</p>
+<p>STATE — десятичный индекс <picture><source srcset="form_35_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$0\le j&lt;2^n$" src="form_35.svg" width="59" height="11"/></picture> или ровно n бит в кавычках либо с префиксом 0b. Q — различные индексы через запятую от младшего к старшему; по умолчанию берутся все. Типичные ошибки: <span class="tt">Invalid basis index</span>, <span class="tt">Qubit indices must be distinct</span>, <span class="tt">Angle must be finite.</span>, <span class="tt">Specify a gate after INDEX.</span> Границы индексов — <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a>. При ошибке синтаксиса picocli выводит подсказку.</p>
 <h1 class="doxsection"><a class="anchor" id="cmd_help"></a>
 help</h1>
 <p><span class="tt">help [COMMAND]</span> — Синтаксис и параметры; неизвестное имя вызывает ошибку.</p>
@@ -150,7 +150,7 @@ run</h1>
 <p><a class="el" href="src_commands.html#Commands_Commands_run_48" title="Commands.run : 48">Commands.run</a> · <a class="el" href="src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_run_27" title="StateVectorSimulator.run : 27">StateVectorSimulator.run</a></p>
 <h1 class="doxsection"><a class="anchor" id="cmd_show"></a>
 show</h1>
-<p><span class="tt">show [--precision D] [--non-zero]</span> — Таблица амплитуд и вероятностей. D по умолчанию 6; Decimals must be between 0 and 15. Фильтр скрывает <picture><source srcset="form_45_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P\le10^{-12}$" src="form_45.svg" width="56" height="14"/></picture>.</p>
+<p><span class="tt">show [--precision D] [--non-zero]</span> — Таблица амплитуд и вероятностей. D по умолчанию 6; Decimals must be between 0 and 15. Фильтр скрывает <picture><source srcset="form_36_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P\le10^{-12}$" src="form_36.svg" width="56" height="14"/></picture>.</p>
 <p><a class="el" href="src_commands.html#Commands_Commands_show_54" title="Commands.show : 54">Commands.show</a> · <a class="el" href="src_simulation_result_formatter.html#SimulationResultFormatter_SimulationResultFormatter_writeTo_16" title="SimulationResultFormatter.writeTo : 16">SimulationResultFormatter.writeTo</a></p>
 <h1 class="doxsection"><a class="anchor" id="cmd_amplitude"></a>
 amplitude</h1>
@@ -171,7 +171,7 @@ marginal</h1>
 <h1 class="doxsection"><a class="anchor" id="cmd_histogram"></a>
 histogram</h1>
 <p><span class="tt">histogram [--height H] [--qubits Q] [--non-zero] [--max-width W]</span> — Вертикальный график. H по умолчанию 10, W — ширина терминала или без ограничения. Фильтр скрывает точные нули. Histogram height must be positive.</p>
-<p><a class="el" href="src_commands.html#Commands_Commands_histogram_63" title="Commands.histogram : 63">Commands.histogram</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_histogram_45" title="SimulationResult.histogram : 45">SimulationResult.histogram</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_commands.html#Commands_Commands_histogram_63" title="Commands.histogram : 63">Commands.histogram</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_histogram_45" title="SimulationResult.histogram : 45">SimulationResult.histogram</a> · <a class="el" href="guides.html#axes" title="Визуализация результатов">Визуализация результатов</a></p>
 <h1 class="doxsection"><a class="anchor" id="cmd_sample"></a>
 sample</h1>
 <p><span class="tt">sample [--shots S] [--seed L] [--qubits Q]</span> — Счётчики встреченных исходов. S по умолчанию 1; L — знаковый Long. Number of shots must be positive. Selected-qubit sampling requires <span class="tt">--seed</span>.</p>

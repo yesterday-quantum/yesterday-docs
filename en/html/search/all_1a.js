@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['reading_20the_20plots_0',['Reading the plots',['../guides.html#axes',1,'']]],
+  ['read_20amplitudes_20and_20probabilities_0',['Read amplitudes and probabilities',['../guides.html#amplitudes',1,'']]],
   ['real_20_3a_2010_1',['Complex.real : 10',['../src_complex.html#Complex_Complex_real_10',1,'']]],
   ['real_20_3a_207_2',['ComplexStorage.real : 7',['../src_complex_storage.html#ComplexStorage_ComplexStorage_real_7',1,'']]],
   ['realat_20_3a_2023_3',['ComplexStorage.realAt : 23',['../src_complex_storage.html#ComplexStorage_ComplexStorage_realAt_23',1,'']]],
@@ -17,7 +17,7 @@ var searchData=
   ['requiresamesize_20_3a_20132_14',['ComplexVector.requireSameSize : 132',['../src_complex_vector.html#ComplexVector_ComplexVector_requireSameSize_132',1,'']]],
   ['requiresamesize_20_3a_2094_15',['ComplexStorage.requireSameSize : 94',['../src_complex_storage.html#ComplexStorage_ComplexStorage_requireSameSize_94',1,'']]],
   ['requirevalidtolerance_20_3a_20352_16',['ComplexMatrix.requireValidTolerance : 352',['../src_complex_matrix.html#ComplexMatrix_ComplexMatrix_requireValidTolerance_352',1,'']]],
-  ['rerun_17',['Edit and rerun',['../guides.html#edit',1,'']]],
+  ['result_17',['Plot the result',['../guides.html#axes',1,'']]],
   ['result_20_3a_2010_18',['Session.result : 10',['../src_session.html#Session_Session_result_10',1,'']]],
   ['rightcontact_20_3a_20160_19',['CircuitDrawing.Glyphs.rightContact : 160',['../src_circuit_drawing.html#CircuitDrawing_CircuitDrawing_Glyphs_rightContact_160',1,'']]],
   ['root_20_3a_2020_20',['Console.root : 20',['../src_console.html#Console_Console_root_20',1,'']]],
@@ -49,8 +49,10 @@ var searchData=
   ['run_20_3a_2036_46',['Session.run : 36',['../src_session.html#Session_Session_run_36',1,'']]],
   ['run_20_3a_2048_47',['Commands.run : 48',['../src_commands.html#Commands_Commands_run_48',1,'']]],
   ['run_20_3a_2052_48',['Console.run : 52',['../src_console.html#Console_Console_run_52',1,'']]],
-  ['runscript_20_3a_2080_49',['Console.runScript : 80',['../src_console.html#Console_Console_runScript_80',1,'']]],
-  ['rx_20_3a_2025_50',['rx : 25',['../src_single_qubit_gates.html#SingleQubitGates_rx_25',1,'']]],
-  ['ry_20_3a_2026_51',['ry : 26',['../src_single_qubit_gates.html#SingleQubitGates_ry_26',1,'']]],
-  ['rz_20_3a_2027_52',['rz : 27',['../src_single_qubit_gates.html#SingleQubitGates_rz_27',1,'']]]
+  ['run_20a_20simulation_49',['Run a simulation',['../guides.html#simulate',1,'']]],
+  ['run_20a_20yq_20script_50',['Write and run a .yq script',['../guides.html#scripts',1,'']]],
+  ['runscript_20_3a_2080_51',['Console.runScript : 80',['../src_console.html#Console_Console_runScript_80',1,'']]],
+  ['rx_20_3a_2025_52',['rx : 25',['../src_single_qubit_gates.html#SingleQubitGates_rx_25',1,'']]],
+  ['ry_20_3a_2026_53',['ry : 26',['../src_single_qubit_gates.html#SingleQubitGates_ry_26',1,'']]],
+  ['rz_20_3a_2027_54',['rz : 27',['../src_single_qubit_gates.html#SingleQubitGates_rz_27',1,'']]]
 ];

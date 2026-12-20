@@ -5,17 +5,18 @@ var index =
       [ "CLI", "start.html#terminal", null ]
     ] ],
     [ "Practical guides", "guides.html", [
-      [ "Edit and rerun", "guides.html#edit", null ],
-      [ "Non-adjacent qubits", "guides.html#order", null ],
-      [ "Reading the plots", "guides.html#axes", null ],
-      [ "Scripts and errors", "guides.html#scripts", null ],
-      [ "OpenQASM 3", "guides.html#export", null ]
+      [ "Create a circuit", "guides.html#create", null ],
+      [ "Add gates and set angles", "guides.html#apply_gates", null ],
+      [ "Edit a copy", "guides.html#edit", null ],
+      [ "Draw and inspect the circuit", "guides.html#drawing", null ],
+      [ "Run a simulation", "guides.html#simulate", null ],
+      [ "Read amplitudes and probabilities", "guides.html#amplitudes", null ],
+      [ "Marginal probabilities and qubit order", "guides.html#order", null ],
+      [ "Sample and measure", "guides.html#sampling", null ],
+      [ "Plot the result", "guides.html#axes", null ],
+      [ "Work in the interactive console", "guides.html#interactive", null ],
+      [ "Write and run a .yq script", "guides.html#scripts", null ],
+      [ "Export a circuit to OpenQASM", "guides.html#export", null ]
     ] ],
-    [ "Reference", "reference.html", "reference" ],
-    [ "Explanations and examples", "theory.html", [
-      [ "Bell: why two outcomes?", "theory.html#bell_state", null ],
-      [ "Deutsch–Jozsa", "theory.html#dj", null ],
-      [ "Grover", "theory.html#grover", null ],
-      [ "Numerical checks", "theory.html#comparison", null ]
-    ] ]
+    [ "Reference", "reference.html", "reference" ]
 ];

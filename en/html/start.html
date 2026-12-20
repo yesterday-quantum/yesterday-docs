@@ -129,7 +129,11 @@ println(r.histogram(height = 2))
 println(r.sample(1024, 42L).toSortedMap())
 </pre><pre class="fragment">JAR=target/yesterday-0.1.0-SNAPSHOT.jar
 kotlin -classpath "$JAR" documentation/bell.kts
-</pre><h1 class="doxsection"><a class="anchor" id="terminal"></a>
+</pre><p>The register starts in the all-zero state. H creates two equally weighted terms. CX flips q1 only in the term where q0 is one. This is the circuit on the cover.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_0_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert00\rangle \xrightarrow{H_0}\frac{\lvert00\rangle+\lvert01\rangle}{\sqrt2}\xrightarrow{CX_{0,1}}\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}=\lvert\Phi^+\rangle. \&zwj;]" src="form_0.svg" width="332" height="40"/></picture>
+</p>
+<h1 class="doxsection"><a class="anchor" id="terminal"></a>
 CLI</h1>
 <p>Build the separate CLI after installing the library. Launch the prompt and enter one line at a time, or pass the same lines as a file:</p>
 <pre class="fragment">./mvnw -f cli/pom.xml clean verify
@@ -162,7 +166,7 @@ Probability (%)
        00    01    10    11
       50%    0%    0%   50%
 </pre><p>With seed 42 the 1024 draws give <span class="tt">00</span> 521 times and <span class="tt">11</span> 503 times. Kotlin prints <span class="tt">{00=521, 11=503}</span>; the CLI prints one row per outcome.</p>
-<p>Read <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a> for the two peaks and <a class="el" href="commands.html" title="CLI commands">CLI commands</a> for the session rules. </p>
+<p>Next, try <a class="el" href="guides.html" title="Practical guides">Practical guides</a> or look up a command in <a class="el" href="commands.html" title="CLI commands">CLI commands</a>. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

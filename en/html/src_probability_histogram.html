@@ -107,10 +107,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_probabilit
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/simulator/ProbabilityHistogram.kt</span></p>
-<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Stateless layout of percentage columns. Each Column holds a bit label, percentage text and filled row count.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_52_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ h_j=\left\lfloor H\,P(j)+\frac12\right\rfloor,\qquad 0\le h_j\le H. \&zwj;]" src="form_52.svg" width="265" height="40"/></picture>
+<picture><source srcset="form_43_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ h_j=\left\lfloor H\,P(j)+\frac12\right\rfloor,\qquad 0\le h_j\le H. \&zwj;]" src="form_43.svg" width="265" height="40"/></picture>
 </p>
 <pre class="fragment">r.histogram(height = 2)
 </pre><ul>
@@ -129,17 +129,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_probabilit
 </ul>
 <h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_8"></a>
 ProbabilityHistogram : 8</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Stateless layout of percentage columns. Each Column holds a bit label, percentage text and filled row count.</p>
 <pre class="fragment">internal object ProbabilityHistogram
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_TITLE_9"></a>
 ProbabilityHistogram.TITLE : 9</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>String labeling the vertical scale.</p>
 <pre class="fragment">private const val TITLE = "Probability (%)"
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_format_11"></a>
 ProbabilityHistogram.format : 11</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Compute labels, row counts and block capacity for an ordered distribution. <span class="tt">format(p, listOf(0), 10, true, 80)</span></p>
 <pre class="fragment">fun format(
     probabilities: DoubleArray,
@@ -186,7 +186,7 @@ ProbabilityHistogram.format : 11</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_formatBlock_55"></a>
 ProbabilityHistogram.formatBlock : 55</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Join one chart from top tick to percentages. <span class="tt">formatBlock(cols, 4, labels, 3)</span></p>
 <pre class="fragment">private fun formatBlock(
     columns: List&lt;Column&gt;,
@@ -221,7 +221,7 @@ ProbabilityHistogram.formatBlock : 55</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_wrapWords_87"></a>
 ProbabilityHistogram.wrapWords : 87</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Wrap on spaces at a character limit. <span class="tt">wrapWords("State (q0)", 8)</span></p>
 <pre class="fragment">private fun wrapWords(text: String, width: Int): String = buildString {
     var lineWidth = 0
@@ -241,32 +241,32 @@ ProbabilityHistogram.wrapWords : 87</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_Column_104"></a>
 ProbabilityHistogram.Column : 104</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Immutable display values for a single outcome. <span class="tt">Column("0", "50%", 5)</span></p>
 <pre class="fragment">private data class Column(val state: String, val percentage: String, val rows: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_Column_constructor_104"></a>
 ProbabilityHistogram.Column.constructor : 104</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p><span class="tt">r.histogram(height = 2)</span></p>
 <pre class="fragment">Column (val state: String, val percentage: String, val rows: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_Column_state_104"></a>
 ProbabilityHistogram.Column.state : 104</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Selected bits in display order.</p>
 <pre class="fragment">val state: String
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_Column_percentage_104"></a>
 ProbabilityHistogram.Column.percentage : 104</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Formatted percentage including its unit.</p>
 <pre class="fragment">val percentage: String
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_Column_rows_104"></a>
 ProbabilityHistogram.Column.rows : 104</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Filled rows from zero to chart height.</p>
 <pre class="fragment">val rows: Int
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_center_106"></a>
 ProbabilityHistogram.center : 106</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Pad text on both sides to the supplied width. <span class="tt">center("00", 4)</span></p>
 <pre class="fragment">private fun center(value: String, width: Int): String {
     val left = (width - value.length) / 2
@@ -274,7 +274,7 @@ ProbabilityHistogram.center : 106</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilityHistogram_ProbabilityHistogram_percentage_111"></a>
 ProbabilityHistogram.percentage : 111</h1>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Reading the plots">Reading the plots</a></p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> · <a class="el" href="guides.html#axes" title="Plot the result">Plot the result</a></p>
 <p>Multiply by 100, round half up to six places; preserve tiny positive values in scientific notation. <span class="tt">percentage(0.5)</span></p>
 <pre class="fragment">private fun percentage(probability: Double): String {
     val value = BigDecimal.valueOf(probability).multiply(BigDecimal.valueOf(100))

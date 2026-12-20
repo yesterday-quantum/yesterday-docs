@@ -107,10 +107,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex_ve
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/math/ComplexVector.kt</span></p>
-<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Изменяемый плотный вектор неотрицательной длины. Парные арифметические операции требуют равных длин, кроме тензорного произведения.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_51_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \langle u,v\rangle=\sum_j\bar u_jv_j,\qquad \|v\|_2=\sqrt{\langle v,v\rangle},\qquad \widehat v=\frac{v}{\|v\|_2}\quad(v\ne0). \&zwj;]" src="form_51.svg" width="437" height="40"/></picture>
+<picture><source srcset="form_42_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \langle u,v\rangle=\sum_j\bar u_jv_j,\qquad \|v\|_2=\sqrt{\langle v,v\rangle},\qquad \widehat v=\frac{v}{\|v\|_2}\quad(v\ne0). \&zwj;]" src="form_42.svg" width="437" height="40"/></picture>
 </p>
 <pre class="fragment">ComplexVector(2)
 </pre><ul>
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex_ve
 </ul>
 <h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_6"></a>
 ComplexVector : 6</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Изменяемый плотный вектор неотрицательной длины. Парные арифметические операции требуют равных длин, кроме тензорного произведения.</p>
 <pre class="fragment">class ComplexVector private constructor(
 
@@ -152,7 +152,7 @@ ComplexVector : 6</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_constructor_7"></a>
 ComplexVector.constructor : 7</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p><span class="tt">ComplexVector(2)</span></p>
 <pre class="fragment">ComplexVector private constructor(
 
@@ -160,45 +160,45 @@ ComplexVector.constructor : 7</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_storage_9"></a>
 ComplexVector.storage : 9</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Изменяемые массивы данных во владении контейнера.</p>
 <pre class="fragment">internal val storage: ComplexStorage
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_constructor_11"></a>
 ComplexVector.constructor : 11</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p><span class="tt">ComplexVector(2)</span></p>
 <pre class="fragment">constructor(size: Int) : this(ComplexStorage(size))
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_size_13"></a>
 ComplexVector.size : 13</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Количество элементов с индексацией от нуля.</p>
 <pre class="fragment">val size: Int
 get() = storage.size
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_size_get_14"></a>
 ComplexVector.size.get : 14</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Количество элементов с индексацией от нуля.</p>
 <pre class="fragment">get() = storage.size
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_get_16"></a>
 ComplexVector.get : 16</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Читает элемент по индексу без удаления. <span class="tt">get(0)</span></p>
 <pre class="fragment">operator fun get(index: Int): Complex = storage[index]
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_set_18"></a>
 ComplexVector.set : 18</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Меняет обе части по существующему индексу. <span class="tt">set(0, Complex.I)</span></p>
 <pre class="fragment">operator fun set(index: Int, value: Complex) {
     storage[index] = value
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_copy_22"></a>
 ComplexVector.copy : 22</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Выделяет отдельную изменяемую память. <span class="tt">copy()</span></p>
 <pre class="fragment">fun copy(): ComplexVector = ComplexVector(storage.copy())
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_normSquared_24"></a>
 ComplexVector.normSquared : 24</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Суммирует квадраты действительных и мнимых частей. <span class="tt">normSquared()</span></p>
 <pre class="fragment">fun normSquared(): Double {
     val sum = ProbabilitySum()
@@ -211,7 +211,7 @@ ComplexVector.normSquared : 24</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_norm_34"></a>
 ComplexVector.norm : 34</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Евклидова длина через hypot. <span class="tt">norm()</span></p>
 <pre class="fragment">fun norm(): Double {
     var result = 0.0
@@ -223,7 +223,7 @@ ComplexVector.norm : 34</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_plus_43"></a>
 ComplexVector.plus : 43</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Возвращает новую сумму, для массивов поэлементно. <span class="tt">plus(vector)</span></p>
 <pre class="fragment">operator fun plus(other: ComplexVector): ComplexVector {
     requireSameSize(other)
@@ -231,7 +231,7 @@ ComplexVector.plus : 43</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_minus_48"></a>
 ComplexVector.minus : 48</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Возвращает новую разность, для массивов поэлементно. <span class="tt">minus(vector)</span></p>
 <pre class="fragment">operator fun minus(other: ComplexVector): ComplexVector {
     requireSameSize(other)
@@ -239,47 +239,47 @@ ComplexVector.minus : 48</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_addInPlace_53"></a>
 ComplexVector.addInPlace : 53</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Прибавляет соответствующие элементы к текущему объекту. <span class="tt">addInPlace(other)</span></p>
 <pre class="fragment">fun addInPlace(other: ComplexVector) {
     storage.addInPlace(other.storage)
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_subtractInPlace_57"></a>
 ComplexVector.subtractInPlace : 57</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Вычитает соответствующие элементы из текущего объекта. <span class="tt">subtractInPlace(other)</span></p>
 <pre class="fragment">fun subtractInPlace(other: ComplexVector) {
     storage.subtractInPlace(other.storage)
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_times_61"></a>
 ComplexVector.times : 61</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент. <span class="tt">times(2.0)</span></p>
 <pre class="fragment">operator fun times(scalar: Double): ComplexVector =
 copy().apply { multiplyInPlace(scalar) }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_multiplyInPlace_64"></a>
 ComplexVector.multiplyInPlace : 64</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Умножает каждый элемент на месте. <span class="tt">multiplyInPlace(2.0)</span></p>
 <pre class="fragment">fun multiplyInPlace(scalar: Double) {
     storage.multiplyInPlace(scalar)
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_times_68"></a>
 ComplexVector.times : 68</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент. <span class="tt">times(Complex.ONE)</span></p>
 <pre class="fragment">operator fun times(scalar: Complex): ComplexVector =
 copy().apply { multiplyInPlace(scalar) }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_multiplyInPlace_71"></a>
 ComplexVector.multiplyInPlace : 71</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Умножает каждый элемент на месте. <span class="tt">multiplyInPlace(Complex.ONE)</span></p>
 <pre class="fragment">fun multiplyInPlace(scalar: Complex) {
     storage.multiplyInPlace(scalar)
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_innerProduct_75"></a>
 ComplexVector.innerProduct : 75</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Суммирует произведения с сопряжением текущего вектора. <span class="tt">innerProduct(other)</span></p>
 <pre class="fragment">fun innerProduct(other: ComplexVector): Complex {
     requireSameSize(other)
@@ -297,12 +297,12 @@ ComplexVector.innerProduct : 75</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_normalized_91"></a>
 ComplexVector.normalized : 91</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Нормирует отдельную копию; длина положительна и конечна. <span class="tt">normalized()</span></p>
 <pre class="fragment">fun normalized(): ComplexVector = copy().apply { normalizeInPlace() }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_normalizeInPlace_93"></a>
 ComplexVector.normalizeInPlace : 93</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Делит на длину на месте; нулевая или неконечная длина вызывает IllegalStateException. <span class="tt">normalizeInPlace()</span></p>
 <pre class="fragment">fun normalizeInPlace() {
     val length = norm()
@@ -313,7 +313,7 @@ ComplexVector.normalizeInPlace : 93</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_isNormalized_101"></a>
 ComplexVector.isNormalized : 101</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Проверяет абсолютное отклонение квадрата нормы от единицы. <span class="tt">isNormalized()</span></p>
 <pre class="fragment">fun isNormalized(tolerance: Double = 1e-12): Boolean {
     require(tolerance.isFinite() &amp;&amp; tolerance &gt;= 0.0) { "Invalid tolerance" }
@@ -321,7 +321,7 @@ ComplexVector.isNormalized : 101</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_tensorProduct_106"></a>
 ComplexVector.tensorProduct : 106</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Произведение Кронекера; быстрее меняется правый индекс. Переполнение размеров вызывает ArithmeticException. <span class="tt">tensorProduct(other)</span></p>
 <pre class="fragment">fun tensorProduct(other: ComplexVector): ComplexVector {
     val result = ComplexVector(Math.multiplyExact(size, other.size))
@@ -341,13 +341,13 @@ ComplexVector.tensorProduct : 106</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_approximatelyEquals_124"></a>
 ComplexVector.approximatelyEquals : 124</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Сравнивает евклидово расстояние с допуском с учётом фазы. Разные размеры дают false. <span class="tt">approximatelyEquals(other, 1e-10)</span></p>
 <pre class="fragment">fun approximatelyEquals(other: ComplexVector, tolerance: Double = 1e-12): Boolean =
 storage.approximatelyEquals(other.storage, tolerance)
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_toString_127"></a>
 ComplexVector.toString : 127</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Возвращает подпись или диагностическое представление. <span class="tt">toString()</span></p>
 <pre class="fragment">override fun toString(): String =
 (0 until size).joinToString(prefix = "[", postfix = "]", limit = 10) {
@@ -355,7 +355,7 @@ ComplexVector.toString : 127</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="ComplexVector_ComplexVector_requireSameSize_132"></a>
 ComplexVector.requireSameSize : 132</h1>
-<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a></p>
+<p><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a> · <a class="el" href="guides.html#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a></p>
 <p>Отклоняет несовпадающие размеры. <span class="tt">requireSameSize(other)</span></p>
 <pre class="fragment">private fun requireSameSize(other: ComplexVector) {
     require(size == other.size) {

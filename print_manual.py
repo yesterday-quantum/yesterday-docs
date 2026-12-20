@@ -59,13 +59,13 @@ def compile_pdf(lang, directory, signatures):
                           data, flags=re.S)
         data = re.sub(r"\\begin{DoxyVerb}([^\n])", r"\\begin{DoxyVerb}\n\1", data)
         data = data.replace(r"\end{DoxyVerb}", "\\end{DoxyVerb}\n")
-        if page.stem in ("start", "theory", "guides"):
+        if page.stem in ("start", "guides"):
             data = re.sub(r"\\begin{DoxyVerb}.*?\\end{DoxyVerb}",
                           lambda m: "\n\\begin{Example}\n" + m[0] + "\n\\end{Example}\n", data, flags=re.S)
         if page.stem == "index":
             data = data[data.index(r"\input{start}"):]
-        if page.stem in ("start", "theory"):
-            data = re.sub(r"\\hypertarget\{(start_terminal|theory_comparison)\}",
+        if page.stem in ("start", "guides"):
+            data = re.sub(r"\\hypertarget\{(start_terminal|guides_edit|guides_simulate|guides_order|guides_axes|guides_scripts)\}",
                           lambda match: "\n\\clearpage\n" + match[0], data)
         if page.stem == "sources":
             data = data.replace(r"\begin{DoxyItemize}", r"\begin{multicols}{2}\begin{DoxyItemize}")

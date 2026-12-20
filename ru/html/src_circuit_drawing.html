@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_circuit_dr
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/circuit/CircuitDrawing.kt</span></p>
-<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Построение схемы без хранения состояния. Column связывает линии с контактами, Glyphs задаёт символы рамки. Ширина в символах.</p>
 <pre class="fragment">Circuit(2).draw()
 </pre><ul>
@@ -146,42 +146,42 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_circuit_dr
 </ul>
 <h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawingStyle_5"></a>
 CircuitDrawingStyle : 5</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Выбор обычных символов или псевдографики для одной схемы. <span class="tt">CircuitDrawingStyle.ASCII</span></p>
 <pre class="fragment">enum class CircuitDrawingStyle
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawingStyle_ASCII_5"></a>
 CircuitDrawingStyle.ASCII : 5</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Выбор обычных символов или псевдографики для одной схемы. <span class="tt">CircuitDrawingStyle.ASCII</span></p>
 <pre class="fragment">ASCII,
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawingStyle_UNICODE_5"></a>
 CircuitDrawingStyle.UNICODE : 5</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Выбор обычных символов или псевдографики для одной схемы. <span class="tt">CircuitDrawingStyle.ASCII</span></p>
 <pre class="fragment">UNICODE
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_7"></a>
 CircuitDrawing : 7</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Построение схемы без хранения состояния. Column связывает линии с контактами, Glyphs задаёт символы рамки. Ширина в символах.</p>
 <pre class="fragment">internal object CircuitDrawing
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_WIRE_PITCH_8"></a>
 CircuitDrawing.WIRE_PITCH : 8</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Расстояние между строками линий типа Int.</p>
 <pre class="fragment">private const val WIRE_PITCH = 4
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_ascii_10"></a>
 CircuitDrawing.ascii : 10</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Общая палитра Glyphs этого стиля.</p>
 <pre class="fragment">private val ascii = Glyphs('-', '|', '+', '+', '+', '+', '|', '|', ':')
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_unicode_11"></a>
 CircuitDrawing.unicode : 11</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Общая палитра Glyphs этого стиля.</p>
 <pre class="fragment">private val unicode = Glyphs('─', '│', '┌', '┐', '└', '┘', '┤', '├', '┆')
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_draw_13"></a>
 CircuitDrawing.draw : 13</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Разбивает целые столбцы на блоки. <span class="tt">draw(bell, asciiStyle, 80)</span></p>
 <pre class="fragment">fun draw(circuit: Circuit, style: CircuitDrawingStyle, maxWidth: Int): String {
     val glyphs = when (style) {
@@ -212,7 +212,7 @@ CircuitDrawing.draw : 13</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_drawBlock_41"></a>
 CircuitDrawing.drawBlock : 41</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Строит сетку символов и объединяет строки без конечных пробелов. <span class="tt">drawBlock(2, 3, 6, emptyList(), ascii)</span></p>
 <pre class="fragment">private fun drawBlock(
     qubitCount: Int,
@@ -238,7 +238,7 @@ CircuitDrawing.drawBlock : 41</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_drawColumn_64"></a>
 CircuitDrawing.drawColumn : 64</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Записывает гейт в подготовленные строки со смещением в символах. <span class="tt">drawColumn(rows, 6, col, ascii)</span></p>
 <pre class="fragment">private fun drawColumn(rows: Array&lt;CharArray&gt;, left: Int, column: Column, glyphs: Glyphs) {
     if (column.contacts.isEmpty()) {
@@ -288,7 +288,7 @@ CircuitDrawing.drawColumn : 64</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_columnFor_111"></a>
 CircuitDrawing.columnFor : 111</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Определяет подпись и роли контактов по позициям операндов. <span class="tt">columnFor(bell[0])</span></p>
 <pre class="fragment">private fun columnFor(operation: GateOperation): Column {
     val gate = operation.gate
@@ -317,19 +317,19 @@ CircuitDrawing.columnFor : 111</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_wireRow_137"></a>
 CircuitDrawing.wireRow : 137</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Переводит номер кубита в строку сетки. <span class="tt">wireRow(1)</span></p>
 <pre class="fragment">private fun wireRow(qubit: Int): Int = qubit * WIRE_PITCH + 1
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_write_139"></a>
 CircuitDrawing.write : 139</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Заменяет непрерывный фрагмент строки. <span class="tt">row.write(0, "q0:")</span></p>
 <pre class="fragment">private fun CharArray.write(column: Int, text: String) {
     text.forEachIndexed { offset, char -&gt; this[column + offset] = char }
 }
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_frame_143"></a>
 CircuitDrawing.frame : 143</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Ставит обе границы в строке. <span class="tt">row.frame(1, 3, '+', '+')</span></p>
 <pre class="fragment">private fun CharArray.frame(left: Int, right: Int, leftEdge: Char, rightEdge: Char) {
     this[left] = leftEdge
@@ -337,42 +337,42 @@ CircuitDrawing.frame : 143</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_148"></a>
 CircuitDrawing.Column : 148</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Неизменяемая разметка одного гейта на время построения. <span class="tt">columnFor(bell[0])</span></p>
 <pre class="fragment">private data class Column(val label: String, val contacts: Map&lt;Int, Char?&gt;, val innerWidth: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_constructor_148"></a>
 CircuitDrawing.Column.constructor : 148</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p><span class="tt">Circuit(2).draw()</span></p>
 <pre class="fragment">Column (val label: String, val contacts: Map&lt;Int, Char?&gt;, val innerWidth: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_label_148"></a>
 CircuitDrawing.Column.label : 148</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Печатная подпись гейта.</p>
 <pre class="fragment">val label: String
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_contacts_148"></a>
 CircuitDrawing.Column.contacts : 148</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Индекс операнда и необязательная буква роли.</p>
 <pre class="fragment">val contacts: Map&lt;Int, Char?&gt;
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_innerWidth_148"></a>
 CircuitDrawing.Column.innerWidth : 148</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Число символов внутри рамки либо с границами и отступом.</p>
 <pre class="fragment">val innerWidth: Int
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_width_149"></a>
 CircuitDrawing.Column.width : 149</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Число символов внутри рамки либо с границами и отступом.</p>
 <pre class="fragment">val width: Int get() = innerWidth + 4
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_width_get_149"></a>
 CircuitDrawing.Column.width.get : 149</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>Число символов внутри рамки либо с границами и отступом.</p>
 <pre class="fragment">get() = innerWidth + 4
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_152"></a>
 CircuitDrawing.Glyphs : 152</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">private data class Glyphs(
     val wire: Char,
@@ -387,7 +387,7 @@ CircuitDrawing.Glyphs : 152</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_constructor_152"></a>
 CircuitDrawing.Glyphs.constructor : 152</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p><span class="tt">Circuit(2).draw()</span></p>
 <pre class="fragment">Glyphs (
     val wire: Char,
@@ -402,47 +402,47 @@ CircuitDrawing.Glyphs.constructor : 152</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_wire_153"></a>
 CircuitDrawing.Glyphs.wire : 153</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val wire: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_vertical_154"></a>
 CircuitDrawing.Glyphs.vertical : 154</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val vertical: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_topLeft_155"></a>
 CircuitDrawing.Glyphs.topLeft : 155</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val topLeft: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_topRight_156"></a>
 CircuitDrawing.Glyphs.topRight : 156</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val topRight: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_bottomLeft_157"></a>
 CircuitDrawing.Glyphs.bottomLeft : 157</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val bottomLeft: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_bottomRight_158"></a>
 CircuitDrawing.Glyphs.bottomRight : 158</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val bottomRight: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_leftContact_159"></a>
 CircuitDrawing.Glyphs.leftContact : 159</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val leftContact: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_rightContact_160"></a>
 CircuitDrawing.Glyphs.rightContact : 160</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val rightContact: Char
 </pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_gap_161"></a>
 CircuitDrawing.Glyphs.gap : 161</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#axes" title="Как читать графики">Как читать графики</a></p>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
 <p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
 <pre class="fragment">val gap: Char
 </pre> </div></div><!-- contents -->

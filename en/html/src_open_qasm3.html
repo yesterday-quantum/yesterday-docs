@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_open_qasm3
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/qasm/OpenQasm3.kt</span></p>
-<p><span class="tt">to.north.yesterday.qasm</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#export" title="OpenQASM 3">OpenQASM 3</a></p>
+<p><span class="tt">to.north.yesterday.qasm</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#export" title="Export a circuit to OpenQASM">Export a circuit to OpenQASM</a></p>
 <p>Stateless serializer. Unknown gates and non-finite angles raise IllegalArgumentException with operation index.</p>
 <pre class="fragment">OpenQasm3.export(bell)
 </pre><ul>
@@ -119,12 +119,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_open_qasm3
 </ul>
 <h1 class="doxsection"><a class="anchor" id="OpenQasm3_OpenQasm3_7"></a>
 OpenQasm3 : 7</h1>
-<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="OpenQASM 3">OpenQASM 3</a></p>
+<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="Export a circuit to OpenQASM">Export a circuit to OpenQASM</a></p>
 <p>Stateless serializer. Unknown gates and non-finite angles raise IllegalArgumentException with operation index.</p>
 <pre class="fragment">object OpenQasm3
 </pre><h1 class="doxsection"><a class="anchor" id="OpenQasm3_OpenQasm3_export_9"></a>
 OpenQasm3.export : 9</h1>
-<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="OpenQASM 3">OpenQASM 3</a></p>
+<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="Export a circuit to OpenQASM">Export a circuit to OpenQASM</a></p>
 <p>Return a complete OpenQASM 3 string. <span class="tt">export(bell)</span></p>
 <pre class="fragment">fun export(circuit: Circuit): String = buildString {
     appendLine("OPENQASM 3.0;")
@@ -137,7 +137,7 @@ OpenQasm3.export : 9</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="OpenQasm3_OpenQasm3_statement_19"></a>
 OpenQasm3.statement : 19</h1>
-<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="OpenQASM 3">OpenQASM 3</a></p>
+<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="Export a circuit to OpenQASM">Export a circuit to OpenQASM</a></p>
 <p>Format one instruction with ordered register references. <span class="tt">statement(bell[0], 0)</span></p>
 <pre class="fragment">private fun statement(operation: GateOperation, index: Int): String {
     val gate = operation.gate
@@ -173,13 +173,13 @@ OpenQasm3.statement : 19</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="OpenQasm3_OpenQasm3_controlled_52"></a>
 OpenQasm3.controlled : 52</h1>
-<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="OpenQASM 3">OpenQASM 3</a></p>
+<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="Export a circuit to OpenQASM">Export a circuit to OpenQASM</a></p>
 <p>Prefix a gate with the number of controls when positive. <span class="tt">controlled("x", 3)</span></p>
 <pre class="fragment">private fun controlled(gate: String, qubitCount: Int): String =
 if (qubitCount == 1) gate else "ctrl(${qubitCount - 1}) @ $gate"
 </pre><h1 class="doxsection"><a class="anchor" id="OpenQasm3_OpenQasm3_angle_55"></a>
 OpenQasm3.angle : 55</h1>
-<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="OpenQASM 3">OpenQASM 3</a></p>
+<p><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> · <a class="el" href="guides.html#export" title="Export a circuit to OpenQASM">Export a circuit to OpenQASM</a></p>
 <p>Check finite radians and return decimal text. <span class="tt">angle(0.5, 0)</span></p>
 <pre class="fragment">private fun angle(value: Double, index: Int): String {
     require(value.isFinite()) { "Non-finite angle at operation $index" }

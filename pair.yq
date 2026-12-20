@@ -1,0 +1,6 @@
+circuit 3
+rx 0 1.0471975511965976
+cx 0 1
+run
+show --precision 3 --non-zero
+sample --shots 1000 --seed 42 --qubits 0,2

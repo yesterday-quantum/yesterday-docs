@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_console.ht
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">cli/src/main/kotlin/to/north/yesterday/cli/Console.kt</span></p>
-<p><span class="tt">to.north.yesterday.cli</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><span class="tt">to.north.yesterday.cli</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Владеет парсером, деревом команд и сеансом одного цикла ввода. Направляет ошибки переданному потоку.</p>
 <pre class="fragment">Console(out).run { null }
 </pre><ul>
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_console.ht
 </ul>
 <h1 class="doxsection"><a class="anchor" id="Console_Console_11"></a>
 Console : 11</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Владеет парсером, деревом команд и сеансом одного цикла ввода. Направляет ошибки переданному потоку.</p>
 <pre class="fragment">internal class Console(
     private val output: PrintWriter,
@@ -136,7 +136,7 @@ Console : 11</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_constructor_11"></a>
 Console.constructor : 11</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p><span class="tt">Console(out).run { null }</span></p>
 <pre class="fragment">Console (
     private val output: PrintWriter,
@@ -145,37 +145,37 @@ Console.constructor : 11</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_output_12"></a>
 Console.output : 12</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>PrintWriter для обычных ответов.</p>
 <pre class="fragment">private val output: PrintWriter
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_errors_13"></a>
 Console.errors : 13</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Поток диагностики, по умолчанию совпадает с выводом.</p>
 <pre class="fragment">private val errors: PrintWriter = output
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_session_16"></a>
 Console.session : 16</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Общий сеанс обработчиков этой консоли.</p>
 <pre class="fragment">private val session = Session()
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_commands_17"></a>
 Console.commands : 17</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Экземпляр Commands с функцией запроса ширины.</p>
 <pre class="fragment">private val commands = Commands(session, output) { outputWidth().takeIf { it &gt; 0 } ?: Int.MAX_VALUE }
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_parser_18"></a>
 Console.parser : 18</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>DefaultParser из JLine для ввода без кавычек.</p>
 <pre class="fragment">private val parser = DefaultParser()
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_scriptLocation_19"></a>
 Console.scriptLocation : 19</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Необязательный префикс файла и строки, обновляется для каждой команды скрипта.</p>
 <pre class="fragment">private var scriptLocation: String? = null
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_root_20"></a>
 Console.root : 20</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Реестр CommandLine со справкой, гейтами и обработкой исключений.</p>
 <pre class="fragment">private val root = CommandLine(commands).apply {
     addSubcommand("help", CommandLine.HelpCommand())
@@ -189,7 +189,7 @@ Console.root : 20</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_completer_31"></a>
 Console.completer : 31</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Фильтрует подсказки JLine по состоянию сеанса. <span class="tt">completer()</span></p>
 <pre class="fragment">fun completer(): Completer {
     val delegate = PicocliJLineCompleter(root.commandSpec)
@@ -213,7 +213,7 @@ Console.completer : 31</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_run_52"></a>
 Console.run : 52</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Читает до выхода или конца ввода, печатает сообщения и ответы. <span class="tt">run { null }</span></p>
 <pre class="fragment">fun run(read: () -&gt; String?) {
     output.println("Yesterday CLI. Enter help for commands.")
@@ -244,7 +244,7 @@ Console.run : 52</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_runScript_80"></a>
 Console.runScript : 80</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Возвращает ноль при успехе или ненулевой код при первой ошибке. <span class="tt">runScript("a.yq") { null }</span></p>
 <pre class="fragment">fun runScript(name: String, read: () -&gt; String?): Int {
     var lineNumber = 0
@@ -278,7 +278,7 @@ Console.runScript : 80</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Console_Console_parse_111"></a>
 Console.parse : 111</h1>
-<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Скрипты и ошибки">Скрипты и ошибки</a></p>
+<p><a class="el" href="src_console.html" title="Console.kt">Console.kt</a> · <a class="el" href="guides.html#scripts" title="Написание и запуск скриптов .yq">Написание и запуск скриптов .yq</a></p>
 <p>Сохраняет битовые строки в кавычках, иначе разбирает через JLine. <span class="tt">parse("show")</span></p>
 <pre class="fragment">private fun parse(text: String): List&lt;String&gt; {
     val quotedState = Regex("""^(amplitude|probability)\s+["']([^"']*)["']\s*$""").matchEntire(text)

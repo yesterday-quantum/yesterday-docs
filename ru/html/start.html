@@ -129,7 +129,11 @@ println(r.histogram(height = 2))
 println(r.sample(1024, 42L).toSortedMap())
 </pre><pre class="fragment">JAR=target/yesterday-0.1.0-SNAPSHOT.jar
 kotlin -classpath "$JAR" documentation/bell.kts
-</pre><h1 class="doxsection"><a class="anchor" id="terminal"></a>
+</pre><p>Изначально оба кубита равны нулю. H создаёт суперпозицию двух состояний с равными весами. CX меняет q1 только в том слагаемом, где q0 равен единице. Именно эта схема изображена на обложке.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_0_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert00\rangle \xrightarrow{H_0}\frac{\lvert00\rangle+\lvert01\rangle}{\sqrt2}\xrightarrow{CX_{0,1}}\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}=\lvert\Phi^+\rangle. \&zwj;]" src="form_0.svg" width="332" height="40"/></picture>
+</p>
+<h1 class="doxsection"><a class="anchor" id="terminal"></a>
 CLI</h1>
 <p>Установив библиотеку, соберите отдельный модуль CLI. Запустите консоль и вводите команды по одной или передайте те же строки файлом:</p>
 <pre class="fragment">./mvnw -f cli/pom.xml clean verify
@@ -162,7 +166,7 @@ Probability (%)
        00    01    10    11
       50%    0%    0%   50%
 </pre><p>При seed 42 среди 1024 исходов <span class="tt">00</span> встречается 521 раз, <span class="tt">11</span> — 503 раза. Kotlin печатает <span class="tt">{00=521, 11=503}</span>, консоль выводит каждый исход на отдельной строке.</p>
-<p>Происхождение двух пиков разобрано в разделе <a class="el" href="theory.html#bell_state" title="Белл: почему два исхода?">Белл: почему два исхода?</a>, правила сеанса — в разделе <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a>. </p>
+<p>Продолжите работу в разделе <a class="el" href="guides.html" title="Практические руководства">Практические руководства</a> или найдите нужную команду в разделе <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a>. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

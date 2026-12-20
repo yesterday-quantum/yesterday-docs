@@ -82,8 +82,12 @@ def generate(lang, out):
     pages = out / "pages"
     pages.mkdir(parents=True)
     text = bilingual((DOC / "manual.txt").read_text(), lang)
+    steps = (DOC / "pair.kts").read_text().strip().split("\n\n")
+    if len(steps) != text.splitlines().count("!step"):
+        raise ValueError("Each Kotlin block in pair.kts needs one !step in manual.txt")
+    blocks = iter(steps)
+    text = re.sub(r"^!step$", lambda _: code(next(blocks)), text, flags=re.M)
     text = re.sub(r"^!include (.+)$", lambda m: code((DOC / m[1]).read_text()), text, flags=re.M)
-    text = text.replace("@ref kotlin:", "@ref kotlin.")
     text += "\n\n" + reference(lang, inventory, code)
     (pages / "manual.dox").write_text("/**\n" + text.replace("\n@page ", "\n*/\n/**\n@page ") + "\n*/\n")
     env = dict(os.environ, OUT=str(out), LANGUAGE_NAME={"ru": "Russian", "en": "English"}[lang])

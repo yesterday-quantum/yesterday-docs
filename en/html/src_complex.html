@@ -107,10 +107,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex.ht
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/math/Complex.kt</span></p>
-<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Immutable pair of Double components. IEEE rounding, overflow and non-finite values can propagate.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_49_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ z=x+iy,\qquad \bar z=x-iy,\qquad |z|^2=z\bar z=x^2+y^2,\qquad z=re^{i\theta}. \&zwj;]" src="form_49.svg" width="462" height="21"/></picture>
+<picture><source srcset="form_40_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ z=x+iy,\qquad \bar z=x-iy,\qquad |z|^2=z\bar z=x^2+y^2,\qquad z=re^{i\theta}. \&zwj;]" src="form_40.svg" width="462" height="21"/></picture>
 </p>
 <pre class="fragment">Complex(1.0, -2.0)
 </pre><ul>
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex.ht
 </ul>
 <h1 class="doxsection"><a class="anchor" id="Complex_Complex_9"></a>
 Complex : 9</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Immutable pair of Double components. IEEE rounding, overflow and non-finite values can propagate.</p>
 <pre class="fragment">data class Complex(
     val real: Double,
@@ -148,7 +148,7 @@ Complex : 9</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_constructor_9"></a>
 Complex.constructor : 9</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p><span class="tt">Complex(1.0, -2.0)</span></p>
 <pre class="fragment">Complex (
     val real: Double,
@@ -156,35 +156,35 @@ Complex.constructor : 9</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_real_10"></a>
 Complex.real : 10</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Cartesian component, or an initially zero array of components in storage.</p>
 <pre class="fragment">val real: Double
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_imaginary_11"></a>
 Complex.imaginary : 11</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Cartesian component, or an initially zero array of components in storage.</p>
 <pre class="fragment">val imaginary: Double = 0.0
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_plus_13"></a>
 Complex.plus : 13</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a fresh sum, elementwise for arrays. <span class="tt">plus(Complex.ONE)</span></p>
 <pre class="fragment">operator fun plus(other: Complex): Complex =
 Complex(real + other.real, imaginary + other.imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_minus_16"></a>
 Complex.minus : 16</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a fresh difference, elementwise for arrays. <span class="tt">minus(Complex.ONE)</span></p>
 <pre class="fragment">operator fun minus(other: Complex): Complex =
 Complex(real - other.real, imaginary - other.imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_unaryMinus_19"></a>
 Complex.unaryMinus : 19</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Negate both components. <span class="tt">unaryMinus()</span></p>
 <pre class="fragment">operator fun unaryMinus(): Complex =
 Complex(-real, -imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_times_22"></a>
 Complex.times : 22</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a fresh product. Matrix products sum row-by-column products; scalar factors scale each entry. <span class="tt">times(Complex.ONE)</span></p>
 <pre class="fragment">operator fun times(other: Complex): Complex =
 Complex(
@@ -193,7 +193,7 @@ Complex(
 )
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_div_27"></a>
 Complex.div : 27</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Divide by a nonzero value; complex division scales by the largest divisor component. Zero raises ArithmeticException. <span class="tt">div(Complex.ONE)</span></p>
 <pre class="fragment">operator fun div(other: Complex): Complex {
     val scale = maxOf(abs(other.real), abs(other.imaginary))
@@ -215,25 +215,25 @@ Complex.div : 27</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_plus_51"></a>
 Complex.plus : 51</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a fresh sum, elementwise for arrays. <span class="tt">plus(2.0)</span></p>
 <pre class="fragment">operator fun plus(value: Double): Complex =
 Complex(real + value, imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_minus_54"></a>
 Complex.minus : 54</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a fresh difference, elementwise for arrays. <span class="tt">minus(2.0)</span></p>
 <pre class="fragment">operator fun minus(value: Double): Complex =
 Complex(real - value, imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_times_57"></a>
 Complex.times : 57</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a fresh product. Matrix products sum row-by-column products; scalar factors scale each entry. <span class="tt">times(2.0)</span></p>
 <pre class="fragment">operator fun times(value: Double): Complex =
 Complex(real * value, imaginary * value)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_div_60"></a>
 Complex.div : 60</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Divide by a nonzero value; complex division scales by the largest divisor component. Zero raises ArithmeticException. <span class="tt">div(2.0)</span></p>
 <pre class="fragment">operator fun div(value: Double): Complex {
     if (value == 0.0)
@@ -243,31 +243,31 @@ Complex.div : 60</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_conjugate_67"></a>
 Complex.conjugate : 67</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Return a copy with negated imaginary parts. <span class="tt">conjugate()</span></p>
 <pre class="fragment">fun conjugate(): Complex =
 Complex(real, -imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_normSquared_70"></a>
 Complex.normSquared : 70</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Sum squares of real and imaginary components. <span class="tt">normSquared()</span></p>
 <pre class="fragment">fun normSquared(): Double =
 real * real + imaginary * imaginary
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_abs_73"></a>
 Complex.abs : 73</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Magnitude via hypot. <span class="tt">abs()</span></p>
 <pre class="fragment">fun abs(): Double =
 hypot(real, imaginary)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_arg_76"></a>
 Complex.arg : 76</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Principal phase in radians via atan2. <span class="tt">arg()</span></p>
 <pre class="fragment">fun arg(): Double =
 atan2(imaginary, real)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_approximatelyEquals_79"></a>
 Complex.approximatelyEquals : 79</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Compare Euclidean distance to tolerance, including phase; different shapes fail. <span class="tt">approximatelyEquals(other, 1e-10)</span></p>
 <pre class="fragment">fun approximatelyEquals(
     other: Complex,
@@ -284,27 +284,27 @@ Complex.approximatelyEquals : 79</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_Companion_93"></a>
 Complex.Companion : 93</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Singleton namespace for factories, constants or construction helpers.</p>
 <pre class="fragment">companion object
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_Companion_ZERO_94"></a>
 Complex.Companion.ZERO : 94</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Shared immutable Complex constant.</p>
 <pre class="fragment">val ZERO = Complex(0.0)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_Companion_ONE_95"></a>
 Complex.Companion.ONE : 95</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Shared immutable Complex constant.</p>
 <pre class="fragment">val ONE = Complex(1.0)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_Companion_I_96"></a>
 Complex.Companion.I : 96</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Shared immutable Complex constant.</p>
 <pre class="fragment">val I = Complex(0.0, 1.0)
 </pre><h1 class="doxsection"><a class="anchor" id="Complex_Complex_Companion_fromPolar_98"></a>
 Complex.Companion.fromPolar : 98</h1>
-<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="theory.html#bell_state" title="Bell: why two outcomes?">Bell: why two outcomes?</a></p>
+<p><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a> · <a class="el" href="guides.html#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a></p>
 <p>Finite radius &gt;= 0 and finite radians give radius times cosine and sine. <span class="tt">Complex.fromPolar(1.0, 0.5)</span></p>
 <pre class="fragment">fun fromPolar(radius: Double, angle: Double): Complex {
     require(radius.isFinite() &amp;&amp; radius &gt;= 0.0) {

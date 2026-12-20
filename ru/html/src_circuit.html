@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_circuit.ht
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/circuit/Circuit.kt</span></p>
-<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Редактируемая последовательность операций. Границы регистра проверяются до изменения списка. Блок выполняется один раз при создании.</p>
 <pre class="fragment">Circuit(2) { h(0) }
 </pre><ul>
@@ -136,118 +136,118 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_circuit.ht
 </ul>
 <h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_6"></a>
 Circuit : 6</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Редактируемая последовательность операций. Границы регистра проверяются до изменения списка. Блок выполняется один раз при создании.</p>
 <pre class="fragment">class Circuit(val qubitCount: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_constructor_7"></a>
 Circuit.constructor : 7</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p><span class="tt">Circuit(2) { h(0) }</span></p>
 <pre class="fragment">Circuit (val qubitCount: Int)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_qubitCount_7"></a>
 Circuit.qubitCount : 7</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Положительная ширина в кубитах, для гейтов число операндов вместе с управляющими.</p>
 <pre class="fragment">val qubitCount: Int
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_init_8"></a>
 Circuit.init : 8</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p><span class="tt">Circuit(2) { h(0) }</span></p>
 <pre class="fragment">init {
     require(qubitCount &gt; 0) { "Number of qubits must be positive: $qubitCount" }
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_entries_12"></a>
 Circuit.entries : 12</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Изначально пустой MutableList операций GateOperation в порядке исполнения.</p>
 <pre class="fragment">private val entries = mutableListOf&lt;GateOperation&gt;()
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_operations_14"></a>
 Circuit.operations : 14</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Список в порядке исполнения, отражающий изменения и защищённый от записи.</p>
 <pre class="fragment">val operations: List&lt;GateOperation&gt; = Collections.unmodifiableList(entries)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_size_17"></a>
 Circuit.size : 17</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Текущее число операций.</p>
 <pre class="fragment">val size: Int get() = entries.size
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_size_get_17"></a>
 Circuit.size.get : 17</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Текущее число операций.</p>
 <pre class="fragment">get() = entries.size
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_isEmpty_18"></a>
 Circuit.isEmpty : 18</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Истина при отсутствии операций.</p>
 <pre class="fragment">val isEmpty: Boolean get() = entries.isEmpty()
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_isEmpty_get_18"></a>
 Circuit.isEmpty.get : 18</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Истина при отсутствии операций.</p>
 <pre class="fragment">get() = entries.isEmpty()
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_constructor_20"></a>
 Circuit.constructor : 20</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p><span class="tt">Circuit(2) { h(0) }</span></p>
 <pre class="fragment">constructor(qubitCount: Int, block: Circuit.() -&gt; Unit) : this(qubitCount) {
     block()
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_draw_24"></a>
 Circuit.draw : 24</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Возвращает текст схемы; ширины должно хватать на подписи и гейт. <span class="tt">draw()</span></p>
 <pre class="fragment">fun draw(): String = draw(CircuitDrawingStyle.ASCII)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_draw_26"></a>
 Circuit.draw : 26</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Возвращает текст схемы; ширины должно хватать на подписи и гейт. <span class="tt">draw(CircuitDrawingStyle.ASCII)</span></p>
 <pre class="fragment">fun draw(style: CircuitDrawingStyle): String = draw(maxWidth = Int.MAX_VALUE, style = style)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_draw_28"></a>
 Circuit.draw : 28</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Возвращает текст схемы; ширины должно хватать на подписи и гейт. <span class="tt">draw(maxWidth = 80)</span></p>
 <pre class="fragment">fun draw(maxWidth: Int, style: CircuitDrawingStyle = CircuitDrawingStyle.ASCII): String =
 CircuitDrawing.draw(this, style, maxWidth)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_get_32"></a>
 Circuit.get : 32</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Читает элемент по индексу без удаления. <span class="tt">get(0)</span></p>
 <pre class="fragment">operator fun get(index: Int): GateOperation = entries[index]
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_add_34"></a>
 Circuit.add : 34</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Добавляет проверенную операцию в конец. <span class="tt">add(PauliXGate, 0)</span></p>
 <pre class="fragment">fun add(gate: Gate, vararg qubits: Int) {
     entries.add(operation(gate, qubits))
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_insert_38"></a>
 Circuit.insert : 38</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Сдвигает хвост вправо и вставляет операцию. <span class="tt">insert(0, PauliXGate, 0)</span></p>
 <pre class="fragment">fun insert(index: Int, gate: Gate, vararg qubits: Int) {
     entries.add(index, operation(gate, qubits))
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_replace_42"></a>
 Circuit.replace : 42</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Перезаписывает существующую позицию. <span class="tt">replace(0, PauliXGate, 0)</span></p>
 <pre class="fragment">fun replace(index: Int, gate: Gate, vararg qubits: Int) {
     entries[index] = operation(gate, qubits)
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_removeAt_46"></a>
 Circuit.removeAt : 46</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Удаляет и возвращает операцию. <span class="tt">removeAt(0)</span></p>
 <pre class="fragment">fun removeAt(index: Int): GateOperation = entries.removeAt(index)
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_clear_48"></a>
 Circuit.clear : 48</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Очищает список на месте. <span class="tt">clear()</span></p>
 <pre class="fragment">fun clear() = entries.clear()
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_copy_50"></a>
 Circuit.copy : 50</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Выделяет отдельную изменяемую память. <span class="tt">copy()</span></p>
 <pre class="fragment">fun copy(): Circuit {
     val result = Circuit(qubitCount)
@@ -256,7 +256,7 @@ Circuit.copy : 50</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="Circuit_Circuit_operation_57"></a>
 Circuit.operation : 57</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a></p>
 <p>Проверяет число, уникальность и диапазон индексов перед связыванием. <span class="tt">operation(PauliXGate, intArrayOf(0))</span></p>
 <pre class="fragment">private fun operation(gate: Gate, qubits: IntArray): GateOperation {
     val operation = GateOperation(gate, qubits.asList())

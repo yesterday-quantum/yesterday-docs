@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_probabilit
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/math/ProbabilitySum.kt</span></p>
-<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>One Neumaier accumulator per sum of nonnegative squared magnitudes. Read value after all additions.</p>
 <pre class="fragment">ProbabilitySum().apply { add(0.5) }.value
 </pre><ul>
@@ -120,32 +120,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_probabilit
 </ul>
 <h1 class="doxsection"><a class="anchor" id="ProbabilitySum_ProbabilitySum_3"></a>
 ProbabilitySum : 3</h1>
-<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>One Neumaier accumulator per sum of nonnegative squared magnitudes. Read value after all additions.</p>
 <pre class="fragment">internal class ProbabilitySum
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilitySum_ProbabilitySum_sum_5"></a>
 ProbabilitySum.sum : 5</h1>
-<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>Double running sum or low-order compensation, initially zero.</p>
 <pre class="fragment">private var sum = 0.0
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilitySum_ProbabilitySum_correction_6"></a>
 ProbabilitySum.correction : 6</h1>
-<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>Double running sum or low-order compensation, initially zero.</p>
 <pre class="fragment">private var correction = 0.0
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilitySum_ProbabilitySum_value_8"></a>
 ProbabilitySum.value : 8</h1>
-<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>Corrected total weight.</p>
 <pre class="fragment">val value: Double get() = sum + correction
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilitySum_ProbabilitySum_value_get_8"></a>
 ProbabilitySum.value.get : 8</h1>
-<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>Corrected total weight.</p>
 <pre class="fragment">get() = sum + correction
 </pre><h1 class="doxsection"><a class="anchor" id="ProbabilitySum_ProbabilitySum_add_10"></a>
 ProbabilitySum.add : 10</h1>
-<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Non-adjacent qubits">Non-adjacent qubits</a></p>
+<p><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a> · <a class="el" href="guides.html#order" title="Marginal probabilities and qubit order">Marginal probabilities and qubit order</a></p>
 <p>Accumulate one weight and its rounding correction. <span class="tt">add(0.25)</span></p>
 <pre class="fragment">fun add(weight: Double) {
     val next = sum + weight

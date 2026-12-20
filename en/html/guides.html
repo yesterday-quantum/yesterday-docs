@@ -106,59 +106,188 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('guides.html','
   <div class="headertitle"><div class="title">Practical guides </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="edit"></a>
-Edit and rerun</h1>
-<p><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> accepts any positive width and initially stores only operations. Gate extensions append via <span class="tt">add</span>. <span class="tt">operations</span> is a live read-only view. <span class="tt">copy()</span> shares operations but owns a separate list. Insert at 0 through size; read, replace or remove at 0 through size minus one. <span class="tt">clear()</span> keeps the width. Each <a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> run starts in the all-zero state.</p>
-<p>The two Double arrays need <picture><source srcset="form_0_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$16\cdot 2^n$" src="form_0.svg" width="34" height="9"/></picture> bytes: 512 MiB at 25 qubits, 16 GiB at 30. <span class="tt">StateVector.estimatedBytes(25)</span> returns 536870912. Allow additional heap for objects, copies, work buffers and output. Simulation requires 1–30 qubits for Int indices; the JVM can run out of memory much earlier.</p>
-<h1 class="doxsection"><a class="anchor" id="order"></a>
-Non-adjacent qubits</h1>
-<p>For selected qubits <picture><source srcset="form_1_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$Q=(q_0,\ldots,q_{m-1})$" src="form_1.svg" width="101" height="14"/></picture>, extract bit <picture><source srcset="form_2_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$b_q(j)$" src="form_2.svg" width="25" height="14"/></picture> of the register index j and sum over all compatible indices.</p>
-<p class="formulaDsp">
-<picture><source srcset="form_3_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ r_Q(j)=\sum_{\ell=0}^{m-1}2^\ell b_{q_\ell}(j),\qquad P_Q(r)=\sum_{j:\,r_Q(j)=r}|\alpha_j|^2. \&zwj;]" src="form_3.svg" width="348" height="53"/></picture>
-</p>
-<p>Run <span class="tt">kotlin -classpath "$JAR" documentation/order.kts</span> with the JAR from <a class="el" href="start.html#kotlin" title="Kotlin API">Kotlin API</a>.</p>
+<div class="textblock"><p>The Bell pair gave two equal peaks. Can we keep the bits correlated but make one outcome three times as likely? We will build that circuit, verify it, and run it again from the CLI. A third qubit stays at zero so we can see which bits a query actually reads.</p>
+<h1 class="doxsection"><a class="anchor" id="create"></a>
+Create a circuit</h1>
+<p>Complete <a class="el" href="start.html" title="Quick start">Quick start</a> first. The Kotlin fragments below form one script, <span class="tt">documentation/pair.kts</span>. Run it from the repository root, or copy the fragments in order into your own script. The last step writes <span class="tt">target/pair.qasm</span>, replacing any previous export at that path.</p>
+<pre class="fragment">kotlin -classpath target/yesterday-0.1.0-SNAPSHOT.jar documentation/pair.kts
+</pre><p>Start with the imports. The extensions add short gate names to <span class="tt">Circuit</span>. The simulator, plotting style and exporter are separate types.</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
+import to.north.yesterday.circuit.CircuitDrawingStyle
 import to.north.yesterday.circuit.extensions.*
 import to.north.yesterday.gate.PauliXGate
+import to.north.yesterday.qasm.OpenQasm3
 import to.north.yesterday.simulator.StateVectorSimulator
+import to.north.yesterday.state.StateVector
+import java.io.File
+import java.util.Locale
+import kotlin.math.PI
+</pre><p>Create an empty three-qubit register. <span class="tt">qubitCount</span> fixes its width; <span class="tt">size</span> counts operations.</p>
+<pre class="fragment">val pair = Circuit(3)
+println("qubits=${pair.qubitCount}, gates=${pair.size}")
+</pre><p>Expect <span class="tt">qubits=3, gates=0</span>. The valid indices are 0, 1 and 2. The width must be positive. At this point <a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> stores only the instructions; it allocates no amplitude arrays.</p>
+<h1 class="doxsection"><a class="anchor" id="apply_gates"></a>
+Add gates and set angles</h1>
+<p>Replace the Hadamard from the quick start with a rotation around X. Its angle sets the probability of finding q0 in state one. Then use q0 to control a flip of q1.</p>
+<pre class="fragment">pair.rx(PI / 3, 0)
+pair.cx(control = 0, target = 1)
+println(pair[1].qubits)
+</pre><p>The second operation prints <span class="tt">[0, 1]</span>: control first, target second. These indices must differ. The Kotlin rotation takes a finite angle in radians first, followed by the target. In the CLI the target comes first.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_1_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ P(q_0=1)=\sin^2\frac{\theta}{2},\qquad \theta=\frac{\pi}{3}\quad\Longrightarrow\quad P(q_0=1)=\frac14. \&zwj;]" src="form_1.svg" width="390" height="36"/></picture>
+</p>
+<p>Try changing the angle to <span class="tt">PI / 2</span> on a second run. The peaks become equal again. Compare the phases in <a class="el" href="#amplitudes" title="Read amplitudes and probabilities">Read amplitudes and probabilities</a> before concluding that the states are identical. See <a class="el" href="gates.html#gate_rx" title="RotationXGate">RotationXGate</a> and <a class="el" href="gates.html#gate_cx" title="ControlledXGate">ControlledXGate</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="edit"></a>
+Edit a copy</h1>
+<p>Suppose you want to insert X between the rotation and CX without losing the original. Keep a reference to the copy's operation list so you can watch it change.</p>
+<pre class="fragment">val draft = pair.copy()
+val view = draft.operations
+draft.insert(1, PauliXGate, 2)
+println("original=${pair.size}, copy=${view.size}")
+draft.replace(1, PauliXGate, 1)
+println(draft.removeAt(1).qubits)
+draft.clear()
+println("original=${pair.size}, copy=${view.size}")
+</pre><pre class="fragment">original=2, copy=3
+[1]
+original=2, copy=0
+</pre><p>In <span class="tt">insert(1, PauliXGate, 2)</span> the first number is a position in the sequence and the last is a qubit. <span class="tt">replace</span> changes the target to q1. <span class="tt">removeAt</span> returns the removed operation, so <span class="tt">[1]</span> confirms the change. <span class="tt">clear</span> removes the remaining gates and keeps the three qubits.</p>
+<p><span class="tt">operations</span> is a live read-only view. Use <span class="tt">copy()</span> for an independent list. You can insert at <span class="tt">size</span> to append, but <span class="tt">replace</span> and <span class="tt">removeAt</span> require an existing position. To append directly, use <span class="tt">draft.add(PauliXGate, 2)</span> or <span class="tt">draft.x(2)</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="drawing"></a>
+Draw and inspect the circuit</h1>
+<p>Draw the original before running it. Make sure that the rotation and control share the same wire.</p>
+<pre class="fragment">println(pair.draw(maxWidth = 72))
+val unicode = pair.draw(CircuitDrawingStyle.UNICODE)
+</pre><pre class="fragment">      +------------------------+  +--------+
+q0: --| RX(1.0471975511965976) |--| C   CX |--
+      +------------------------+  |        |
+                                  |        |
+                                  |        |
+q1: ------------------------------| T      |--
+                                  +--------+
 
-val c = Circuit(3) { h(0) }
-val draft = c.copy()
-draft.insert(0, PauliXGate, 2)
-draft.removeAt(0)
-draft.replace(0, PauliXGate, 0)
-val r = StateVectorSimulator().run(draft)
-for (q in listOf(listOf(0, 2), listOf(2, 0))) {
-    println(r.marginalProbabilities(q).contentToString())
-    println(r.sample(8, 42L, q))
+
+q2: ------------------------------------------
+</pre><p>Read from left to right. q0 is at the top. C controls T, and q2 passes through untouched. Reversing C and T would leave q1 at zero and break the correlation. A and B on a swap mark its two endpoints.</p>
+<p>Print <span class="tt">unicode</span> if your terminal supports box drawing. With <span class="tt">maxWidth = 36</span> <a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> places CX in a second block and repeats the wire labels. A single gate and its labels must fit.</p>
+<h1 class="doxsection"><a class="anchor" id="simulate"></a>
+Run a simulation</h1>
+<p>Run the same simulator twice. In the second circuit, flip the previously untouched q2. Compare the probability of <span class="tt">100</span> in the two results.</p>
+<pre class="fragment">val simulator = StateVectorSimulator()
+val result = simulator.run(pair)
+println("states=${result.size}, bytes=${StateVector.estimatedBytes(3)}")
+fun decimal(x: Double) = String.format(Locale.US, "%.3f", x)
+val variant = pair.copy()
+variant.x(2)
+val changed = simulator.run(variant)
+println(decimal(result.probability("100")))
+println(decimal(changed.probability("100")))
+</pre><pre class="fragment">states=8, bytes=128
+0.000
+0.750
+</pre><p>Each call to <a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> starts from <picture><source srcset="form_2_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\lvert000\rangle$" src="form_2.svg" width="26" height="14"/></picture> and applies the operations in order. X on q2 moves the weight of <span class="tt">000</span> to <span class="tt">100</span>. The earlier result is still available. <span class="tt">decimal</span> rounds only the printed number.</p>
+<p>For n qubits the pure-state vector has <picture><source srcset="form_3_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$2^n$" src="form_3.svg" width="13" height="9"/></picture> complex entries. The two Double arrays require <picture><source srcset="form_4_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$16\cdot2^n$" src="form_4.svg" width="34" height="9"/></picture> bytes. At 25 qubits that is 512 MiB before copies, buffers and JVM overhead. Check <span class="tt">StateVector.estimatedBytes(n)</span> before a large run. Indices allow 1–30 qubits; heap space can run out earlier.</p>
+<h1 class="doxsection"><a class="anchor" id="amplitudes"></a>
+Read amplitudes and probabilities</h1>
+<p>Return to the original result. The printed order is q2 q1 q0, so <span class="tt">011</span> and decimal index 3 select the same row. Leading zeros matter.</p>
+<pre class="fragment">val a = result.amplitude("011")
+println("re=${decimal(a.real)}, im=${decimal(a.imaginary)}")
+println(decimal(result.probability(3)))
+println(result.format(decimals = 3, includeZeroStates = false))
+</pre><pre class="fragment">re=0.000, im=-0.500
+0.250
+State  Amplitude  Probability
+|000&gt;  +0.866 +0.000i  0.750
+|011&gt;  +0.000 -0.500i  0.250
+</pre><p class="formulaDsp">
+<picture><source srcset="form_5_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert\psi\rangle=\frac{\sqrt3}{2}\lvert000\rangle-\frac{i}{2}\lvert011\rangle,\qquad P(011)=\left|-\frac i2\right|^2=\frac14. \&zwj;]" src="form_5.svg" width="361" height="44"/></picture>
+</p>
+<p>The imaginary part carries phase information that disappears in the probability column. For an amplitude <picture><source srcset="form_6_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x+iy$" src="form_6.svg" width="34" height="11"/></picture> the probability is <picture><source srcset="form_7_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x^2+y^2$" src="form_7.svg" width="40" height="14"/></picture>. These values come directly from the vector, with floating-point rounding. No random draws are involved.</p>
+<p>Use <span class="tt">result.probabilities()</span> for all eight numbers in index order. <span class="tt">result.states()</span> gives each row with its bit string. <a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a> accepts 0–15 decimal places. With <span class="tt">includeZeroStates = false</span>, the table hides probabilities at or below <picture><source srcset="form_8_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-12}$" src="form_8.svg" width="30" height="11"/></picture>.</p>
+<h1 class="doxsection"><a class="anchor" id="order"></a>
+Marginal probabilities and qubit order</h1>
+<p>To check whether q2 ever changes, ask for its distribution alone. Then keep q0 as well. These two wires are separated by q1, whose value we no longer need.</p>
+<pre class="fragment">for (q in listOf(listOf(2), listOf(0, 2), listOf(2, 0))) {
+    val p = result.marginalProbabilities(q)
+    println("$q: " + p.joinToString { decimal(it) })
 }
-println(r.stateVector().measure(0))
-println(r.probability("001"))
-</pre><pre class="fragment">[0.0, 1.0, 0.0, 0.0]
-{01=8}
-[0.0, 0.0, 1.0, 0.0]
-{10=8}
-1
-1.0
-</pre><p>X sets q0, so <span class="tt">001</span> has index 1. <a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a> sums probabilities over q1. The first selected qubit goes on the right: selecting 0,2 gives q2 q0, selecting 2,0 gives q0 q2. Supply distinct, valid indices and at least one qubit. With the same seed, distribution and runtime, repeated batches agree.</p>
+</pre><pre class="fragment">[2]: 1.000, 0.000
+[0, 2]: 0.750, 0.250, 0.000, 0.000
+[2, 0]: 0.750, 0.000, 0.250, 0.000
+</pre><p>For q2 alone, <span class="tt">000</span> and <span class="tt">011</span> both contribute to zero. Add their probabilities to get one. For two selected qubits, the array positions always mean <span class="tt">00</span>, <span class="tt">01</span>, <span class="tt">10</span>, <span class="tt">11</span>. The first selected qubit supplies the rightmost bit.</p>
+<p>With <span class="tt">[0, 2]</span>, read q2 q0: <span class="tt">011</span> becomes <span class="tt">01</span>. With <span class="tt">[2, 0]</span>, read q0 q2: it becomes <span class="tt">10</span>. The weight stays at 25 percent. For <a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a> supply at least one distinct in-range index and keep the same order when comparing queries.</p>
+<h1 class="doxsection"><a class="anchor" id="sampling"></a>
+Sample and measure</h1>
+<p>Use the same selection as above to estimate the frequencies in 1000 independent draws. Then measure the correlated pair on a copy of the state.</p>
+<pre class="fragment">val counts = result.sample(1000, 42L, listOf(0, 2))
+println(counts.toSortedMap())
+val copy = result.stateVector()
+val bit = copy.measure(0)
+println(copy.measure(1) == bit)
+println(decimal(result.probability("011")))
+</pre><pre class="fragment">{00=746, 01=254}
+true
+0.250
+</pre><p>With the tested runtime, seed 42 reproduces the same counts. The observed fraction <picture><source srcset="form_9_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$254/1000=0.254$" src="form_9.svg" width="95" height="14"/></picture> is close to the exact 0.25. Try another seed. <span class="tt">sample</span> requires a positive number of shots for a batch and reports only observed outcomes.</p>
+<p><span class="tt">measure(0)</span> returns a random bit and changes the copy. It discards the incompatible branch and normalizes the surviving amplitudes. Since q0 and q1 agree in both branches, <span class="tt">measure(1)</span> must return the same bit. The original result still assigns <span class="tt">011</span> probability 0.25.</p>
 <h1 class="doxsection"><a class="anchor" id="axes"></a>
-Reading the plots</h1>
-<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> draws time left to right with q0 on top. C/T mark controls/targets, A/B mark swap endpoints. A gap leaves that wire untouched. <span class="tt">bell.draw(CircuitDrawingStyle.UNICODE)</span> uses box characters after importing the enum from <span class="tt">to.north.yesterday.circuit</span>.</p>
-<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> labels the horizontal axis in bit order. The vertical scale always spans 0–100 percent. Bars round probability times height to the nearest row. At height 2 each row means 50 percentage points. Read the percentage below short bars. Pass <span class="tt">maxWidth = 80</span> to <span class="tt">draw</span> or <span class="tt">histogram</span> to wrap between gates or outcomes. Leave room for one complete item.</p>
-<h1 class="doxsection"><a class="anchor" id="scripts"></a>
-Scripts and errors</h1>
-<p>Pass one UTF-8 <span class="tt">.yq</span> path. Blank lines and full lines starting with <span class="tt">#</span> are ignored. A second <span class="tt">circuit</span> fails. The first failure stops the script with a file, line and nonzero status. Redirected stdin uses interactive rules. In a terminal, Tab completes commands and arrows recall session history.</p>
-<p>In a fresh console try these lines. The first query needs <span class="tt">run</span>; index 2 is outside a two-qubit circuit. Angles must be finite radians. For a half turn use <span class="tt">rx 0 3.141592653589793</span> (Kotlin: <span class="tt">rx(Math.PI, 0)</span>). The final probability is 1.0: unquoted <span class="tt">01</span> would be decimal, so always quote bit strings.</p>
-<pre class="fragment">circuit 2
-show
-x 2
-rx 0 NaN
-rx 0 3.141592653589793
+Plot the result</h1>
+<p>Plot the exact marginal distribution for <span class="tt">[0, 2]</span>. Four rows make each step worth 25 percentage points.</p>
+<pre class="fragment">println(result.histogram(height = 4, qubits = listOf(0, 2),
+    includeZeroStates = false, maxWidth = 72))
+</pre><pre class="fragment">Probability (%)
+    ^
+100 |
+ 75 |  ####
+ 50 |  ####
+ 25 |  ####  ####
+  0 +---+-----+----&gt; State (q2 q0)
+       00    01
+      75%   25%
+</pre><p>Check the horizontal label: <span class="tt">q2 q0</span> confirms the bit order. The bars have heights three and one. They show exact probabilities even after sampling. Switch <span class="tt">includeZeroStates</span> to <span class="tt">true</span> to see the empty <span class="tt">10</span> and <span class="tt">11</span> columns too.</p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> rounds bar heights to the nearest row on a fixed scale from 0 to 100 percent. A small positive weight can have an empty bar: read the percentage below it. The filter hides only exact zeros. A narrow <span class="tt">maxWidth</span> splits the chart between outcomes; one column must fit.</p>
+<h1 class="doxsection"><a class="anchor" id="interactive"></a>
+Work in the interactive console</h1>
+<p>Launch <span class="tt">./cli/yesterday-cli</span> from the repository root. Enter the following lines without parentheses. <span class="tt">rx</span> takes the target first and the angle in radians second. Use Tab for completion, arrows for session history and <span class="tt">help cx</span> for argument order.</p>
+<pre class="fragment">circuit 3
+rx 0 1.0471975511965976
+cx 0 1
+list
 run
-probability "01"
-</pre><h1 class="doxsection"><a class="anchor" id="export"></a>
-OpenQASM 3</h1>
-<p>Append <span class="tt">println(to.north.yesterday.qasm.OpenQasm3.export(bell))</span> to the Kotlin example. After the header and <span class="tt">stdgates.inc</span>, expect <span class="tt">qubit[2] q;</span>, <span class="tt">h q[0];</span> and <span class="tt">cx q[0], q[1];</span>. <a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> exports built-in operations in order, without measurements or samples. Consumers must support <span class="tt">ctrl</span> for multiple controls. </p>
+show --precision 3 --non-zero
+probability "011"
+x 2
+show
+run
+show --precision 3 --non-zero
+exit
+</pre><p><span class="tt">list</span> shows RX at position 0 and CX at position 1. The first table shows <span class="tt">000</span> and <span class="tt">011</span>. Quote the bit string: unquoted <span class="tt">011</span> is decimal 11, outside the eight states. <span class="tt">probability 3</span> selects the same row as <span class="tt">probability "011"</span>.</p>
+<p>The <span class="tt">show</span> after <span class="tt">x 2</span> deliberately produces <span class="tt">Run the current circuit first.</span> Every edit invalidates the previous result. The second <span class="tt">run</span> gives <span class="tt">100</span> and <span class="tt">111</span>, with the same 75:25 split. See <a class="el" href="commands.html" title="CLI commands">CLI commands</a> for <span class="tt">insert</span>, <span class="tt">replace</span> and <span class="tt">remove</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="scripts"></a>
+Write and run a .yq script</h1>
+<p>A script lets you repeat the initial experiment without retyping commands. The supplied UTF-8 file <span class="tt">documentation/pair.yq</span> contains one command per line.</p>
+<pre class="fragment">circuit 3
+rx 0 1.0471975511965976
+cx 0 1
+run
+show --precision 3 --non-zero
+sample --shots 1000 --seed 42 --qubits 0,2
+</pre><pre class="fragment">./cli/yesterday-cli documentation/pair.yq
+</pre><p>After the state table, compare the last lines with the Kotlin counts:</p>
+<pre class="fragment">Qubits (least significant first): 0, 2
+00  746
+01  254
+</pre><p>Blank lines and full-line <span class="tt">#</span> comments are ignored. Pass the path as an argument: redirected stdin follows interactive rules. A second <span class="tt">circuit</span> is forbidden in a script. The first failed command stops the script with a file name, line number and nonzero exit code.</p>
+<p>To diagnose a failure, try <span class="tt">rx 3 1.0</span> in a copy of the file on line 2. Index 3 is outside this register. <span class="tt">rx 0 NaN</span> fails with <span class="tt">Angle must be finite.</span> Restore the original line and rerun.</p>
+<h1 class="doxsection"><a class="anchor" id="export"></a>
+Export a circuit to OpenQASM</h1>
+<p>To pass the original circuit to another tool, call <a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> with <span class="tt">pair</span>. The return value is a Kotlin string. You can keep it in memory or save it as a UTF-8 file. The <span class="tt">target</span> directory already exists after the Maven build.</p>
+<pre class="fragment">val text: String = OpenQasm3.export(pair)
+val file = File("target/pair.qasm")
+file.writeText(text)
+println(file.readText() == text)
+</pre><p>The final <span class="tt">true</span> confirms that reading the file returns the exported string. Export uses the operations in their current order and works before simulation. After an edit, export again to update the file. The file contains the circuit only; probabilities, sampled counts and measurements on copies stay in your program.</p>
+<p>Use built-in gates with finite angles. For unsupported gates, <span class="tt">IllegalArgumentException</span> identifies the offending operation. Inspect <span class="tt">pair.operations</span> at that index before retrying. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_gate_opera
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/circuit/GateOperation.kt</span></p>
-<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Kotlin source reference">Kotlin source reference</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p>Bind a gate to a defensive copy of distinct nonnegative operands matching its arity. The circuit checks upper bounds.</p>
 <pre class="fragment">GateOperation(PauliXGate, listOf(0))
 </pre><ul>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_gate_opera
 </ul>
 <h1 class="doxsection"><a class="anchor" id="GateOperation_GateOperation_6"></a>
 GateOperation : 6</h1>
-<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p>Bind a gate to a defensive copy of distinct nonnegative operands matching its arity. The circuit checks upper bounds.</p>
 <pre class="fragment">class GateOperation(
     val gate: Gate,
@@ -128,7 +128,7 @@ GateOperation : 6</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="GateOperation_GateOperation_constructor_6"></a>
 GateOperation.constructor : 6</h1>
-<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p><span class="tt">GateOperation(PauliXGate, listOf(0))</span></p>
 <pre class="fragment">GateOperation (
     val gate: Gate,
@@ -136,18 +136,18 @@ GateOperation.constructor : 6</h1>
 )
 </pre><h1 class="doxsection"><a class="anchor" id="GateOperation_GateOperation_gate_7"></a>
 GateOperation.gate : 7</h1>
-<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p>Gate reference shared when copying the circuit.</p>
 <pre class="fragment">val gate: Gate
 </pre><h1 class="doxsection"><a class="anchor" id="GateOperation_GateOperation_qubits_11"></a>
 GateOperation.qubits : 11</h1>
-<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p>Ordered immutable operands, controls first.</p>
 <pre class="fragment">val qubits: List&lt;Int&gt; =
 Collections.unmodifiableList(qubits.toList())
 </pre><h1 class="doxsection"><a class="anchor" id="GateOperation_GateOperation_init_14"></a>
 GateOperation.init : 14</h1>
-<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p><span class="tt">GateOperation(PauliXGate, listOf(0))</span></p>
 <pre class="fragment">init {
     require(this.qubits.size == gate.qubitCount) {
@@ -165,7 +165,7 @@ GateOperation.init : 14</h1>
 }
 </pre><h1 class="doxsection"><a class="anchor" id="GateOperation_GateOperation_toString_29"></a>
 GateOperation.toString : 29</h1>
-<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit and rerun">Edit and rerun</a></p>
+<p><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a> · <a class="el" href="guides.html#edit" title="Edit a copy">Edit a copy</a></p>
 <p>Return a display label or diagnostic representation. <span class="tt">toString()</span></p>
 <pre class="fragment">override fun toString(): String =
 "$gate(${qubits.joinToString()})"

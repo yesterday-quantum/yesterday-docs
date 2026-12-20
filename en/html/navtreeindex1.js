@@ -1,5 +1,12 @@
 var NAVTREEINDEX1 =
 {
+"src_complex_vector.html#ComplexVector_ComplexVector_set_18":[0,2,2,12,7],
+"src_complex_vector.html#ComplexVector_ComplexVector_size_13":[0,2,2,12,4],
+"src_complex_vector.html#ComplexVector_ComplexVector_size_get_14":[0,2,2,12,5],
+"src_complex_vector.html#ComplexVector_ComplexVector_storage_9":[0,2,2,12,2],
+"src_complex_vector.html#ComplexVector_ComplexVector_subtractInPlace_57":[0,2,2,12,14],
+"src_complex_vector.html#ComplexVector_ComplexVector_tensorProduct_106":[0,2,2,12,23],
+"src_complex_vector.html#ComplexVector_ComplexVector_times_61":[0,2,2,12,15],
 "src_complex_vector.html#ComplexVector_ComplexVector_times_68":[0,2,2,12,17],
 "src_complex_vector.html#ComplexVector_ComplexVector_toString_127":[0,2,2,12,25],
 "src_console.html":[0,2,2,22],
@@ -242,12 +249,5 @@ var NAVTREEINDEX1 =
 "src_state_vector.html#StateVector_StateVector_swap_88":[0,2,2,20,17],
 "src_state_vector.html#StateVector_StateVector_toVector_82":[0,2,2,20,15],
 "src_state_vector_simulator.html":[0,2,2,19],
-"src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_26":[0,2,2,19,0],
-"src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_run_27":[0,2,2,19,1],
-"src_two_qubit_gates.html":[0,2,2,5],
-"src_two_qubit_gates.html#TwoQubitGates_ch_13":[0,2,2,5,3],
-"src_two_qubit_gates.html#TwoQubitGates_cx_10":[0,2,2,5,0],
-"src_two_qubit_gates.html#TwoQubitGates_cy_11":[0,2,2,5,1],
-"src_two_qubit_gates.html#TwoQubitGates_cz_12":[0,2,2,5,2],
-"src_two_qubit_gates.html#TwoQubitGates_swap_14":[0,2,2,5,4]
+"src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_26":[0,2,2,19,0]
 };

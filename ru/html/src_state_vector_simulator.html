@@ -107,10 +107,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vect
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/simulator/StateVectorSimulator.kt</span></p>
-<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
-<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском <picture><source srcset="form_53_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-10}$" src="form_53.svg" width="30" height="11"/></picture> и передаёт владение результату. Допускает повторный запуск.</p>
+<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#simulate" title="Запуск симуляции">Запуск симуляции</a></p>
+<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском <picture><source srcset="form_44_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-10}$" src="form_44.svg" width="30" height="11"/></picture> и передаёт владение результату. Допускает повторный запуск.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_54_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert\psi_{\mathrm{out}}\rangle=U_m\cdots U_2U_1\lvert0\rangle^{\otimes n}. \&zwj;]" src="form_54.svg" width="187" height="20"/></picture>
+<picture><source srcset="form_45_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert\psi_{\mathrm{out}}\rangle=U_m\cdots U_2U_1\lvert0\rangle^{\otimes n}. \&zwj;]" src="form_45.svg" width="187" height="20"/></picture>
 </p>
 <pre class="fragment">StateVectorSimulator().run(bell)
 </pre><ul>
@@ -119,12 +119,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('src_state_vect
 </ul>
 <h1 class="doxsection"><a class="anchor" id="StateVectorSimulator_StateVectorSimulator_26"></a>
 StateVectorSimulator : 26</h1>
-<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
-<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском <picture><source srcset="form_53_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-10}$" src="form_53.svg" width="30" height="11"/></picture> и передаёт владение результату. Допускает повторный запуск.</p>
+<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#simulate" title="Запуск симуляции">Запуск симуляции</a></p>
+<p>Создаёт новое состояние, применяет операции по порядку, проверяет квадрат нормы с допуском <picture><source srcset="form_44_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-10}$" src="form_44.svg" width="30" height="11"/></picture> и передаёт владение результату. Допускает повторный запуск.</p>
 <pre class="fragment">class StateVectorSimulator
 </pre><h1 class="doxsection"><a class="anchor" id="StateVectorSimulator_StateVectorSimulator_run_27"></a>
 StateVectorSimulator.run : 27</h1>
-<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#edit" title="Редактирование и повторный запуск">Редактирование и повторный запуск</a></p>
+<p><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> · <a class="el" href="guides.html#simulate" title="Запуск симуляции">Запуск симуляции</a></p>
 <p>Возвращает конечное чистое состояние в объекте результата. <span class="tt">run(bell)</span></p>
 <pre class="fragment">fun run(circuit: Circuit): SimulationResult {
     val state = StateVector(circuit.qubitCount)
