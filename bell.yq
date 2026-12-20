@@ -1,8 +1,0 @@
-circuit 2
-h 0
-cx 0 1
-draw
-run
-show --non-zero
-histogram --height 2
-sample --shots 1024 --seed 42

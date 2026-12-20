@@ -106,9 +106,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('start.html',''
   <div class="headertitle"><div class="title">Быстрый старт </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Нужен JDK 21 или новее. Выполняйте команды оболочки из корня репозитория. При первом запуске обёртка загружает Maven и зависимости. Сборка устанавливает текущую версию в локальный репозиторий Maven.</p>
-<pre class="fragment">./mvnw clean install
-</pre><h1 class="doxsection"><a class="anchor" id="kotlin"></a>
+<div class="textblock"><p>Понадобятся JDK 21 или новее, проект Kotlin/JVM с Maven и установленный CLI yesterday, доступный в PATH как <span class="tt">yesterday-cli</span>. Зависимость Maven должна быть доступна в одном из настроенных репозиториев.</p>
+<h1 class="doxsection"><a class="anchor" id="kotlin"></a>
 Kotlin API</h1>
 <p>В проекте Kotlin/JVM с целевой версией Java 21 добавьте зависимость в раздел <span class="tt">dependencies</span> файла POM. Библиотека использует Kotlin 2.1.21.</p>
 <pre class="fragment">&lt;dependency&gt;
@@ -116,7 +115,7 @@ Kotlin API</h1>
   &lt;artifactId&gt;yesterday&lt;/artifactId&gt;
   &lt;version&gt;1.0.0&lt;/version&gt;
 &lt;/dependency&gt;
-</pre><p>Чтобы сразу попробовать API, установите консольные инструменты Kotlin. Запустите готовый скрипт <span class="tt">documentation/bell.kts</span>:</p>
+</pre><p>Чтобы сразу попробовать API, установите консольные инструменты Kotlin. Создайте в проекте Maven файл <span class="tt">bell.kts</span> в кодировке UTF-8 и скопируйте в него этот код:</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
 import to.north.yesterday.circuit.extensions.*
 import to.north.yesterday.simulator.StateVectorSimulator
@@ -127,19 +126,17 @@ println(bell.draw())
 println(r.format(6, false))
 println(r.histogram(height = 2))
 println(r.sample(1024, 42L).toSortedMap())
-</pre><pre class="fragment">JAR=target/yesterday-1.0.0.jar
-kotlin -classpath "$JAR" documentation/bell.kts
-</pre><p>Изначально оба кубита равны нулю. H создаёт суперпозицию двух состояний с равными весами. CX меняет q1 только в том слагаемом, где q0 равен единице. Именно эта схема изображена на обложке.</p>
+</pre><pre class="fragment">mvn dependency:build-classpath -Dmdep.outputFile=classpath.txt
+kotlin -classpath "$(cat classpath.txt)" bell.kts
+</pre><p>Выполните эти команды в каталоге проекта. Первая разрешает зависимости проекта и записывает путь к ним, вторая запускает созданный вами файл. В Windows используйте средство вашей оболочки для подстановки содержимого <span class="tt">classpath.txt</span> в аргумент.</p>
+<p>Изначально оба кубита равны нулю. H создаёт суперпозицию двух состояний с равными весами. CX меняет q1 только в том слагаемом, где q0 равен единице. Именно эта схема изображена на обложке.</p>
 <p class="formulaDsp">
 <picture><source srcset="form_0_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert00\rangle \xrightarrow{H_0}\frac{\lvert00\rangle+\lvert01\rangle}{\sqrt2}\xrightarrow{CX_{0,1}}\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}=\lvert\Phi^+\rangle. \&zwj;]" src="form_0.svg" width="332" height="40"/></picture>
 </p>
 <h1 class="doxsection"><a class="anchor" id="terminal"></a>
 CLI</h1>
-<p>Установив библиотеку, соберите отдельный модуль CLI. Запустите консоль и вводите команды по одной или передайте те же строки файлом:</p>
-<pre class="fragment">./mvnw -f cli/pom.xml clean verify
-./cli/yesterday-cli documentation/bell.yq
-./cli/yesterday-cli
-</pre><pre class="fragment">circuit 2
+<p>Создайте файл <span class="tt">bell.yq</span> в кодировке UTF-8 и скопируйте в него эти команды, по одной на строку:</p>
+<pre class="fragment">circuit 2
 h 0
 cx 0 1
 draw
@@ -147,7 +144,10 @@ run
 show --non-zero
 histogram --height 2
 sample --shots 1024 --seed 42
-</pre><p>В Windows используйте <span class="tt">mvnw.cmd</span> и <span class="tt">java -jar cli/target/yesterday-cli.jar</span>. Для выхода введите <span class="tt">exit</span>. В обоих вариантах получатся одинаковые схема, таблица и график:</p>
+</pre><p>Запустите файл либо откройте консоль и введите те же команды по одной. Для выхода из консоли введите <span class="tt">exit</span>.</p>
+<pre class="fragment">yesterday-cli bell.yq
+yesterday-cli
+</pre><p>В обоих вариантах получатся одинаковые схема, таблица и график:</p>
 <pre class="fragment">      +---+  +--------+
 q0: --| H |--| C   CX |--
       +---+  |        |

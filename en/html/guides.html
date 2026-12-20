@@ -106,12 +106,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('guides.html','
   <div class="headertitle"><div class="title">Practical guides </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>The Bell pair gave two equal peaks. Can we keep the bits correlated but make one outcome three times as likely? We will build that circuit, verify it, and run it again from the CLI. A third qubit stays at zero so we can see which bits a query actually reads.</p>
-<h1 class="doxsection"><a class="anchor" id="create"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="create"></a>
 Create a circuit</h1>
-<p>Complete <a class="el" href="start.html" title="Quick start">Quick start</a> first. The Kotlin fragments below form one script, <span class="tt">documentation/pair.kts</span>. Run it from the repository root, or copy the fragments in order into your own script. The last step writes <span class="tt">target/pair.qasm</span>, replacing any previous export at that path.</p>
-<pre class="fragment">kotlin -classpath target/yesterday-1.0.0.jar documentation/pair.kts
-</pre><p>Start with the imports. The extensions add short gate names to <span class="tt">Circuit</span>. The simulator, plotting style and exporter are separate types.</p>
+<p>First configure the dependency and classpath as described in <a class="el" href="start.html" title="Quick start">Quick start</a>. Create <span class="tt">pair.kts</span> in your project and copy the Kotlin code blocks below into it in order; the other blocks show expected output. Run it from the project directory using <span class="tt">kotlin -classpath "$(cat classpath.txt)" pair.kts</span>. The last step writes <span class="tt">pair.qasm</span>, replacing any existing file of that name.</p>
+<p>Start with the imports. The extensions add short gate names to <span class="tt">Circuit</span>. The simulator, plotting style and exporter are separate types.</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
 import to.north.yesterday.circuit.CircuitDrawingStyle
 import to.north.yesterday.circuit.extensions.*
@@ -248,7 +246,7 @@ Plot the result</h1>
 <p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> rounds bar heights to the nearest row on a fixed scale from 0 to 100 percent. A small positive weight can have an empty bar: read the percentage below it. The filter hides only exact zeros. A narrow <span class="tt">maxWidth</span> splits the chart between outcomes; one column must fit.</p>
 <h1 class="doxsection"><a class="anchor" id="interactive"></a>
 Work in the interactive console</h1>
-<p>Launch <span class="tt">./cli/yesterday-cli</span> from the repository root. Enter the following lines without parentheses. <span class="tt">rx</span> takes the target first and the angle in radians second. Use Tab for completion, arrows for session history and <span class="tt">help cx</span> for argument order.</p>
+<p>Launch <span class="tt">yesterday-cli</span>. Enter the following lines without parentheses. <span class="tt">rx</span> takes the target first and the angle in radians second. Use Tab for completion, arrows for session history and <span class="tt">help cx</span> for argument order.</p>
 <pre class="fragment">circuit 3
 rx 0 1.0471975511965976
 cx 0 1
@@ -265,14 +263,14 @@ exit
 <p>The <span class="tt">show</span> after <span class="tt">x 2</span> deliberately produces <span class="tt">Run the current circuit first.</span> Every edit invalidates the previous result. The second <span class="tt">run</span> gives <span class="tt">100</span> and <span class="tt">111</span>, with the same 75:25 split. See <a class="el" href="commands.html" title="CLI commands">CLI commands</a> for <span class="tt">insert</span>, <span class="tt">replace</span> and <span class="tt">remove</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="scripts"></a>
 Write and run a .yq script</h1>
-<p>A script lets you repeat the initial experiment without retyping commands. The supplied UTF-8 file <span class="tt">documentation/pair.yq</span> contains one command per line.</p>
+<p>To repeat the initial experiment, create a UTF-8 file named <span class="tt">pair.yq</span> and copy these commands into it, one per line:</p>
 <pre class="fragment">circuit 3
 rx 0 1.0471975511965976
 cx 0 1
 run
 show --precision 3 --non-zero
 sample --shots 1000 --seed 42 --qubits 0,2
-</pre><pre class="fragment">./cli/yesterday-cli documentation/pair.yq
+</pre><pre class="fragment">yesterday-cli pair.yq
 </pre><p>After the state table, compare the last lines with the Kotlin counts:</p>
 <pre class="fragment">Qubits (least significant first): 0, 2
 00  746
@@ -281,9 +279,9 @@ sample --shots 1000 --seed 42 --qubits 0,2
 <p>To diagnose a failure, try <span class="tt">rx 3 1.0</span> in a copy of the file on line 2. Index 3 is outside this register. <span class="tt">rx 0 NaN</span> fails with <span class="tt">Angle must be finite.</span> Restore the original line and rerun.</p>
 <h1 class="doxsection"><a class="anchor" id="export"></a>
 Export a circuit to OpenQASM</h1>
-<p>To pass the original circuit to another tool, call <a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> with <span class="tt">pair</span>. The return value is a Kotlin string. You can keep it in memory or save it as a UTF-8 file. The <span class="tt">target</span> directory already exists after the Maven build.</p>
+<p>To pass the original circuit to another tool, call <a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a> with <span class="tt">pair</span>. The return value is a Kotlin string. You can keep it in memory or save it as a UTF-8 file in the current directory.</p>
 <pre class="fragment">val text: String = OpenQasm3.export(pair)
-val file = File("target/pair.qasm")
+val file = File("pair.qasm")
 file.writeText(text)
 println(file.readText() == text)
 </pre><p>The final <span class="tt">true</span> confirms that reading the file returns the exported string. Export uses the operations in their current order and works before simulation. After an edit, export again to update the file. The file contains the circuit only; probabilities, sampled counts and measurements on copies stay in your program.</p>
