@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/guides.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/guides.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
    </div>
   </td>
  </tr>
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('guides.html','
 <h1 class="doxsection"><a class="anchor" id="create"></a>
 Создание квантовой цепи</h1>
 <p>Сначала выполните сборку из раздела <a class="el" href="start.html" title="Быстрый старт">Быстрый старт</a>. Фрагменты Kotlin ниже составляют один скрипт <span class="tt">documentation/pair.kts</span>. Запустите его из корня репозитория или соберите свой скрипт из фрагментов по порядку. Последний шаг записывает <span class="tt">target/pair.qasm</span>, заменяя предыдущий экспорт по этому пути.</p>
-<pre class="fragment">kotlin -classpath target/yesterday-0.1.0-SNAPSHOT.jar documentation/pair.kts
+<pre class="fragment">kotlin -classpath target/yesterday-1.0.0.jar documentation/pair.kts
 </pre><p>Начните с импортов. Расширения добавляют к <span class="tt">Circuit</span> короткие имена гейтов. Симулятор, стиль схемы и средство экспорта импортируются отдельно.</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
 import to.north.yesterday.circuit.CircuitDrawingStyle

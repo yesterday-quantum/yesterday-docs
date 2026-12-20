@@ -22,7 +22,7 @@ For a Kotlin/JVM project targeting Java 21, add this dependency under `dependenc
 <dependency>
   <groupId>to.north</groupId>
   <artifactId>yesterday</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0</version>
 </dependency>
 @endverbatim
 
@@ -30,7 +30,7 @@ To try the API directly, install the Kotlin command-line tools. Run the supplied
 
 !include bell.kts
 @verbatim
-JAR=target/yesterday-0.1.0-SNAPSHOT.jar
+JAR=target/yesterday-1.0.0.jar
 kotlin -classpath "$JAR" documentation/bell.kts
 @endverbatim
 
@@ -67,7 +67,7 @@ The Bell pair gave two equal peaks. Can we keep the bits correlated but make one
 Complete @ref start first. The Kotlin fragments below form one script, `documentation/pair.kts`. Run it from the repository root, or copy the fragments in order into your own script. The last step writes `target/pair.qasm`, replacing any previous export at that path. || Сначала выполните сборку из раздела @ref start. Фрагменты Kotlin ниже составляют один скрипт `documentation/pair.kts`. Запустите его из корня репозитория или соберите свой скрипт из фрагментов по порядку. Последний шаг записывает `target/pair.qasm`, заменяя предыдущий экспорт по этому пути.
 
 @verbatim
-kotlin -classpath target/yesterday-0.1.0-SNAPSHOT.jar documentation/pair.kts
+kotlin -classpath target/yesterday-1.0.0.jar documentation/pair.kts
 @endverbatim
 
 Start with the imports. The extensions add short gate names to `Circuit`. The simulator, plotting style and exporter are separate types. || Начните с импортов. Расширения добавляют к `Circuit` короткие имена гейтов. Симулятор, стиль схемы и средство экспорта импортируются отдельно.

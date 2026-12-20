@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname"><a class="language" hreflang="ru" href="../../ru/html/start.html">Русский</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   <div id="projectname"><a class="language" hreflang="ru" href="../../ru/html/start.html">Русский</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
    </div>
   </td>
  </tr>
@@ -114,7 +114,7 @@ Kotlin API</h1>
 <pre class="fragment">&lt;dependency&gt;
   &lt;groupId&gt;to.north&lt;/groupId&gt;
   &lt;artifactId&gt;yesterday&lt;/artifactId&gt;
-  &lt;version&gt;0.1.0-SNAPSHOT&lt;/version&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
 &lt;/dependency&gt;
 </pre><p>To try the API directly, install the Kotlin command-line tools. Run the supplied <span class="tt">documentation/bell.kts</span>:</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
@@ -127,7 +127,7 @@ println(bell.draw())
 println(r.format(6, false))
 println(r.histogram(height = 2))
 println(r.sample(1024, 42L).toSortedMap())
-</pre><pre class="fragment">JAR=target/yesterday-0.1.0-SNAPSHOT.jar
+</pre><pre class="fragment">JAR=target/yesterday-1.0.0.jar
 kotlin -classpath "$JAR" documentation/bell.kts
 </pre><p>The register starts in the all-zero state. H creates two equally weighted terms. CX flips q1 only in the term where q0 is one. This is the circuit on the cover.</p>
 <p class="formulaDsp">

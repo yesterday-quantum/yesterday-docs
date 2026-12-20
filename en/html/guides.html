@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname"><a class="language" hreflang="ru" href="../../ru/html/guides.html">Русский</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   <div id="projectname"><a class="language" hreflang="ru" href="../../ru/html/guides.html">Русский</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
    </div>
   </td>
  </tr>
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('guides.html','
 <h1 class="doxsection"><a class="anchor" id="create"></a>
 Create a circuit</h1>
 <p>Complete <a class="el" href="start.html" title="Quick start">Quick start</a> first. The Kotlin fragments below form one script, <span class="tt">documentation/pair.kts</span>. Run it from the repository root, or copy the fragments in order into your own script. The last step writes <span class="tt">target/pair.qasm</span>, replacing any previous export at that path.</p>
-<pre class="fragment">kotlin -classpath target/yesterday-0.1.0-SNAPSHOT.jar documentation/pair.kts
+<pre class="fragment">kotlin -classpath target/yesterday-1.0.0.jar documentation/pair.kts
 </pre><p>Start with the imports. The extensions add short gate names to <span class="tt">Circuit</span>. The simulator, plotting style and exporter are separate types.</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
 import to.north.yesterday.circuit.CircuitDrawingStyle

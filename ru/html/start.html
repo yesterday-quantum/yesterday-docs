@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/start.html">English</a>yesterday<span id="projectnumber">&#160;0.1.0-SNAPSHOT</span>
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/start.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
    </div>
   </td>
  </tr>
@@ -114,7 +114,7 @@ Kotlin API</h1>
 <pre class="fragment">&lt;dependency&gt;
   &lt;groupId&gt;to.north&lt;/groupId&gt;
   &lt;artifactId&gt;yesterday&lt;/artifactId&gt;
-  &lt;version&gt;0.1.0-SNAPSHOT&lt;/version&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
 &lt;/dependency&gt;
 </pre><p>Чтобы сразу попробовать API, установите консольные инструменты Kotlin. Запустите готовый скрипт <span class="tt">documentation/bell.kts</span>:</p>
 <pre class="fragment">import to.north.yesterday.circuit.Circuit
@@ -127,7 +127,7 @@ println(bell.draw())
 println(r.format(6, false))
 println(r.histogram(height = 2))
 println(r.sample(1024, 42L).toSortedMap())
-</pre><pre class="fragment">JAR=target/yesterday-0.1.0-SNAPSHOT.jar
+</pre><pre class="fragment">JAR=target/yesterday-1.0.0.jar
 kotlin -classpath "$JAR" documentation/bell.kts
 </pre><p>Изначально оба кубита равны нулю. H создаёт суперпозицию двух состояний с равными весами. CX меняет q1 только в том слагаемом, где q0 равен единице. Именно эта схема изображена на обложке.</p>
 <p class="formulaDsp">

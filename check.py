@@ -158,7 +158,7 @@ def examples(pages):
         cp = work / "classpath.txt"
         output("./mvnw", "-q", "-f", pom, "dependency:build-classpath",
                f"-Dmdep.outputFile={cp.resolve()}")
-        jar = next(p for p in cp.read_text().split(os.pathsep) if Path(p).name == "yesterday-0.1.0-SNAPSHOT.jar")
+        jar = next(p for p in cp.read_text().split(os.pathsep) if Path(p).name == "yesterday-1.0.0.jar")
         script = work / "check.kts"
         script.write_text(start[2])
         yq = work / "check.yq"
