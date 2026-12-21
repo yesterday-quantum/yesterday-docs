@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: Справочник по исходному коду Kotlin</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/sources.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sources.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Справочник по исходному коду Kotlin </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>В печатном справочнике приведены сигнатуры и номера строк. Реализации доступны в соответствующем разделе HTML. <span class="tt">val</span> запрещает переприсваивание, <span class="tt">var</span> допускает его, <span class="tt">get()</span> вычисляет значение при чтении. Первичный конструктор следует за именем типа. Значения по умолчанию стоят после <span class="tt">=</span>. Примеры для внутренних и приватных членов относятся к области их видимости.</p>
+<p>Общие условия: <span class="tt">require</span> вызывает IllegalArgumentException; <span class="tt">check</span>, <span class="tt">checkNotNull</span> и <span class="tt">error</span> — IllegalStateException. Выход за границы списка или массива вызывает IndexOutOfBoundsException. Переполнение <span class="tt">multiplyExact</span> вызывает ArithmeticException. Запросы сохраняют объект, кроме явных записей и вызовов переданных функций. Допуски конечны, абсолютны и неотрицательны.</p>
+<p><span class="tt">src/</span></p>
+<ul>
+<li><a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a></li>
+<li><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a></li>
+<li><a class="el" href="src_gate_operation.html" title="GateOperation.kt">GateOperation.kt</a></li>
+<li><a class="el" href="src_multi_qubit_gates.html" title="MultiQubitGates.kt">MultiQubitGates.kt</a></li>
+<li><a class="el" href="src_single_qubit_gates.html" title="SingleQubitGates.kt">SingleQubitGates.kt</a></li>
+<li><a class="el" href="src_two_qubit_gates.html" title="TwoQubitGates.kt">TwoQubitGates.kt</a></li>
+<li><a class="el" href="src_gate.html" title="Gate.kt">Gate.kt</a></li>
+<li><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a></li>
+<li><a class="el" href="src_standard_gates.html" title="StandardGates.kt">StandardGates.kt</a></li>
+<li><a class="el" href="src_complex.html" title="Complex.kt">Complex.kt</a></li>
+<li><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a></li>
+<li><a class="el" href="src_complex_storage.html" title="ComplexStorage.kt">ComplexStorage.kt</a></li>
+<li><a class="el" href="src_complex_vector.html" title="ComplexVector.kt">ComplexVector.kt</a></li>
+<li><a class="el" href="src_probability_sum.html" title="ProbabilitySum.kt">ProbabilitySum.kt</a></li>
+<li><a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a></li>
+<li><a class="el" href="src_basis_state.html" title="BasisState.kt">BasisState.kt</a></li>
+<li><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a></li>
+<li><a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a></li>
+<li><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a></li>
+<li><a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a></li>
+<li><a class="el" href="src_state_vector.html" title="StateVector.kt">StateVector.kt</a></li>
+</ul>
+<p><span class="tt">cli/</span></p>
+<ul>
+<li><a class="el" href="src_commands.html" title="Commands.kt">Commands.kt</a></li>
+<li><a class="el" href="src_console.html" title="Console.kt">Console.kt</a></li>
+<li><a class="el" href="src_gate_commands.html" title="GateCommands.kt">GateCommands.kt</a></li>
+<li><a class="el" href="src_main.html" title="Main.kt">Main.kt</a></li>
+<li><a class="el" href="src_session.html" title="Session.kt">Session.kt</a> </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

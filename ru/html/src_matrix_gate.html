@@ -1,0 +1,277 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: MatrixGate.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_matrix_gate.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_matrix_gate.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">MatrixGate.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/gate/MatrixGate.kt</span></p>
+<p><span class="tt">to.north.yesterday.gate</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Базовый класс. Непустые подписи, число операндов <picture><source srcset="form_37_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$1\le k\le30$" src="form_37.svg" width="59" height="13"/></picture>, унитарная матрица порядка <picture><source srcset="form_38_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$2^k$" src="form_38.svg" width="11" height="11"/></picture>. Копирует матрицу на входе и выходе. Каждый локальный блок преобразуется по формуле:</p>
+<p class="formulaDsp">
+<picture><source srcset="form_39_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ U\in\mathbb{C}^{2^k\times 2^k},\qquad U^\dagger U=I_{2^k},\qquad \alpha'_r=\sum_{j=0}^{2^k-1}U_{rj}\alpha_j. \&zwj;]" src="form_39.svg" width="352" height="53"/></picture>
+</p>
+<pre class="fragment">HadamardGate.matrix()
+</pre><ul>
+<li><a class="el" href="#MatrixGate_MatrixGate_6" title="MatrixGate : 6">MatrixGate : 6</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_constructor_6" title="MatrixGate.constructor : 6">MatrixGate.constructor : 6</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_name_7" title="MatrixGate.name : 7">MatrixGate.name : 7</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_symbol_8" title="MatrixGate.symbol : 8">MatrixGate.symbol : 8</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_qubitCount_9" title="MatrixGate.qubitCount : 9">MatrixGate.qubitCount : 9</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_transformation_13" title="MatrixGate.transformation : 13">MatrixGate.transformation : 13</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_init_15" title="MatrixGate.init : 15">MatrixGate.init : 15</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_matrix_46" title="MatrixGate.matrix : 46">MatrixGate.matrix : 46</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_apply_49" title="MatrixGate.apply : 49">MatrixGate.apply : 49</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_applyMatrix_56" title="MatrixGate.applyMatrix : 56">MatrixGate.applyMatrix : 56</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_validateQubits_65" title="MatrixGate.validateQubits : 65">MatrixGate.validateQubits : 65</a></li>
+<li><a class="el" href="#MatrixGate_MatrixGate_toString_83" title="MatrixGate.toString : 83">MatrixGate.toString : 83</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_6"></a>
+MatrixGate : 6</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Базовый класс. Непустые подписи, число операндов <picture><source srcset="form_37_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$1\le k\le30$" src="form_37.svg" width="59" height="13"/></picture>, унитарная матрица порядка <picture><source srcset="form_38_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$2^k$" src="form_38.svg" width="11" height="11"/></picture>. Копирует матрицу на входе и выходе. Каждый локальный блок преобразуется по формуле:</p>
+<pre class="fragment">abstract class MatrixGate(
+    final override val name: String,
+    final override val symbol: String,
+    final override val qubitCount: Int,
+    matrix: ComplexMatrix
+) : Gate
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_constructor_6"></a>
+MatrixGate.constructor : 6</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p><span class="tt">HadamardGate.matrix()</span></p>
+<pre class="fragment">MatrixGate (
+    final override val name: String,
+    final override val symbol: String,
+    final override val qubitCount: Int,
+    matrix: ComplexMatrix
+)
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_name_7"></a>
+MatrixGate.name : 7</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Строка с полным именем или коротким обозначением операции.</p>
+<pre class="fragment">final override val name: String
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_symbol_8"></a>
+MatrixGate.symbol : 8</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Строка с полным именем или коротким обозначением операции.</p>
+<pre class="fragment">final override val symbol: String
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_qubitCount_9"></a>
+MatrixGate.qubitCount : 9</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Положительная ширина в кубитах, для гейтов число операндов вместе с управляющими.</p>
+<pre class="fragment">final override val qubitCount: Int
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_transformation_13"></a>
+MatrixGate.transformation : 13</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Закрытая копия проверенной унитарной матрицы.</p>
+<pre class="fragment">private val transformation: ComplexMatrix
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_init_15"></a>
+MatrixGate.init : 15</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p><span class="tt">HadamardGate.matrix()</span></p>
+<pre class="fragment">init {
+    require(name.isNotBlank()) {
+        "Gate name must not be blank"
+    }
+
+    require(symbol.isNotBlank()) {
+        "Gate symbol must not be blank"
+    }
+
+    require(qubitCount in 1 until (Int.SIZE_BITS - 1)) {
+        "Invalid gate qubit count: $qubitCount"
+    }
+
+    val dimension = 1 shl qubitCount
+
+    require(matrix.isSquare) {
+        "Gate matrix must be square"
+    }
+
+    require(matrix.rows == dimension) {
+        "Expected a ${dimension}x${dimension} matrix " +
+        "for a $qubitCount-qubit gate"
+    }
+
+    require(matrix.isUnitary()) {
+        "Gate matrix must be unitary"
+    }
+
+    transformation = matrix.copy()
+}
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_matrix_46"></a>
+MatrixGate.matrix : 46</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает защитную копию преобразования. <span class="tt">matrix()</span></p>
+<pre class="fragment">fun matrix(): ComplexMatrix =
+transformation.copy()
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_apply_49"></a>
+MatrixGate.apply : 49</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Меняет амплитуды на месте для различных допустимых операндов нужного количества. <span class="tt">apply(state, listOf(0))</span></p>
+<pre class="fragment">override fun apply(
+    state: StateVector,
+    qubits: List&lt;Int&gt;
+) {
+    applyMatrix(state, qubits)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_applyMatrix_56"></a>
+MatrixGate.applyMatrix : 56</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет индексы и передаёт матрицу состоянию. <span class="tt">applyMatrix(state, listOf(0))</span></p>
+<pre class="fragment">fun applyMatrix(
+    state: StateVector,
+    qubits: List&lt;Int&gt;
+) {
+    validateQubits(state, qubits)
+
+    state.applyMatrix(transformation, qubits)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_validateQubits_65"></a>
+MatrixGate.validateQubits : 65</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Отклоняет неверное число операндов, выход за границы и повторы. <span class="tt">validateQubits(state, listOf(0))</span></p>
+<pre class="fragment">protected fun validateQubits(
+    state: StateVector,
+    qubits: List&lt;Int&gt;
+) {
+    require(qubits.size == qubitCount) {
+        "Gate $symbol requires $qubitCount qubits, " +
+        "but received ${qubits.size}"
+    }
+
+    require(qubits.all { it in 0 until state.qubitCount }) {
+        "Qubit index outside state register"
+    }
+
+    require(qubits.distinct().size == qubits.size) {
+        "Gate qubits must be distinct"
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="MatrixGate_MatrixGate_toString_83"></a>
+MatrixGate.toString : 83</h1>
+<p><a class="el" href="src_matrix_gate.html" title="MatrixGate.kt">MatrixGate.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает подпись или диагностическое представление. <span class="tt">toString()</span></p>
+<pre class="fragment">override fun toString(): String = symbol
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

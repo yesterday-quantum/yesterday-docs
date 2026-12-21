@@ -1,0 +1,184 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: SimulationResultFormatter.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_simulation_result_formatter.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_simulation_result_formatter.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">SimulationResultFormatter.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/simulator/SimulationResultFormatter.kt</span></p>
+<p><span class="tt">to.north.yesterday.simulator</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
+<p>Вывод с десятичной точкой, без хранения состояния. Точность 0..15; порог отображения сохраняет сами вероятности.</p>
+<pre class="fragment">r.format(6, false)
+</pre><ul>
+<li><a class="el" href="#SimulationResultFormatter_SimulationResultFormatter_5" title="SimulationResultFormatter : 5">SimulationResultFormatter : 5</a></li>
+<li><a class="el" href="#SimulationResultFormatter_SimulationResultFormatter_DISPLAY_THRESHOLD_6" title="SimulationResultFormatter.DISPLAY_THRESHOLD : 6">SimulationResultFormatter.DISPLAY_THRESHOLD : 6</a></li>
+<li><a class="el" href="#SimulationResultFormatter_SimulationResultFormatter_format_8" title="SimulationResultFormatter.format : 8">SimulationResultFormatter.format : 8</a></li>
+<li><a class="el" href="#SimulationResultFormatter_SimulationResultFormatter_writeTo_16" title="SimulationResultFormatter.writeTo : 16">SimulationResultFormatter.writeTo : 16</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="SimulationResultFormatter_SimulationResultFormatter_5"></a>
+SimulationResultFormatter : 5</h1>
+<p><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
+<p>Вывод с десятичной точкой, без хранения состояния. Точность 0..15; порог отображения сохраняет сами вероятности.</p>
+<pre class="fragment">object SimulationResultFormatter
+</pre><h1 class="doxsection"><a class="anchor" id="SimulationResultFormatter_SimulationResultFormatter_DISPLAY_THRESHOLD_6"></a>
+SimulationResultFormatter.DISPLAY_THRESHOLD : 6</h1>
+<p><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
+<p>Включительный порог Double для фильтрации таблицы.</p>
+<pre class="fragment">private const val DISPLAY_THRESHOLD = 1e-12
+</pre><h1 class="doxsection"><a class="anchor" id="SimulationResultFormatter_SimulationResultFormatter_format_8"></a>
+SimulationResultFormatter.format : 8</h1>
+<p><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
+<p>Собирает форматированные строки в текст. <span class="tt">format(r, 6, false)</span></p>
+<pre class="fragment">fun format(
+    result: SimulationResult,
+    decimals: Int = 6,
+    includeZeroStates: Boolean = true
+): String = buildString {
+    writeTo(result, this, decimals, includeZeroStates)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="SimulationResultFormatter_SimulationResultFormatter_writeTo_16"></a>
+SimulationResultFormatter.writeTo : 16</h1>
+<p><a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a> · <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a></p>
+<p>Дописывает строки без закрытия и принудительной отправки потока. <span class="tt">writeTo(r, out)</span></p>
+<pre class="fragment">fun writeTo(
+    result: SimulationResult,
+    output: Appendable,
+    decimals: Int = 6,
+    includeZeroStates: Boolean = true
+) {
+    require(decimals in 0..15) { "Decimals must be between 0 and 15" }
+    val rowFormat = "|%s&gt;  %+.${decimals}f %+.${decimals}fi  %.${decimals}f"
+    output.append("State  Amplitude  Probability\n")
+    var first = true
+    for (index in 0 until result.size) {
+        val amplitude = result.amplitude(index)
+        val probability = amplitude.normSquared()
+        if (!includeZeroStates &amp;&amp; probability &lt;= DISPLAY_THRESHOLD) continue
+
+        if (!first) output.append('\n')
+        first = false
+        val bits = index.toString(2).padStart(result.qubitCount, '0')
+        output.append(String.format(Locale.US, rowFormat, bits, amplitude.real, amplitude.imaginary, probability))
+    }
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

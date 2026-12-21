@@ -1,0 +1,198 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: Команды CLI</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/commands.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('commands.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Команды CLI </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Используйте пробелы без скобок. Сразу доступны <span class="tt">help</span>, <span class="tt">exit</span> и <span class="tt">circuit</span>. Для правок, гейтов (<a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a>), <span class="tt">list</span>, <span class="tt">draw</span> и <span class="tt">run</span> нужна цепь (Create a circuit first.). При подтверждении ответьте yes или no. Правки без вывода сбрасывают результат. Запросы требуют успешного запуска после последней правки (Run the current circuit first.).</p>
+<p>STATE — десятичный индекс <picture><source srcset="form_35_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$0\le j&lt;2^n$" src="form_35.svg" width="59" height="11"/></picture> или ровно n бит в кавычках либо с префиксом 0b. Q — различные индексы через запятую от младшего к старшему; по умолчанию берутся все. Типичные ошибки: <span class="tt">Invalid basis index</span>, <span class="tt">Qubit indices must be distinct</span>, <span class="tt">Angle must be finite.</span>, <span class="tt">Specify a gate after INDEX.</span> Границы индексов — <a class="el" href="guides.html#edit" title="Редактирование и копирование цепи">Редактирование и копирование цепи</a>. При ошибке синтаксиса picocli выводит подсказку.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_help"></a>
+help</h1>
+<p><span class="tt">help [COMMAND]</span> — Синтаксис и параметры; неизвестное имя вызывает ошибку.</p>
+<p><a class="el" href="src_console.html#Console_Console_root_20" title="Console.root : 20">Console.root</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_exit"></a>
+exit</h1>
+<p><span class="tt">exit / q / quit</span> — Завершает цикл. В консоли: Goodbye.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_exit_121" title="Commands.exit : 121">Commands.exit</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_circuit"></a>
+circuit</h1>
+<p><span class="tt">circuit N</span> — N &gt; 0. Ответ: Circuit ready. Замена требует yes/y или no/n; отказ сохраняет результат.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_circuit_18" title="Commands.circuit : 18">Commands.circuit</a> · <a class="el" href="src_session.html#Session_Session_create_18" title="Session.create : 18">Session.create</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_list"></a>
+list</h1>
+<p><span class="tt">list</span> — Ширина, размер и пронумерованные операции.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_list_24" title="Commands.list : 24">Commands.list</a> · <a class="el" href="src_circuit.html#Circuit_Circuit_operations_14" title="Circuit.operations : 14">Circuit.operations</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_draw"></a>
+draw</h1>
+<p><span class="tt">draw</span> — ASCII по ширине терминала; при нехватке места Drawing width is too small.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_draw_33" title="Commands.draw : 33">Commands.draw</a> · <a class="el" href="src_circuit.html#Circuit_Circuit_draw_24" title="Circuit.draw : 24">Circuit.draw</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_insert"></a>
+insert</h1>
+<p><span class="tt">insert INDEX GATE ARGS</span> — Вставка перед INDEX, включая размер для добавления в конец. Пример: insert 1 z 0.</p>
+<p><a class="el" href="src_gate_commands.html#GateCommands_GateCommands_indexed_19" title="GateCommands.indexed : 19">GateCommands.indexed</a> · <a class="el" href="src_circuit.html#Circuit_Circuit_insert_38" title="Circuit.insert : 38">Circuit.insert</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_replace"></a>
+replace</h1>
+<p><span class="tt">replace INDEX GATE ARGS</span> — Заменяет существующую операцию. Пример: replace 0 h 1.</p>
+<p><a class="el" href="src_gate_commands.html#GateCommands_GateCommands_indexed_19" title="GateCommands.indexed : 19">GateCommands.indexed</a> · <a class="el" href="src_circuit.html#Circuit_Circuit_replace_42" title="Circuit.replace : 42">Circuit.replace</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_remove"></a>
+remove</h1>
+<p><span class="tt">remove INDEX</span> — Удаляет существующую операцию; последующие индексы уменьшаются на один.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_remove_38" title="Commands.remove : 38">Commands.remove</a> · <a class="el" href="src_circuit.html#Circuit_Circuit_removeAt_46" title="Circuit.removeAt : 46">Circuit.removeAt</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_clear"></a>
+clear</h1>
+<p><span class="tt">clear</span> — Удаляет все операции.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_clear_43" title="Commands.clear : 43">Commands.clear</a> · <a class="el" href="src_circuit.html#Circuit_Circuit_clear_48" title="Circuit.clear : 48">Circuit.clear</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_run"></a>
+run</h1>
+<p><span class="tt">run</span> — Simulation completed. Enter show to view results. Нужно от 1 до 30 кубитов.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_run_48" title="Commands.run : 48">Commands.run</a> · <a class="el" href="src_state_vector_simulator.html#StateVectorSimulator_StateVectorSimulator_run_27" title="StateVectorSimulator.run : 27">StateVectorSimulator.run</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_show"></a>
+show</h1>
+<p><span class="tt">show [--precision D] [--non-zero]</span> — Таблица амплитуд и вероятностей. D по умолчанию 6; Decimals must be between 0 and 15. Фильтр скрывает <picture><source srcset="form_36_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P\le10^{-12}$" src="form_36.svg" width="56" height="14"/></picture>.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_show_54" title="Commands.show : 54">Commands.show</a> · <a class="el" href="src_simulation_result_formatter.html#SimulationResultFormatter_SimulationResultFormatter_writeTo_16" title="SimulationResultFormatter.writeTo : 16">SimulationResultFormatter.writeTo</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_amplitude"></a>
+amplitude</h1>
+<p><span class="tt">amplitude STATE</span> — Комплексная амплитуда по индексу.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_amplitude_79" title="Commands.amplitude : 79">Commands.amplitude</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_amplitude_19" title="SimulationResult.amplitude : 19">SimulationResult.amplitude</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_probability"></a>
+probability</h1>
+<p><span class="tt">probability STATE</span> — Квадрат модуля по индексу.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_probability_85" title="Commands.probability : 85">Commands.probability</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_probability_22" title="SimulationResult.probability : 22">SimulationResult.probability</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_probabilities"></a>
+probabilities</h1>
+<p><span class="tt">probabilities</span> — Массив в порядке возрастания индекса.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_probabilities_91" title="Commands.probabilities : 91">Commands.probabilities</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_probabilities_24" title="SimulationResult.probabilities : 24">SimulationResult.probabilities</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_marginal"></a>
+marginal</h1>
+<p><span class="tt">marginal Q</span> — Выбор и точное распределение. Пример: marginal 2,0.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_marginal_96" title="Commands.marginal : 96">Commands.marginal</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_marginalProbabilities_26" title="SimulationResult.marginalProbabilities : 26">SimulationResult.marginalProbabilities</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_histogram"></a>
+histogram</h1>
+<p><span class="tt">histogram [--height H] [--qubits Q] [--non-zero] [--max-width W]</span> — Вертикальный график. H по умолчанию 10, W — ширина терминала или без ограничения. Фильтр скрывает точные нули. Histogram height must be positive.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_histogram_63" title="Commands.histogram : 63">Commands.histogram</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_histogram_45" title="SimulationResult.histogram : 45">SimulationResult.histogram</a> · <a class="el" href="guides.html#axes" title="Визуализация результатов">Визуализация результатов</a></p>
+<h1 class="doxsection"><a class="anchor" id="cmd_sample"></a>
+sample</h1>
+<p><span class="tt">sample [--shots S] [--seed L] [--qubits Q]</span> — Счётчики встреченных исходов. S по умолчанию 1; L — знаковый Long. Number of shots must be positive. Selected-qubit sampling requires <span class="tt">--seed</span>.</p>
+<p><a class="el" href="src_commands.html#Commands_Commands_sample_103" title="Commands.sample : 103">Commands.sample</a> · <a class="el" href="src_simulation_result.html#SimulationResult_SimulationResult_sample_67" title="SimulationResult.sample : 67">SimulationResult.sample</a> </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

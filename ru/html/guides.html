@@ -1,0 +1,308 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: Практические руководства</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/guides.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('guides.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Практические руководства </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="create"></a>
+Создание квантовой цепи</h1>
+<p>Сначала настройте зависимость и путь к ней, как описано в разделе <a class="el" href="start.html" title="Быстрый старт">Быстрый старт</a>. Создайте в проекте файл <span class="tt">pair.kts</span> и скопируйте в него приведённые ниже блоки кода Kotlin по порядку; остальные блоки показывают ожидаемый вывод. Запустите файл из каталога проекта командой <span class="tt">kotlin -classpath "$(cat classpath.txt)" pair.kts</span>. Последний шаг запишет <span class="tt">pair.qasm</span>, заменив существующий файл с таким именем.</p>
+<p>Начните с импортов. Расширения добавляют к <span class="tt">Circuit</span> короткие имена гейтов. Симулятор, стиль схемы и средство экспорта импортируются отдельно.</p>
+<pre class="fragment">import to.north.yesterday.circuit.Circuit
+import to.north.yesterday.circuit.CircuitDrawingStyle
+import to.north.yesterday.circuit.extensions.*
+import to.north.yesterday.gate.PauliXGate
+import to.north.yesterday.qasm.OpenQasm3
+import to.north.yesterday.simulator.StateVectorSimulator
+import to.north.yesterday.state.StateVector
+import java.io.File
+import java.util.Locale
+import kotlin.math.PI
+</pre><p>Создайте пустую цепь на трёх кубитах. <span class="tt">qubitCount</span> задаёт ширину регистра, <span class="tt">size</span> считает операции.</p>
+<pre class="fragment">val pair = Circuit(3)
+println("qubits=${pair.qubitCount}, gates=${pair.size}")
+</pre><p>Получится <span class="tt">qubits=3, gates=0</span>. Доступны индексы 0, 1 и 2. Ширина должна быть положительной. Пока <a class="el" href="src_circuit.html" title="Circuit.kt">Circuit.kt</a> хранит только инструкции, память под массивы амплитуд ещё не выделена.</p>
+<h1 class="doxsection"><a class="anchor" id="apply_gates"></a>
+Добавление гейтов и настройка углов</h1>
+<p>Заменим гейт Адамара из быстрого старта поворотом вокруг оси X. Угол задаёт вероятность получить единицу на q0. Затем используем q0 для управления инверсией q1.</p>
+<pre class="fragment">pair.rx(PI / 3, 0)
+pair.cx(control = 0, target = 1)
+println(pair[1].qubits)
+</pre><p>Вторая операция выведет <span class="tt">[0, 1]</span>: сначала управляющий кубит, затем целевой. Их индексы должны различаться. В Kotlin у поворота первым идёт конечный угол в радианах, затем цель. В CLI первой указывают цель.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_1_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ P(q_0=1)=\sin^2\frac{\theta}{2},\qquad \theta=\frac{\pi}{3}\quad\Longrightarrow\quad P(q_0=1)=\frac14. \&zwj;]" src="form_1.svg" width="390" height="36"/></picture>
+</p>
+<p>При повторном запуске попробуйте <span class="tt">PI / 2</span>. Пики снова станут равными. Прежде чем считать состояния одинаковыми, сравните фазы в разделе <a class="el" href="#amplitudes" title="Получение амплитуд и вероятностей">Получение амплитуд и вероятностей</a>. Матрицы гейтов: <a class="el" href="gates.html#gate_rx" title="RotationXGate">RotationXGate</a> и <a class="el" href="gates.html#gate_cx" title="ControlledXGate">ControlledXGate</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="edit"></a>
+Редактирование и копирование цепи</h1>
+<p>Вставим X между поворотом и CX, сохранив исходную цепь. Оставим ссылку на список операций копии и проследим, как он меняется.</p>
+<pre class="fragment">val draft = pair.copy()
+val view = draft.operations
+draft.insert(1, PauliXGate, 2)
+println("original=${pair.size}, copy=${view.size}")
+draft.replace(1, PauliXGate, 1)
+println(draft.removeAt(1).qubits)
+draft.clear()
+println("original=${pair.size}, copy=${view.size}")
+</pre><pre class="fragment">original=2, copy=3
+[1]
+original=2, copy=0
+</pre><p>В <span class="tt">insert(1, PauliXGate, 2)</span> первое число — позиция в списке операций, последнее — номер кубита. <span class="tt">replace</span> переносит цель на q1. <span class="tt">removeAt</span> возвращает удалённую операцию, поэтому <span class="tt">[1]</span> подтверждает замену. <span class="tt">clear</span> удаляет оставшиеся гейты и сохраняет все три кубита.</p>
+<p><span class="tt">operations</span> даёт доступный только для чтения список, который отражает изменения цепи. Для независимого списка нужен <span class="tt">copy()</span>. Вставка в позицию <span class="tt">size</span> добавляет операцию в конец. Для <span class="tt">replace</span> и <span class="tt">removeAt</span> позиция должна существовать. Добавить гейт в конец можно и через <span class="tt">draft.add(PauliXGate, 2)</span> или <span class="tt">draft.x(2)</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="drawing"></a>
+Визуализация цепи</h1>
+<p>До запуска выведите исходную схему. Проверьте, что поворот и управляющий контакт находятся на одной линии.</p>
+<pre class="fragment">println(pair.draw(maxWidth = 72))
+val unicode = pair.draw(CircuitDrawingStyle.UNICODE)
+</pre><pre class="fragment">      +------------------------+  +--------+
+q0: --| RX(1.0471975511965976) |--| C   CX |--
+      +------------------------+  |        |
+                                  |        |
+                                  |        |
+q1: ------------------------------| T      |--
+                                  +--------+
+
+
+q2: ------------------------------------------
+</pre><p>Читайте слева направо. Сверху находится q0. Контакт C управляет целью T, линия q2 остаётся нетронутой. Если поменять C и T местами, q1 останется в нуле и совпадение битов нарушится. У гейта обмена два конца обозначены A и B.</p>
+<p>Выведите <span class="tt">unicode</span>, если терминал поддерживает псевдографику. При <span class="tt">maxWidth = 36</span> модуль <a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> перенесёт CX во второй блок и повторит подписи линий. Один гейт с подписями должен помещаться целиком.</p>
+<h1 class="doxsection"><a class="anchor" id="simulate"></a>
+Запуск симуляции</h1>
+<p>Дважды запустите один и тот же симулятор. Во второй цепи инвертируйте ранее незатронутый q2. Сравните вероятность <span class="tt">100</span> в обоих результатах.</p>
+<pre class="fragment">val simulator = StateVectorSimulator()
+val result = simulator.run(pair)
+println("states=${result.size}, bytes=${StateVector.estimatedBytes(3)}")
+fun decimal(x: Double) = String.format(Locale.US, "%.3f", x)
+val variant = pair.copy()
+variant.x(2)
+val changed = simulator.run(variant)
+println(decimal(result.probability("100")))
+println(decimal(changed.probability("100")))
+</pre><pre class="fragment">states=8, bytes=128
+0.000
+0.750
+</pre><p>При каждом запуске <a class="el" href="src_state_vector_simulator.html" title="StateVectorSimulator.kt">StateVectorSimulator.kt</a> начинает с <picture><source srcset="form_2_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\lvert000\rangle$" src="form_2.svg" width="26" height="14"/></picture> и применяет операции по порядку. X на q2 переносит вес <span class="tt">000</span> в <span class="tt">100</span>. Первый результат остаётся доступным. Функция <span class="tt">decimal</span> округляет только выводимое число.</p>
+<p>Вектор чистого состояния для n кубитов содержит <picture><source srcset="form_3_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$2^n$" src="form_3.svg" width="13" height="9"/></picture> комплексных чисел. Два массива Double занимают <picture><source srcset="form_4_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$16\cdot2^n$" src="form_4.svg" width="34" height="9"/></picture> байт. Уже при 25 кубитах это 512 МиБ без учёта копий, буферов и накладных расходов JVM. Перед большим расчётом вызовите <span class="tt">StateVector.estimatedBytes(n)</span>. Индексация допускает от 1 до 30 кубитов, но память может закончиться раньше.</p>
+<h1 class="doxsection"><a class="anchor" id="amplitudes"></a>
+Получение амплитуд и вероятностей</h1>
+<p>Вернёмся к исходному результату. Биты выводятся в порядке q2 q1 q0, поэтому <span class="tt">011</span> и десятичный индекс 3 выбирают одну строку. Ведущие нули важны.</p>
+<pre class="fragment">val a = result.amplitude("011")
+println("re=${decimal(a.real)}, im=${decimal(a.imaginary)}")
+println(decimal(result.probability(3)))
+println(result.format(decimals = 3, includeZeroStates = false))
+</pre><pre class="fragment">re=0.000, im=-0.500
+0.250
+State  Amplitude  Probability
+|000&gt;  +0.866 +0.000i  0.750
+|011&gt;  +0.000 -0.500i  0.250
+</pre><p class="formulaDsp">
+<picture><source srcset="form_5_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \lvert\psi\rangle=\frac{\sqrt3}{2}\lvert000\rangle-\frac{i}{2}\lvert011\rangle,\qquad P(011)=\left|-\frac i2\right|^2=\frac14. \&zwj;]" src="form_5.svg" width="361" height="44"/></picture>
+</p>
+<p>Мнимая часть несёт информацию о фазе, которую не видно в столбце вероятностей. Для амплитуды <picture><source srcset="form_6_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x+iy$" src="form_6.svg" width="34" height="11"/></picture> вероятность равна <picture><source srcset="form_7_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x^2+y^2$" src="form_7.svg" width="40" height="14"/></picture>. Эти значения получены прямо из вектора с точностью арифметики с плавающей точкой. Случайных испытаний здесь нет.</p>
+<p><span class="tt">result.probabilities()</span> возвращает все восемь чисел по порядку индексов. В <span class="tt">result.states()</span> у каждой строки есть битовая подпись. <a class="el" href="src_simulation_result_formatter.html" title="SimulationResultFormatter.kt">SimulationResultFormatter.kt</a> допускает от 0 до 15 знаков после запятой. При <span class="tt">includeZeroStates = false</span> таблица скрывает вероятности не выше <picture><source srcset="form_8_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$10^{-12}$" src="form_8.svg" width="30" height="11"/></picture>.</p>
+<h1 class="doxsection"><a class="anchor" id="order"></a>
+Маргинальные вероятности и порядок кубитов</h1>
+<p>Чтобы проверить, меняется ли q2, запросите распределение только этого кубита. Затем добавьте q0. Между ними находится q1, значение которого сейчас не нужно.</p>
+<pre class="fragment">for (q in listOf(listOf(2), listOf(0, 2), listOf(2, 0))) {
+    val p = result.marginalProbabilities(q)
+    println("$q: " + p.joinToString { decimal(it) })
+}
+</pre><pre class="fragment">[2]: 1.000, 0.000
+[0, 2]: 0.750, 0.250, 0.000, 0.000
+[2, 0]: 0.750, 0.000, 0.250, 0.000
+</pre><p>При выборе одного q2 состояния <span class="tt">000</span> и <span class="tt">011</span> дают ноль на этом кубите. Сумма их вероятностей равна единице. При выборе двух кубитов позиции массива всегда соответствуют <span class="tt">00</span>, <span class="tt">01</span>, <span class="tt">10</span>, <span class="tt">11</span>. Первый выбранный кубит задаёт крайний правый бит.</p>
+<p>При выборе <span class="tt">[0, 2]</span> читаем q2 q0: из <span class="tt">011</span> получается <span class="tt">01</span>. При выборе <span class="tt">[2, 0]</span> читаем q0 q2: получается <span class="tt">10</span>. Вес остаётся равным 25 процентам. Для <a class="el" href="src_simulation_result.html" title="SimulationResult.kt">SimulationResult.kt</a> укажите хотя бы один допустимый индекс без повторов. При сравнении запросов сохраняйте один порядок.</p>
+<h1 class="doxsection"><a class="anchor" id="sampling"></a>
+Семплирование и измерение</h1>
+<p>Оцените частоты для той же пары выбранных кубитов в 1000 независимых испытаниях. Затем измерьте связанные кубиты на копии состояния.</p>
+<pre class="fragment">val counts = result.sample(1000, 42L, listOf(0, 2))
+println(counts.toSortedMap())
+val copy = result.stateVector()
+val bit = copy.measure(0)
+println(copy.measure(1) == bit)
+println(decimal(result.probability("011")))
+</pre><pre class="fragment">{00=746, 01=254}
+true
+0.250
+</pre><p>В проверенной среде seed 42 воспроизводит те же счётчики. Наблюдаемая доля <picture><source srcset="form_9_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$254/1000=0.254$" src="form_9.svg" width="95" height="14"/></picture> близка к точному значению 0,25. Попробуйте другой seed. Для серии <span class="tt">sample</span> требует положительное число испытаний и возвращает только встретившиеся исходы.</p>
+<p><span class="tt">measure(0)</span> возвращает случайный бит и меняет копию: отбрасывает несовместимую ветвь и нормирует оставшиеся амплитуды. В обеих ветвях q0 и q1 совпадают, поэтому <span class="tt">measure(1)</span> обязательно вернёт тот же бит. В исходном результате вероятность <span class="tt">011</span> по-прежнему равна 0,25.</p>
+<h1 class="doxsection"><a class="anchor" id="axes"></a>
+Визуализация результатов</h1>
+<p>Постройте гистограмму точных маргинальных вероятностей для <span class="tt">[0, 2]</span>. При четырёх строках одно деление соответствует 25 процентным пунктам.</p>
+<pre class="fragment">println(result.histogram(height = 4, qubits = listOf(0, 2),
+    includeZeroStates = false, maxWidth = 72))
+</pre><pre class="fragment">Probability (%)
+    ^
+100 |
+ 75 |  ####
+ 50 |  ####
+ 25 |  ####  ####
+  0 +---+-----+----&gt; State (q2 q0)
+       00    01
+      75%   25%
+</pre><p>Проверьте подпись горизонтальной оси: <span class="tt">q2 q0</span> подтверждает порядок битов. Высоты столбцов — три и одна строка. Даже после семплирования график показывает точные вероятности. Установите <span class="tt">includeZeroStates = true</span>, чтобы увидеть и пустые столбцы <span class="tt">10</span> и <span class="tt">11</span>.</p>
+<p><a class="el" href="src_probability_histogram.html" title="ProbabilityHistogram.kt">ProbabilityHistogram.kt</a> округляет высоты до ближайшей строки на постоянной шкале от 0 до 100 процентов. При малом положительном весе столбец бывает пустым: смотрите процент под ним. Фильтр скрывает только точные нули. При малом <span class="tt">maxWidth</span> перенос проходит между исходами. Ширины должно хватать на один столбец.</p>
+<h1 class="doxsection"><a class="anchor" id="interactive"></a>
+Работа в интерактивной консоли</h1>
+<p>Запустите <span class="tt">yesterday-cli</span>. Вводите команды без скобок. У <span class="tt">rx</span> сначала задают цель, затем угол в радианах. Tab дополняет команды, стрелки вызывают историю сеанса, а <span class="tt">help cx</span> подскажет порядок аргументов.</p>
+<pre class="fragment">circuit 3
+rx 0 1.0471975511965976
+cx 0 1
+list
+run
+show --precision 3 --non-zero
+probability "011"
+x 2
+show
+run
+show --precision 3 --non-zero
+exit
+</pre><p><span class="tt">list</span> покажет RX на позиции 0 и CX на позиции 1. В первой таблице будут <span class="tt">000</span> и <span class="tt">011</span>. Заключите битовую строку в кавычки: без них <span class="tt">011</span> означает десятичное число 11, которое выходит за пределы восьми состояний. <span class="tt">probability 3</span> выберет ту же строку, что и <span class="tt">probability "011"</span>.</p>
+<p>Команда <span class="tt">show</span> после <span class="tt">x 2</span> намеренно вызывает ошибку <span class="tt">Run the current circuit first.</span> Любая правка сбрасывает предыдущий результат. После второго <span class="tt">run</span> получатся <span class="tt">100</span> и <span class="tt">111</span> с тем же соотношением 75:25. Команды <span class="tt">insert</span>, <span class="tt">replace</span> и <span class="tt">remove</span> описаны в разделе <a class="el" href="commands.html" title="Команды CLI">Команды CLI</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="scripts"></a>
+Написание и запуск скриптов .yq</h1>
+<p>Чтобы повторить исходный эксперимент, создайте файл <span class="tt">pair.yq</span> в кодировке UTF-8 и скопируйте в него эти команды, по одной на строку:</p>
+<pre class="fragment">circuit 3
+rx 0 1.0471975511965976
+cx 0 1
+run
+show --precision 3 --non-zero
+sample --shots 1000 --seed 42 --qubits 0,2
+</pre><pre class="fragment">yesterday-cli pair.yq
+</pre><p>После таблицы состояний сравните последние строки со счётчиками Kotlin:</p>
+<pre class="fragment">Qubits (least significant first): 0, 2
+00  746
+01  254
+</pre><p>Пустые строки и строки комментариев с <span class="tt">#</span> в начале пропускаются. Передайте путь аргументом: перенаправленный ввод использует интерактивные правила. Повторный <span class="tt">circuit</span> в скрипте запрещён. При первой ошибке выполнение останавливается с указанием файла, номера строки и ненулевым кодом выхода.</p>
+<p>Для проверки диагностики поставьте во второй строке копии файла <span class="tt">rx 3 1.0</span>. Индекс 3 выходит за границы регистра. При <span class="tt">rx 0 NaN</span> появится <span class="tt">Angle must be finite.</span> Верните исходную строку и повторите запуск.</p>
+<h1 class="doxsection"><a class="anchor" id="export"></a>
+Экспорт цепи в OpenQASM</h1>
+<p>Чтобы передать исходную цепь в другую программу, передайте <span class="tt">pair</span> в <a class="el" href="src_open_qasm3.html" title="OpenQasm3.kt">OpenQasm3.kt</a>. Результат — строка Kotlin. Её можно оставить в памяти или сохранить в файл UTF-8 в текущем каталоге.</p>
+<pre class="fragment">val text: String = OpenQasm3.export(pair)
+val file = File("pair.qasm")
+file.writeText(text)
+println(file.readText() == text)
+</pre><p>Последнее <span class="tt">true</span> подтверждает, что содержимое файла совпадает с полученной строкой. Экспорт сохраняет текущий порядок операций и доступен до запуска симуляции. После правки повторите экспорт для обновления файла. В файл попадает только цепь. Вероятности, счётчики и результаты измерений копии остаются в вашей программе.</p>
+<p>Используйте встроенные гейты с конечными углами. Для неподдерживаемого гейта <span class="tt">IllegalArgumentException</span> укажет номер операции. Перед повторной попыткой проверьте соответствующую запись в <span class="tt">pair.operations</span>. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

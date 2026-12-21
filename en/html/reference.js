@@ -1,0 +1,46 @@
+var reference =
+[
+    [ "Gate catalogue", "gates.html", [
+      [ "HadamardGate", "gates.html#gate_h", null ],
+      [ "PauliXGate", "gates.html#gate_x", null ],
+      [ "PauliYGate", "gates.html#gate_y", null ],
+      [ "PauliZGate", "gates.html#gate_z", null ],
+      [ "PhaseGate", "gates.html#gate_p", null ],
+      [ "SGate", "gates.html#gate_s", null ],
+      [ "SdgGate", "gates.html#gate_sdg", null ],
+      [ "TGate", "gates.html#gate_t", null ],
+      [ "TdgGate", "gates.html#gate_tdg", null ],
+      [ "RotationXGate", "gates.html#gate_rx", null ],
+      [ "RotationYGate", "gates.html#gate_ry", null ],
+      [ "RotationZGate", "gates.html#gate_rz", null ],
+      [ "ControlledXGate", "gates.html#gate_cx", null ],
+      [ "ControlledYGate", "gates.html#gate_cy", null ],
+      [ "ControlledZGate", "gates.html#gate_cz", null ],
+      [ "ControlledHGate", "gates.html#gate_ch", null ],
+      [ "SwapGate", "gates.html#gate_swap", null ],
+      [ "ToffoliGate", "gates.html#gate_ccx", null ],
+      [ "FredkinGate", "gates.html#gate_cswap", null ],
+      [ "MultiControlledXGate", "gates.html#gate_mcx", null ],
+      [ "MultiControlledZGate", "gates.html#gate_mcz", null ]
+    ] ],
+    [ "CLI commands", "commands.html", [
+      [ "help", "commands.html#cmd_help", null ],
+      [ "exit", "commands.html#cmd_exit", null ],
+      [ "circuit", "commands.html#cmd_circuit", null ],
+      [ "list", "commands.html#cmd_list", null ],
+      [ "draw", "commands.html#cmd_draw", null ],
+      [ "insert", "commands.html#cmd_insert", null ],
+      [ "replace", "commands.html#cmd_replace", null ],
+      [ "remove", "commands.html#cmd_remove", null ],
+      [ "clear", "commands.html#cmd_clear", null ],
+      [ "run", "commands.html#cmd_run", null ],
+      [ "show", "commands.html#cmd_show", null ],
+      [ "amplitude", "commands.html#cmd_amplitude", null ],
+      [ "probability", "commands.html#cmd_probability", null ],
+      [ "probabilities", "commands.html#cmd_probabilities", null ],
+      [ "marginal", "commands.html#cmd_marginal", null ],
+      [ "histogram", "commands.html#cmd_histogram", null ],
+      [ "sample", "commands.html#cmd_sample", null ]
+    ] ],
+    [ "Kotlin source reference", "sources.html", "sources" ]
+];

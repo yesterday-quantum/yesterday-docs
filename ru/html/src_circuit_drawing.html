@@ -1,0 +1,467 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: CircuitDrawing.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_circuit_drawing.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_circuit_drawing.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">CircuitDrawing.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/circuit/CircuitDrawing.kt</span></p>
+<p><span class="tt">to.north.yesterday.circuit</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Построение схемы без хранения состояния. Column связывает линии с контактами, Glyphs задаёт символы рамки. Ширина в символах.</p>
+<pre class="fragment">Circuit(2).draw()
+</pre><ul>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawingStyle_5" title="CircuitDrawingStyle : 5">CircuitDrawingStyle : 5</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawingStyle_ASCII_5" title="CircuitDrawingStyle.ASCII : 5">CircuitDrawingStyle.ASCII : 5</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawingStyle_UNICODE_5" title="CircuitDrawingStyle.UNICODE : 5">CircuitDrawingStyle.UNICODE : 5</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_7" title="CircuitDrawing : 7">CircuitDrawing : 7</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_WIRE_PITCH_8" title="CircuitDrawing.WIRE_PITCH : 8">CircuitDrawing.WIRE_PITCH : 8</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_ascii_10" title="CircuitDrawing.ascii : 10">CircuitDrawing.ascii : 10</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_unicode_11" title="CircuitDrawing.unicode : 11">CircuitDrawing.unicode : 11</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_draw_13" title="CircuitDrawing.draw : 13">CircuitDrawing.draw : 13</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_drawBlock_41" title="CircuitDrawing.drawBlock : 41">CircuitDrawing.drawBlock : 41</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_drawColumn_64" title="CircuitDrawing.drawColumn : 64">CircuitDrawing.drawColumn : 64</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_columnFor_111" title="CircuitDrawing.columnFor : 111">CircuitDrawing.columnFor : 111</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_wireRow_137" title="CircuitDrawing.wireRow : 137">CircuitDrawing.wireRow : 137</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_write_139" title="CircuitDrawing.write : 139">CircuitDrawing.write : 139</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_frame_143" title="CircuitDrawing.frame : 143">CircuitDrawing.frame : 143</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_148" title="CircuitDrawing.Column : 148">CircuitDrawing.Column : 148</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_constructor_148" title="CircuitDrawing.Column.constructor : 148">CircuitDrawing.Column.constructor : 148</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_label_148" title="CircuitDrawing.Column.label : 148">CircuitDrawing.Column.label : 148</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_contacts_148" title="CircuitDrawing.Column.contacts : 148">CircuitDrawing.Column.contacts : 148</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_innerWidth_148" title="CircuitDrawing.Column.innerWidth : 148">CircuitDrawing.Column.innerWidth : 148</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_width_149" title="CircuitDrawing.Column.width : 149">CircuitDrawing.Column.width : 149</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Column_width_get_149" title="CircuitDrawing.Column.width.get : 149">CircuitDrawing.Column.width.get : 149</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_152" title="CircuitDrawing.Glyphs : 152">CircuitDrawing.Glyphs : 152</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_constructor_152" title="CircuitDrawing.Glyphs.constructor : 152">CircuitDrawing.Glyphs.constructor : 152</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_wire_153" title="CircuitDrawing.Glyphs.wire : 153">CircuitDrawing.Glyphs.wire : 153</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_vertical_154" title="CircuitDrawing.Glyphs.vertical : 154">CircuitDrawing.Glyphs.vertical : 154</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_topLeft_155" title="CircuitDrawing.Glyphs.topLeft : 155">CircuitDrawing.Glyphs.topLeft : 155</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_topRight_156" title="CircuitDrawing.Glyphs.topRight : 156">CircuitDrawing.Glyphs.topRight : 156</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_bottomLeft_157" title="CircuitDrawing.Glyphs.bottomLeft : 157">CircuitDrawing.Glyphs.bottomLeft : 157</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_bottomRight_158" title="CircuitDrawing.Glyphs.bottomRight : 158">CircuitDrawing.Glyphs.bottomRight : 158</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_leftContact_159" title="CircuitDrawing.Glyphs.leftContact : 159">CircuitDrawing.Glyphs.leftContact : 159</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_rightContact_160" title="CircuitDrawing.Glyphs.rightContact : 160">CircuitDrawing.Glyphs.rightContact : 160</a></li>
+<li><a class="el" href="#CircuitDrawing_CircuitDrawing_Glyphs_gap_161" title="CircuitDrawing.Glyphs.gap : 161">CircuitDrawing.Glyphs.gap : 161</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawingStyle_5"></a>
+CircuitDrawingStyle : 5</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Выбор обычных символов или псевдографики для одной схемы. <span class="tt">CircuitDrawingStyle.ASCII</span></p>
+<pre class="fragment">enum class CircuitDrawingStyle
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawingStyle_ASCII_5"></a>
+CircuitDrawingStyle.ASCII : 5</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Выбор обычных символов или псевдографики для одной схемы. <span class="tt">CircuitDrawingStyle.ASCII</span></p>
+<pre class="fragment">ASCII,
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawingStyle_UNICODE_5"></a>
+CircuitDrawingStyle.UNICODE : 5</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Выбор обычных символов или псевдографики для одной схемы. <span class="tt">CircuitDrawingStyle.ASCII</span></p>
+<pre class="fragment">UNICODE
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_7"></a>
+CircuitDrawing : 7</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Построение схемы без хранения состояния. Column связывает линии с контактами, Glyphs задаёт символы рамки. Ширина в символах.</p>
+<pre class="fragment">internal object CircuitDrawing
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_WIRE_PITCH_8"></a>
+CircuitDrawing.WIRE_PITCH : 8</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Расстояние между строками линий типа Int.</p>
+<pre class="fragment">private const val WIRE_PITCH = 4
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_ascii_10"></a>
+CircuitDrawing.ascii : 10</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Общая палитра Glyphs этого стиля.</p>
+<pre class="fragment">private val ascii = Glyphs('-', '|', '+', '+', '+', '+', '|', '|', ':')
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_unicode_11"></a>
+CircuitDrawing.unicode : 11</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Общая палитра Glyphs этого стиля.</p>
+<pre class="fragment">private val unicode = Glyphs('─', '│', '┌', '┐', '└', '┘', '┤', '├', '┆')
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_draw_13"></a>
+CircuitDrawing.draw : 13</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Разбивает целые столбцы на блоки. <span class="tt">draw(bell, asciiStyle, 80)</span></p>
+<pre class="fragment">fun draw(circuit: Circuit, style: CircuitDrawingStyle, maxWidth: Int): String {
+    val glyphs = when (style) {
+        CircuitDrawingStyle.ASCII -&gt; ascii
+        CircuitDrawingStyle.UNICODE -&gt; unicode
+    }
+    val columns = circuit.operations.map(::columnFor)
+    val labelWidth = "q${circuit.qubitCount - 1}:".length
+    val firstColumn = labelWidth + 3
+    require(maxWidth &gt;= firstColumn) { "Drawing width is too small for the qubit labels" }
+    if (columns.isEmpty()) return drawBlock(circuit.qubitCount, labelWidth, firstColumn, columns, glyphs)
+
+    return buildString {
+        var start = 0
+        while (start &lt; columns.size) {
+            var end = start
+            var width = firstColumn
+            while (end &lt; columns.size &amp;&amp; columns[end].width &lt;= maxWidth - width) {
+                width += columns[end].width
+                end++
+            }
+            require(end &gt; start) { "Drawing width is too small for gate ${columns[start].label}" }
+            if (start &gt; 0) append("\n\n\n\n")
+            append(drawBlock(circuit.qubitCount, labelWidth, width, columns.subList(start, end), glyphs))
+            start = end
+        }
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_drawBlock_41"></a>
+CircuitDrawing.drawBlock : 41</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Строит сетку символов и объединяет строки без конечных пробелов. <span class="tt">drawBlock(2, 3, 6, emptyList(), ascii)</span></p>
+<pre class="fragment">private fun drawBlock(
+    qubitCount: Int,
+    labelWidth: Int,
+    width: Int,
+    columns: List&lt;Column&gt;,
+    glyphs: Glyphs
+): String {
+    val rows = Array(qubitCount * WIRE_PITCH - 1) { CharArray(width) { ' ' } }
+
+    for (qubit in 0 until qubitCount) {
+        val row = rows[wireRow(qubit)]
+        row.write(0, "q$qubit:".padStart(labelWidth))
+        row.fill(glyphs.wire, labelWidth + 1)
+    }
+
+    var left = labelWidth + 3
+    for (column in columns) {
+        drawColumn(rows, left, column, glyphs)
+        left += column.width
+    }
+    return rows.joinToString("\n") { String(it).trimEnd() }.trim('\n')
+}
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_drawColumn_64"></a>
+CircuitDrawing.drawColumn : 64</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Записывает гейт в подготовленные строки со смещением в символах. <span class="tt">drawColumn(rows, 6, col, ascii)</span></p>
+<pre class="fragment">private fun drawColumn(rows: Array&lt;CharArray&gt;, left: Int, column: Column, glyphs: Glyphs) {
+    if (column.contacts.isEmpty()) {
+        rows[0].write(left + 1, column.label)
+        return
+    }
+
+    val right = left + column.innerWidth + 1
+    val top = column.contacts.keys.min()
+    val bottom = column.contacts.keys.max()
+    for (qubit in top..bottom) {
+        val row = wireRow(qubit)
+        if (qubit !in column.contacts) {
+            val center = (left + right) / 2
+            rows[row - 1][center] = glyphs.gap
+            rows[row + 1][center] = glyphs.gap
+            continue
+        }
+
+        rows[row][left] = glyphs.leftContact
+        rows[row][right] = glyphs.rightContact
+        val role = column.contacts[qubit]
+        val firstInSegment = qubit - 1 !in column.contacts
+        val text = when {
+            role == null &amp;&amp; firstInSegment -&gt; " ${column.label} "
+            role == null -&gt; ""
+            firstInSegment -&gt; " $role   ${column.label} "
+            else -&gt; " $role"
+        }
+        rows[row].write(left + 1, text.padEnd(column.innerWidth))
+
+        if (qubit &gt; top) rows[row - 1].frame(left, right, glyphs.vertical, glyphs.vertical)
+        if (qubit &lt; bottom) rows[row + 1].frame(left, right, glyphs.vertical, glyphs.vertical)
+        if (qubit + 1 in column.contacts) {
+            rows[row + 2].frame(left, right, glyphs.vertical, glyphs.vertical)
+        }
+    }
+
+    rows[wireRow(top) - 1].apply {
+        frame(left, right, glyphs.topLeft, glyphs.topRight)
+        fill(glyphs.wire, left + 1, right)
+    }
+    rows[wireRow(bottom) + 1].apply {
+        frame(left, right, glyphs.bottomLeft, glyphs.bottomRight)
+        fill(glyphs.wire, left + 1, right)
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_columnFor_111"></a>
+CircuitDrawing.columnFor : 111</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Определяет подпись и роли контактов по позициям операндов. <span class="tt">columnFor(bell[0])</span></p>
+<pre class="fragment">private fun columnFor(operation: GateOperation): Column {
+    val gate = operation.gate
+    val rawLabel = when {
+        gate is MultiControlledZGate &amp;&amp; operation.qubits.size == 1 -&gt; "Z"
+        gate is MultiControlledXGate &amp;&amp; operation.qubits.size == 1 -&gt; "X"
+        gate === SdgGate -&gt; "Sdg"
+        gate === TdgGate -&gt; "Tdg"
+        gate is RotationXGate || gate is RotationYGate || gate is RotationZGate || gate is PhaseGate -&gt; gate.toString()
+        else -&gt; gate.symbol
+    }.map { if (it.code in 32..126) it else '?' }.joinToString("").ifBlank { "?" }
+    val label = if (gate is PhaseGate &amp;&amp; gate.symbol == "P") "PHI${rawLabel.drop(1)}" else rawLabel
+
+    val roles = when (gate) {
+        SwapGate -&gt; "AB"
+        FredkinGate -&gt; "CAB"
+        ControlledXGate, ControlledYGate, ControlledZGate, ControlledHGate -&gt; "CT"
+        ToffoliGate -&gt; "CCT"
+        is MultiControlledXGate, is MultiControlledZGate -&gt;
+            if (operation.qubits.size &gt; 1) "C".repeat(operation.qubits.lastIndex) + "T" else ""
+        else -&gt; ""
+    }
+    val contacts = operation.qubits.mapIndexed { position, qubit -&gt; qubit to roles.getOrNull(position) }.toMap()
+    val innerWidth = label.length + if (roles.isEmpty()) 2 else 6
+    return Column(label, contacts, innerWidth)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_wireRow_137"></a>
+CircuitDrawing.wireRow : 137</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Переводит номер кубита в строку сетки. <span class="tt">wireRow(1)</span></p>
+<pre class="fragment">private fun wireRow(qubit: Int): Int = qubit * WIRE_PITCH + 1
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_write_139"></a>
+CircuitDrawing.write : 139</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Заменяет непрерывный фрагмент строки. <span class="tt">row.write(0, "q0:")</span></p>
+<pre class="fragment">private fun CharArray.write(column: Int, text: String) {
+    text.forEachIndexed { offset, char -&gt; this[column + offset] = char }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_frame_143"></a>
+CircuitDrawing.frame : 143</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Ставит обе границы в строке. <span class="tt">row.frame(1, 3, '+', '+')</span></p>
+<pre class="fragment">private fun CharArray.frame(left: Int, right: Int, leftEdge: Char, rightEdge: Char) {
+    this[left] = leftEdge
+    this[right] = rightEdge
+}
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_148"></a>
+CircuitDrawing.Column : 148</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Неизменяемая разметка одного гейта на время построения. <span class="tt">columnFor(bell[0])</span></p>
+<pre class="fragment">private data class Column(val label: String, val contacts: Map&lt;Int, Char?&gt;, val innerWidth: Int)
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_constructor_148"></a>
+CircuitDrawing.Column.constructor : 148</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p><span class="tt">Circuit(2).draw()</span></p>
+<pre class="fragment">Column (val label: String, val contacts: Map&lt;Int, Char?&gt;, val innerWidth: Int)
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_label_148"></a>
+CircuitDrawing.Column.label : 148</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Печатная подпись гейта.</p>
+<pre class="fragment">val label: String
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_contacts_148"></a>
+CircuitDrawing.Column.contacts : 148</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Индекс операнда и необязательная буква роли.</p>
+<pre class="fragment">val contacts: Map&lt;Int, Char?&gt;
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_innerWidth_148"></a>
+CircuitDrawing.Column.innerWidth : 148</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Число символов внутри рамки либо с границами и отступом.</p>
+<pre class="fragment">val innerWidth: Int
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_width_149"></a>
+CircuitDrawing.Column.width : 149</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Число символов внутри рамки либо с границами и отступом.</p>
+<pre class="fragment">val width: Int get() = innerWidth + 4
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Column_width_get_149"></a>
+CircuitDrawing.Column.width.get : 149</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>Число символов внутри рамки либо с границами и отступом.</p>
+<pre class="fragment">get() = innerWidth + 4
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_152"></a>
+CircuitDrawing.Glyphs : 152</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">private data class Glyphs(
+    val wire: Char,
+    val vertical: Char,
+    val topLeft: Char,
+    val topRight: Char,
+    val bottomLeft: Char,
+    val bottomRight: Char,
+    val leftContact: Char,
+    val rightContact: Char,
+    val gap: Char
+)
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_constructor_152"></a>
+CircuitDrawing.Glyphs.constructor : 152</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p><span class="tt">Circuit(2).draw()</span></p>
+<pre class="fragment">Glyphs (
+    val wire: Char,
+    val vertical: Char,
+    val topLeft: Char,
+    val topRight: Char,
+    val bottomLeft: Char,
+    val bottomRight: Char,
+    val leftContact: Char,
+    val rightContact: Char,
+    val gap: Char
+)
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_wire_153"></a>
+CircuitDrawing.Glyphs.wire : 153</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val wire: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_vertical_154"></a>
+CircuitDrawing.Glyphs.vertical : 154</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val vertical: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_topLeft_155"></a>
+CircuitDrawing.Glyphs.topLeft : 155</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val topLeft: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_topRight_156"></a>
+CircuitDrawing.Glyphs.topRight : 156</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val topRight: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_bottomLeft_157"></a>
+CircuitDrawing.Glyphs.bottomLeft : 157</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val bottomLeft: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_bottomRight_158"></a>
+CircuitDrawing.Glyphs.bottomRight : 158</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val bottomRight: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_leftContact_159"></a>
+CircuitDrawing.Glyphs.leftContact : 159</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val leftContact: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_rightContact_160"></a>
+CircuitDrawing.Glyphs.rightContact : 160</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val rightContact: Char
+</pre><h1 class="doxsection"><a class="anchor" id="CircuitDrawing_CircuitDrawing_Glyphs_gap_161"></a>
+CircuitDrawing.Glyphs.gap : 161</h1>
+<p><a class="el" href="src_circuit_drawing.html" title="CircuitDrawing.kt">CircuitDrawing.kt</a> · <a class="el" href="guides.html#drawing" title="Визуализация цепи">Визуализация цепи</a></p>
+<p>По одному символу для линии, части рамки, контакта или разрыва в палитре. <span class="tt">ascii</span></p>
+<pre class="fragment">val gap: Char
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

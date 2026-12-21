@@ -1,0 +1,718 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>yesterday: ComplexMatrix.kt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname"><a class="language" hreflang="en" href="../../en/html/src_complex_matrix.html">English</a>yesterday<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li>
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('src_complex_matrix.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">ComplexMatrix.kt </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><span class="tt">src/main/kotlin/to/north/yesterday/math/ComplexMatrix.kt</span></p>
+<p><span class="tt">to.north.yesterday.math</span> · <a class="el" href="sources.html" title="Справочник по исходному коду Kotlin">Справочник по исходному коду Kotlin</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Изменяемая плотная матрица по строкам. Размеры неотрицательны, произведение должно помещаться в Int. Для сложения нужны одинаковые размеры, для умножения совпадающие внутренние размерности.</p>
+<p class="formulaDsp">
+<picture><source srcset="form_41_dark.svg" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ (AB)_{ij}=\sum_k A_{ik}B_{kj},\qquad (A^\dagger)_{ij}=\overline{A_{ji}},\qquad A\otimes B=(A_{ij}B)_{ij}. \&zwj;]" src="form_41.svg" width="447" height="36"/></picture>
+</p>
+<pre class="fragment">ComplexMatrix.identity(2)
+</pre><ul>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_3" title="ComplexMatrix : 3">ComplexMatrix : 3</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_constructor_4" title="ComplexMatrix.constructor : 4">ComplexMatrix.constructor : 4</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_rows_5" title="ComplexMatrix.rows : 5">ComplexMatrix.rows : 5</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_columns_6" title="ComplexMatrix.columns : 6">ComplexMatrix.columns : 6</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_storage_8" title="ComplexMatrix.storage : 8">ComplexMatrix.storage : 8</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_constructor_10" title="ComplexMatrix.constructor : 10">ComplexMatrix.constructor : 10</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_size_13" title="ComplexMatrix.size : 13">ComplexMatrix.size : 13</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_size_get_14" title="ComplexMatrix.size.get : 14">ComplexMatrix.size.get : 14</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isSquare_16" title="ComplexMatrix.isSquare : 16">ComplexMatrix.isSquare : 16</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isSquare_get_17" title="ComplexMatrix.isSquare.get : 17">ComplexMatrix.isSquare.get : 17</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_get_19" title="ComplexMatrix.get : 19">ComplexMatrix.get : 19</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_set_22" title="ComplexMatrix.set : 22">ComplexMatrix.set : 22</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_copy_26" title="ComplexMatrix.copy : 26">ComplexMatrix.copy : 26</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_plus_29" title="ComplexMatrix.plus : 29">ComplexMatrix.plus : 29</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_minus_34" title="ComplexMatrix.minus : 34">ComplexMatrix.minus : 34</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_addInPlace_39" title="ComplexMatrix.addInPlace : 39">ComplexMatrix.addInPlace : 39</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_subtractInPlace_44" title="ComplexMatrix.subtractInPlace : 44">ComplexMatrix.subtractInPlace : 44</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_times_49" title="ComplexMatrix.times : 49">ComplexMatrix.times : 49</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_times_52" title="ComplexMatrix.times : 52">ComplexMatrix.times : 52</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_multiplyInPlace_55" title="ComplexMatrix.multiplyInPlace : 55">ComplexMatrix.multiplyInPlace : 55</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_multiplyInPlace_59" title="ComplexMatrix.multiplyInPlace : 59">ComplexMatrix.multiplyInPlace : 59</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_times_75" title="ComplexMatrix.times : 75">ComplexMatrix.times : 75</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_times_102" title="ComplexMatrix.times : 102">ComplexMatrix.times : 102</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_approximatelyEquals_141" title="ComplexMatrix.approximatelyEquals : 141">ComplexMatrix.approximatelyEquals : 141</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_toString_154" title="ComplexMatrix.toString : 154">ComplexMatrix.toString : 154</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_requireSameShape_168" title="ComplexMatrix.requireSameShape : 168">ComplexMatrix.requireSameShape : 168</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_index_174" title="ComplexMatrix.index : 174">ComplexMatrix.index : 174</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_transpose_183" title="ComplexMatrix.transpose : 183">ComplexMatrix.transpose : 183</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_conjugate_202" title="ComplexMatrix.conjugate : 202">ComplexMatrix.conjugate : 202</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_adjoint_216" title="ComplexMatrix.adjoint : 216">ComplexMatrix.adjoint : 216</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_tensorProduct_236" title="ComplexMatrix.tensorProduct : 236">ComplexMatrix.tensorProduct : 236</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isZero_277" title="ComplexMatrix.isZero : 277">ComplexMatrix.isZero : 277</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isIdentity_289" title="ComplexMatrix.isIdentity : 289">ComplexMatrix.isIdentity : 289</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isDiagonal_307" title="ComplexMatrix.isDiagonal : 307">ComplexMatrix.isDiagonal : 307</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isHermitian_325" title="ComplexMatrix.isHermitian : 325">ComplexMatrix.isHermitian : 325</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_isUnitary_344" title="ComplexMatrix.isUnitary : 344">ComplexMatrix.isUnitary : 344</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_requireValidTolerance_352" title="ComplexMatrix.requireValidTolerance : 352">ComplexMatrix.requireValidTolerance : 352</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_Companion_358" title="ComplexMatrix.Companion : 358">ComplexMatrix.Companion : 358</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_Companion_identity_359" title="ComplexMatrix.Companion.identity : 359">ComplexMatrix.Companion.identity : 359</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_Companion_diagonal_365" title="ComplexMatrix.Companion.diagonal : 365">ComplexMatrix.Companion.diagonal : 365</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_Companion_fromRows_371" title="ComplexMatrix.Companion.fromRows : 371">ComplexMatrix.Companion.fromRows : 371</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_Companion_fromRealRows_385" title="ComplexMatrix.Companion.fromRealRows : 385">ComplexMatrix.Companion.fromRealRows : 385</a></li>
+<li><a class="el" href="#ComplexMatrix_ComplexMatrix_Companion_createStorage_401" title="ComplexMatrix.Companion.createStorage : 401">ComplexMatrix.Companion.createStorage : 401</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_3"></a>
+ComplexMatrix : 3</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Изменяемая плотная матрица по строкам. Размеры неотрицательны, произведение должно помещаться в Int. Для сложения нужны одинаковые размеры, для умножения совпадающие внутренние размерности.</p>
+<pre class="fragment">class ComplexMatrix private constructor(
+    val rows: Int,
+    val columns: Int,
+
+    internal val storage: ComplexStorage
+)
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_constructor_4"></a>
+ComplexMatrix.constructor : 4</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p><span class="tt">ComplexMatrix.identity(2)</span></p>
+<pre class="fragment">ComplexMatrix private constructor(
+    val rows: Int,
+    val columns: Int,
+
+    internal val storage: ComplexStorage
+)
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_rows_5"></a>
+ComplexMatrix.rows : 5</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Неотрицательный размер, заданный при создании.</p>
+<pre class="fragment">val rows: Int
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_columns_6"></a>
+ComplexMatrix.columns : 6</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Неотрицательный размер, заданный при создании.</p>
+<pre class="fragment">val columns: Int
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_storage_8"></a>
+ComplexMatrix.storage : 8</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Изменяемые массивы данных во владении контейнера.</p>
+<pre class="fragment">internal val storage: ComplexStorage
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_constructor_10"></a>
+ComplexMatrix.constructor : 10</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p><span class="tt">ComplexMatrix.identity(2)</span></p>
+<pre class="fragment">constructor(rows: Int, columns: Int) :
+this(rows, columns, createStorage(rows, columns))
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_size_13"></a>
+ComplexMatrix.size : 13</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Количество элементов с индексацией от нуля.</p>
+<pre class="fragment">val size: Int
+get() = storage.size
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_size_get_14"></a>
+ComplexMatrix.size.get : 14</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Количество элементов с индексацией от нуля.</p>
+<pre class="fragment">get() = storage.size
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isSquare_16"></a>
+ComplexMatrix.isSquare : 16</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Истина при равном числе строк и столбцов.</p>
+<pre class="fragment">val isSquare: Boolean
+get() = rows == columns
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isSquare_get_17"></a>
+ComplexMatrix.isSquare.get : 17</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Истина при равном числе строк и столбцов.</p>
+<pre class="fragment">get() = rows == columns
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_get_19"></a>
+ComplexMatrix.get : 19</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Читает элемент по строке и столбцу от нуля. <span class="tt">get(0, 1)</span></p>
+<pre class="fragment">operator fun get(row: Int, column: Int): Complex =
+storage[index(row, column)]
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_set_22"></a>
+ComplexMatrix.set : 22</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Перезаписывает ячейку. <span class="tt">set(0, 1, Complex.I)</span></p>
+<pre class="fragment">operator fun set(row: Int, column: Int, value: Complex) {
+    storage[index(row, column)] = value
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_copy_26"></a>
+ComplexMatrix.copy : 26</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Выделяет отдельную изменяемую память. <span class="tt">copy()</span></p>
+<pre class="fragment">fun copy(): ComplexMatrix =
+ComplexMatrix(rows, columns, storage.copy())
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_plus_29"></a>
+ComplexMatrix.plus : 29</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает новую сумму, для массивов поэлементно. <span class="tt">plus(matrix)</span></p>
+<pre class="fragment">operator fun plus(other: ComplexMatrix): ComplexMatrix {
+    requireSameShape(other)
+    return copy().apply { addInPlace(other) }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_minus_34"></a>
+ComplexMatrix.minus : 34</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает новую разность, для массивов поэлементно. <span class="tt">minus(matrix)</span></p>
+<pre class="fragment">operator fun minus(other: ComplexMatrix): ComplexMatrix {
+    requireSameShape(other)
+    return copy().apply { subtractInPlace(other) }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_addInPlace_39"></a>
+ComplexMatrix.addInPlace : 39</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Прибавляет соответствующие элементы к текущему объекту. <span class="tt">addInPlace(other)</span></p>
+<pre class="fragment">fun addInPlace(other: ComplexMatrix) {
+    requireSameShape(other)
+    storage.addInPlace(other.storage)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_subtractInPlace_44"></a>
+ComplexMatrix.subtractInPlace : 44</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Вычитает соответствующие элементы из текущего объекта. <span class="tt">subtractInPlace(other)</span></p>
+<pre class="fragment">fun subtractInPlace(other: ComplexMatrix) {
+    requireSameShape(other)
+    storage.subtractInPlace(other.storage)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_times_49"></a>
+ComplexMatrix.times : 49</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент. <span class="tt">times(2.0)</span></p>
+<pre class="fragment">operator fun times(scalar: Double): ComplexMatrix =
+copy().apply { multiplyInPlace(scalar) }
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_times_52"></a>
+ComplexMatrix.times : 52</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент. <span class="tt">times(Complex.ONE)</span></p>
+<pre class="fragment">operator fun times(scalar: Complex): ComplexMatrix =
+copy().apply { multiplyInPlace(scalar) }
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_multiplyInPlace_55"></a>
+ComplexMatrix.multiplyInPlace : 55</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Умножает каждый элемент на месте. <span class="tt">multiplyInPlace(2.0)</span></p>
+<pre class="fragment">fun multiplyInPlace(scalar: Double) {
+    storage.multiplyInPlace(scalar)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_multiplyInPlace_59"></a>
+ComplexMatrix.multiplyInPlace : 59</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Умножает каждый элемент на месте. <span class="tt">multiplyInPlace(Complex.ONE)</span></p>
+<pre class="fragment">fun multiplyInPlace(scalar: Complex) {
+    storage.multiplyInPlace(scalar)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_times_75"></a>
+ComplexMatrix.times : 75</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент. <span class="tt">times(vector)</span></p>
+<pre class="fragment">operator fun times(vector: ComplexVector): ComplexVector {
+    require(columns == vector.size) {
+        "Matrix columns ($columns) must match vector size (${vector.size})"
+    }
+
+    val result = ComplexVector(rows)
+    for (i in 0 until rows) {
+        var sumReal = 0.0
+        var sumImaginary = 0.0
+        val offset = i * columns
+
+        for (j in 0 until columns) {
+            val index = offset + j
+            val ar = storage.realAt(index)
+            val ai = storage.imaginaryAt(index)
+            val br = vector.storage.realAt(j)
+            val bi = vector.storage.imaginaryAt(j)
+
+            sumReal += ar * br - ai * bi
+            sumImaginary += ar * bi + ai * br
+        }
+        result.storage.set(i, sumReal, sumImaginary)
+    }
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_times_102"></a>
+ComplexMatrix.times : 102</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Новый результат умножения. Для матриц суммируются произведения элементов строки и столбца, скаляр умножает каждый элемент. <span class="tt">times(matrix)</span></p>
+<pre class="fragment">operator fun times(other: ComplexMatrix): ComplexMatrix {
+    require(columns == other.rows) {
+        "Matrix dimensions are incompatible: " +
+            "${rows}x${columns} and ${other.rows}x${other.columns}"
+    }
+
+    val result = ComplexMatrix(rows, other.columns)
+    if (result.size == 0 || columns == 0) return result
+
+
+    for (i in 0 until rows) {
+        val aOffset = i * columns
+        val resultOffset = i * other.columns
+
+        for (k in 0 until columns) {
+            val aIndex = aOffset + k
+            val bOffset = k * other.columns
+            val ar = storage.realAt(aIndex)
+            val ai = storage.imaginaryAt(aIndex)
+
+            for (j in 0 until other.columns) {
+                val bIndex = bOffset + j
+                val resultIndex = resultOffset + j
+                val br = other.storage.realAt(bIndex)
+                val bi = other.storage.imaginaryAt(bIndex)
+                val re = result.storage.realAt(resultIndex)
+                val im = result.storage.imaginaryAt(resultIndex)
+
+                result.storage.set(
+                    resultIndex,
+                    re + (ar * br - ai * bi),
+                    im + (ar * bi + ai * br)
+                )
+            }
+        }
+    }
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_approximatelyEquals_141"></a>
+ComplexMatrix.approximatelyEquals : 141</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Сравнивает евклидово расстояние с допуском с учётом фазы. Разные размеры дают false. <span class="tt">approximatelyEquals(other, 1e-10)</span></p>
+<pre class="fragment">fun approximatelyEquals(
+    other: ComplexMatrix,
+    tolerance: Double = 1e-12
+): Boolean {
+    requireValidTolerance(tolerance)
+
+    if (rows != other.rows || columns != other.columns) {
+        return false
+    }
+
+    return storage.approximatelyEquals(other.storage, tolerance)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_toString_154"></a>
+ComplexMatrix.toString : 154</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает подпись или диагностическое представление. <span class="tt">toString()</span></p>
+<pre class="fragment">override fun toString(): String =
+(0 until rows).joinToString(
+    prefix = "[",
+    postfix = "]",
+    separator = ",\n ",
+    limit = 10
+) { row -&gt;
+    (0 until columns).joinToString(
+        prefix = "[",
+        postfix = "]",
+        limit = 10
+    ) { column -&gt; this[row, column].toString() }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_requireSameShape_168"></a>
+ComplexMatrix.requireSameShape : 168</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет совпадение числа строк и столбцов. <span class="tt">requireSameShape(other)</span></p>
+<pre class="fragment">private fun requireSameShape(other: ComplexMatrix) {
+    require(rows == other.rows &amp;&amp; columns == other.columns) {
+        "Matrix dimensions must match: ${rows}x${columns} and ${other.rows}x${other.columns}"
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_index_174"></a>
+ComplexMatrix.index : 174</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет обе границы и вычисляет смещение по строкам. <span class="tt">index(0, 1)</span></p>
+<pre class="fragment">private fun index(row: Int, column: Int): Int {
+    if (row !in 0 until rows || column !in 0 until columns) {
+        throw IndexOutOfBoundsException(
+            "Index ($row, $column) is outside matrix ${rows}x${columns}"
+        )
+    }
+    return row * columns + column
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_transpose_183"></a>
+ComplexMatrix.transpose : 183</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Новая матрица с перестановкой строк и столбцов. <span class="tt">transpose()</span></p>
+<pre class="fragment">fun transpose(): ComplexMatrix {
+    val result = ComplexMatrix(columns, rows)
+
+    for (i in 0 until rows) {
+        for (j in 0 until columns) {
+            val source = i * columns + j
+            val target = j * rows + i
+
+            result.storage.set(
+                target,
+                storage.realAt(source),
+                storage.imaginaryAt(source)
+            )
+        }
+    }
+
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_conjugate_202"></a>
+ComplexMatrix.conjugate : 202</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает копию с противоположными мнимыми частями. <span class="tt">conjugate()</span></p>
+<pre class="fragment">fun conjugate(): ComplexMatrix {
+    val result = ComplexMatrix(rows, columns)
+
+    for (i in 0 until size) {
+        result.storage.set(
+            i,
+            storage.realAt(i),
+            -storage.imaginaryAt(i)
+        )
+    }
+
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_adjoint_216"></a>
+ComplexMatrix.adjoint : 216</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Возвращает сопряжённую транспонированную матрицу. <span class="tt">adjoint()</span></p>
+<pre class="fragment">fun adjoint(): ComplexMatrix {
+    val result = ComplexMatrix(columns, rows)
+
+    for (i in 0 until rows) {
+        for (j in 0 until columns) {
+            val source = i * columns + j
+            val target = j * rows + i
+
+            result.storage.set(
+                target,
+                storage.realAt(source),
+                -storage.imaginaryAt(source)
+            )
+        }
+    }
+
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_tensorProduct_236"></a>
+ComplexMatrix.tensorProduct : 236</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Произведение Кронекера; быстрее меняется правый индекс. Переполнение размеров вызывает ArithmeticException. <span class="tt">tensorProduct(other)</span></p>
+<pre class="fragment">fun tensorProduct(other: ComplexMatrix): ComplexMatrix {
+    val resultRows = Math.multiplyExact(rows, other.rows)
+    val resultColumns = Math.multiplyExact(columns, other.columns)
+
+    val result = ComplexMatrix(resultRows, resultColumns)
+
+    if (result.size == 0) return result
+
+    for (i in 0 until rows) {
+        for (j in 0 until columns) {
+            val aIndex = i * columns + j
+
+            val ar = storage.realAt(aIndex)
+            val ai = storage.imaginaryAt(aIndex)
+
+            for (k in 0 until other.rows) {
+                val resultRow = i * other.rows + k
+                val resultOffset = resultRow * resultColumns +
+                                j * other.columns
+
+                val bOffset = k * other.columns
+
+                for (l in 0 until other.columns) {
+                    val bIndex = bOffset + l
+
+                    val br = other.storage.realAt(bIndex)
+                    val bi = other.storage.imaginaryAt(bIndex)
+
+                    result.storage.set(
+                        resultOffset + l,
+                        ar * br - ai * bi,
+                        ar * bi + ai * br
+                    )
+                }
+            }
+        }
+    }
+
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isZero_277"></a>
+ComplexMatrix.isZero : 277</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет близость всех элементов к нулю. <span class="tt">isZero()</span></p>
+<pre class="fragment">fun isZero(tolerance: Double = 1e-12): Boolean {
+    requireValidTolerance(tolerance)
+
+    for (i in 0 until size) {
+        if (!storage[i].approximatelyEquals(Complex.ZERO, tolerance)) {
+            return false
+        }
+    }
+
+    return true
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isIdentity_289"></a>
+ComplexMatrix.isIdentity : 289</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет квадратную форму и элементы по дельте Кронекера. <span class="tt">isIdentity()</span></p>
+<pre class="fragment">fun isIdentity(tolerance: Double = 1e-12): Boolean {
+    requireValidTolerance(tolerance)
+
+    if (!isSquare) return false
+
+    for (i in 0 until rows) {
+        for (j in 0 until columns) {
+            val expected = if (i == j) Complex.ONE else Complex.ZERO
+
+            if (!this[i, j].approximatelyEquals(expected, tolerance)) {
+                return false
+            }
+        }
+    }
+
+    return true
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isDiagonal_307"></a>
+ComplexMatrix.isDiagonal : 307</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет квадратную форму и нули вне диагонали. <span class="tt">isDiagonal()</span></p>
+<pre class="fragment">fun isDiagonal(tolerance: Double = 1e-12): Boolean {
+    requireValidTolerance(tolerance)
+
+    if (!isSquare) return false
+
+    for (i in 0 until rows) {
+        for (j in 0 until columns) {
+            if (i == j) continue
+
+            if (!this[i, j].approximatelyEquals(Complex.ZERO, tolerance)) {
+                return false
+            }
+        }
+    }
+
+    return true
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isHermitian_325"></a>
+ComplexMatrix.isHermitian : 325</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет сопряжённую симметрию, включая диагональ. <span class="tt">isHermitian()</span></p>
+<pre class="fragment">fun isHermitian(tolerance: Double = 1e-12): Boolean {
+    requireValidTolerance(tolerance)
+
+    if (!isSquare) return false
+
+    for (i in 0 until rows) {
+        for (j in i until columns) {
+            val a = this[i, j]
+            val b = this[j, i].conjugate()
+
+            if (!a.approximatelyEquals(b, tolerance)) {
+                return false
+            }
+        }
+    }
+
+    return true
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_isUnitary_344"></a>
+ComplexMatrix.isUnitary : 344</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет равенство произведения сопряжённо-транспонированной и исходной квадратных матриц единичной. <span class="tt">isUnitary()</span></p>
+<pre class="fragment">fun isUnitary(tolerance: Double = 1e-12): Boolean {
+    requireValidTolerance(tolerance)
+
+    if (!isSquare) return false
+
+    return (adjoint() * this).isIdentity(tolerance)
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_requireValidTolerance_352"></a>
+ComplexMatrix.requireValidTolerance : 352</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Отклоняет отрицательные и неконечные допуски. <span class="tt">requireValidTolerance(1e-9)</span></p>
+<pre class="fragment">private fun requireValidTolerance(tolerance: Double) {
+    require(tolerance.isFinite() &amp;&amp; tolerance &gt;= 0.0) {
+        "Invalid tolerance"
+    }
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_Companion_358"></a>
+ComplexMatrix.Companion : 358</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Единственный объект для фабрик, констант или вспомогательных функций создания.</p>
+<pre class="fragment">companion object
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_Companion_identity_359"></a>
+ComplexMatrix.Companion.identity : 359</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Строит единичную матрицу неотрицательного порядка. <span class="tt">identity(2)</span></p>
+<pre class="fragment">fun identity(size: Int): ComplexMatrix {
+    val result = ComplexMatrix(size, size)
+    for (i in 0 until size) result[i, i] = Complex.ONE
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_Companion_diagonal_365"></a>
+ComplexMatrix.Companion.diagonal : 365</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Заполняет главную диагональ, остальные элементы нулевые. <span class="tt">diagonal(Complex.I)</span></p>
+<pre class="fragment">fun diagonal(vararg values: Complex): ComplexMatrix {
+    val result = ComplexMatrix(values.size, values.size)
+    for (i in values.indices) result[i, i] = values[i]
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_Companion_fromRows_371"></a>
+ComplexMatrix.Companion.fromRows : 371</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Копирует строки равной длины, без строк размер 0 на 0. <span class="tt">fromRows(arrayOf(Complex.ONE))</span></p>
+<pre class="fragment">fun fromRows(vararg rows: Array&lt;Complex&gt;): ComplexMatrix {
+    if (rows.isEmpty()) return ComplexMatrix(0, 0)
+    val columns = rows[0].size
+    require(rows.all { it.size == columns }) {
+        "All rows must have the same number of columns"
+    }
+
+    val result = ComplexMatrix(rows.size, columns)
+    for (i in rows.indices) {
+        for (j in rows[i].indices) result[i, j] = rows[i][j]
+    }
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_Companion_fromRealRows_385"></a>
+ComplexMatrix.Companion.fromRealRows : 385</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Копирует действительные строки равной длины с нулевыми мнимыми частями. <span class="tt">fromRealRows(doubleArrayOf(1.0))</span></p>
+<pre class="fragment">fun fromRealRows(vararg rows: DoubleArray): ComplexMatrix {
+    if (rows.isEmpty()) return ComplexMatrix(0, 0)
+    val columns = rows[0].size
+    require(rows.all { it.size == columns }) {
+        "All rows must have the same number of columns"
+    }
+
+    val result = ComplexMatrix(rows.size, columns)
+    for (i in rows.indices) {
+        for (j in rows[i].indices) {
+            result.storage.set(i * columns + j, rows[i][j], 0.0)
+        }
+    }
+    return result
+}
+</pre><h1 class="doxsection"><a class="anchor" id="ComplexMatrix_ComplexMatrix_Companion_createStorage_401"></a>
+ComplexMatrix.Companion.createStorage : 401</h1>
+<p><a class="el" href="src_complex_matrix.html" title="ComplexMatrix.kt">ComplexMatrix.kt</a> · <a class="el" href="gates.html" title="Каталог гейтов">Каталог гейтов</a></p>
+<p>Проверяет размеры и выделяет память на их произведение. <span class="tt">createStorage(2, 3)</span></p>
+<pre class="fragment">private fun createStorage(rows: Int, columns: Int): ComplexStorage {
+    require(rows &gt;= 0 &amp;&amp; columns &gt;= 0) {
+        "Matrix dimensions must be non-negative"
+    }
+    return ComplexStorage(Math.multiplyExact(rows, columns))
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="index.html">yesterday: моделирование чистых состояний</a></li><li class="navelem"><a href="reference.html">Справочник</a></li><li class="navelem"><a href="sources.html">Справочник по исходному коду Kotlin</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
