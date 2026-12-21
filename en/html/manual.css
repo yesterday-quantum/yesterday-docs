@@ -5,3 +5,6 @@ div.contents h1 { margin-top: 2rem; }
 .language { float: right; margin: 0.6rem; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: .4rem; }
 .contents p.formulaDsp { overflow-x: auto; padding: .75rem 0; }
 .contents img.formulaDsp { max-width: none; }
+#projectlogo { padding-left: .5rem; vertical-align: middle; }
+#projectlogo a { display: block; border-radius: .4rem; background: #f3f7fc; }
+#projectlogo img { display: block; }
